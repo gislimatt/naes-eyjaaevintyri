@@ -23,7 +23,9 @@ SPRANG.SYLLUR = [
   ['Stígvél', 'Stígvél', 5.8, -9.6, 3, ['flug', 'snuningur', 'hringur'], 'Stígvéli'],
   ['Gras', 'Gras', 8.8, -11.6, 5, ['flug', 'hringur', 'snuningur', 'kollhnis'], 'Grasi'],
   ['Efsta tó', 'Efstu tó', 12, -9, 8, ['flug', 'hringur', 'kollhnis', 'snuningur', 'tvofaldur']]];
-const S = SPRANG.SYLLUR;
+/* Leynisyllan: opnast bara með gyllta sprangbandinu frá Sögu */
+const LEYNI = ['Leynisyllan', 'Leynisylluna', 15.4, -14, 0, ['flug', 'snuningur', 'hringur', 'kollhnis', 'tvofaldur'], 'Leynisyllunni'];
+const S = SPRANG.ALLAR = [...SPRANG.SYLLUR, LEYNI];
 SPRANG.STOKK = { flug: 'Flug!', snuningur: 'Snúningur!', hringur: 'Hringur í loftinu!', kollhnis: 'Kollhnís!', tvofaldur: 'Tvöfaldur kollhnís!' };
 
 /* ---------- Kletturinn ---------- */
@@ -46,11 +48,11 @@ const ROCK = []; const buildWall = scene => { const nu = 150, wallRows = 54, nv 
   const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T3.Float32BufferAttribute(K, 3)); g.setIndex(I); g.computeVertexNormals();
   const o = new T3.Mesh(g, mesh([[box(1, 1, 1), '#fff']]).material); o.castShadow = o.receiveShadow = true; scene.add(o); ROCK.push(o); };
 const buildLedges = scene => { const L = [], put = (g, col, x, y, z, ...r) => L.push([g, col, OX + x, FOOT + y, OZ + z, ...r]), lump = (x, y, z, sx, sy, sz, col, ry = 0, n = 2, flat = .62) => { const g = new T3.IcosahedronGeometry(1, n), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + .2 * vnoise(p.getX(i) * 1.7 + z, p.getY(i) * 1.7 + p.getZ(i) * 2.3 + y); p.setXYZ(i, p.getX(i) * k, min(p.getY(i) * k, flat), p.getZ(i) * k); } g.computeVertexNormals(); put(g, col, x, y, z, 0, ry, 0, sx, sy, sz); };
-  const [B, A, St, G, E] = S.map(s => [wall(s[2], s[3]), s[2], s[3]]), g1 = '#8f8677', g2 = '#787064', g3 = '#9b917f';
+  const [B, A, St, G, E, Le] = S.map(s => [wall(s[2], s[3]), s[2], s[3]]), g1 = '#8f8677', g2 = '#787064', g3 = '#9b917f';
   lump(B[0] + .3, .3, B[2], 1.9, 1.95, 1.7, g3, .4); lump(B[0] + 1, 0, B[2] + 2.6, .9, .8, 1, g2, 1); lump(B[0] + .6, 0, B[2] + 4, 1.2, 1.3, 1, g1, 2); // Barnasteinn: stóri steinninn við fótinn
   lump(A[0] - .4, A[1] - 1, A[2] - .3, 1.8, 1.6, 3.4, g1); lump(A[0] - .4, A[1] - 2.5, A[2] - .8, 1.9, 1.8, 3.9, g2, 0, 2, 1); // Almenningur: breið klettasylla í um þriggja metra hæð
   lump(St[0] - .3, St[1] - .93, St[2], 1.5, 1.5, 1.9, g3, .2); lump(St[0] - .3, St[1] - 2.2, St[2] - .5, 1.5, 1.9, 1.6, g2, 0, 2, 1);
-  for (const [q, w] of [[G, 1.9], [E, 1.6]]) { lump(q[0] - .3, q[1] - .8, q[2], 1.4, 1.15, w, g1); lump(q[0] - .1, q[1] - .3, q[2], 1.2, .5, w * .92, '#41602a'); for (let i = 0; i < 16; i++) { const z = q[2] + (i / 15 - .5) * w * 1.7, x = q[0] + .3 + (i % 4) * .2; put(new T3.ConeGeometry(.06, .42 + (i % 3) * .12, 4), i % 3 ? '#5c7c38' : '#3a5a25', x, q[1] + .1, z, .15 * (i % 3 - 1), 0, -.2); } }
+  for (const [q, w] of [[G, 1.9], [E, 1.6], [Le, 1.7]]) { lump(q[0] - .3, q[1] - .8, q[2], 1.4, 1.15, w, g1); lump(q[0] - .1, q[1] - .3, q[2], 1.2, .5, w * .92, '#41602a'); for (let i = 0; i < 16; i++) { const z = q[2] + (i / 15 - .5) * w * 1.7, x = q[0] + .3 + (i % 4) * .2; put(new T3.ConeGeometry(.06, .42 + (i % 3) * .12, 4), i % 3 ? '#5c7c38' : '#3a5a25', x, q[1] + .1, z, .15 * (i % 3 - 1), 0, -.2); } }
   for (let i = 0; i < 9; i++) { const z = 5 + i * 2.3 + vnoise(i * 3, 1), s = .25 + abs(vnoise(i * 7, 4)) * .4; if (i % 3) lump(wall(0, z) + .7, .02, z, s * 1.2, s, s, i % 2 ? g2 : g3, i, 1); }
   for (const [x, y, z, k] of [[wall(4, 1) + .2, 4.2, 1.2, 1.3], [wall(2, 1) + .4, 2, .8, 1.6], [wall(1, -14) + .2, .5, -14.5, 1.3]]) lump(x, y, z, k, k * .9, k * .9, g1, z, 2, 1); // ávalir steinar í horninu
   /* Sóleyjar og gras við fótinn */
@@ -76,7 +78,7 @@ SPRANG.init = scene => { buildWall(scene); buildLedges(scene);
 
 /* ---------- Leiðin: hvar hendurnar eru á hverju augnabliki. Endurtekningin notar sömu tölur. ---------- */
 const LEN = { flug: 2.3, snuningur: 2.6, hringur: 3.7, kollhnis: 3, tvofaldur: 3.8 }, LAND = 2.1, HAND = 1.42;
-const OUT = [4, 5.5, 6.6, 7.2, 6.4], LEFT = [5, 7.4, 8.2, 7.2, 5];
+const OUT = [4, 5.5, 6.6, 7.2, 6.4, 7.6], LEFT = [5, 7.4, 8.2, 7.2, 5, 5];
 const onWall = (h, z) => new V3(wall(h, z) + .85, h + HAND, z);
 const plan = (i, hits, cut) => { const [, , h, z0, , T0] = S[i], T = cut ? T0.slice(0, cut) : T0, segs = []; let t = 0; T.forEach((k, n) => { const kind = hits[n] ? k : 'flug', d = LEN[kind]; segs.push({ kind, hit: !!hits[n], t0: t, d, side: n % 2 ? -1 : 1, last: n === T.length - 1 }); t += d; }); return baka({ h, z0, zl: LEFT[i], segs, i, land: t, end: t + LAND }); };
 /* Hæðin fylgir kaðlinum: hann er alltaf jafn langur meðan sveiflast er */
@@ -128,7 +130,7 @@ SPRANG.holds = () => st.phase === 'up' && st.walk >= 1;
 SPRANG.stop = () => { st.phase = ''; };
 const fly = replay => { st.phase = 'fly'; st.t = 0; st.replay = replay; st.said = -1; st.done = false; st.shot = -1; st.laus = 0; st.plan = plan(st.i, st.hits, st.datt); call.sound('go'); };
 /* Hve lengi má spyrna, í sekúndum: þrengra eftir því sem ofar er farið. Barnasteinn er bara eitt stökk og heppnast alltaf. */
-const VIDD = [.6, .5, .42, .35, .3], misst = n => { let m = 0; for (let q = 1; q <= n; q++) if (!st.hits[q]) m++; return m; };
+const VIDD = [.6, .5, .42, .35, .3, .3], misst = n => { let m = 0; for (let q = 1; q <= n; q++) if (!st.hits[q]) m++; return m; };
 /* Hvenær á að spyrna næst: tíminn þangað til fætur snerta vegginn */
 SPRANG.next = () => { if (st.phase !== 'fly' || st.replay) return null; const n = st.plan.segs.findIndex(s => st.t < s.t0 + s.d) + 1; if (!n || n >= st.plan.segs.length || st.tries[n]) return null; return { n, left: st.plan.segs[n].t0 - st.t, win: VIDD[st.i] }; };
 SPRANG.press = () => { if (st.phase === 'up') { if (SPRANG.holds() && (!st.m || st.m > .4)) st.tap = true; return; } if (st.phase === 'ready') { if (st.t > .8) fly(false); return; } const q = SPRANG.next(); if (!q || q.left > 1.25) return; st.tries[q.n] = true; const ok = q.left < q.win; if (ok) { st.hits[q.n] = true; if (q.left < max(.2, q.win * .5)) { st.vel++; st.fullkomid = q.n; } st.plan = plan(st.i, st.hits); } call.sound(ok ? 'hit' : 'miss'); };
@@ -139,7 +141,7 @@ SPRANG.stars = () => { const n = st.hits.length - 1, m = misst(n); return st.dat
 const segAt = t => st.plan.segs.findIndex(s => t < s.t0 + s.d);
 SPRANG.upd = dt => { st.real += dt; if (st.phase === 'up') { st.t += dt; climb(dt); return; } if (st.phase === 'ready' || st.phase === 'done') { st.t += dt; return; } if (st.phase !== 'fly') return;
   /* Hægir á í miðju stökki, meira eftir því sem ofar er farið, og aðeins við vegginn svo hægt sé að spyrna */
-  const s = st.plan.segs[segAt(st.t)], u = s ? (st.t - s.t0) / s.d : 0, trick = s && s.hit && s.kind !== 'flug', q = SPRANG.next(); const want = trick && u > .22 && u < .7 ? 1 - .15 * st.i : q && q.left < .8 ? .72 + max(0, st.i - 2) * .06 : !s && st.i > 1 && st.t - st.plan.land < .9 ? .62 : 1; st.slow = lerp(st.slow, want, min(1, dt * 7)); st.t += dt * st.slow;
+  const s = st.plan.segs[segAt(st.t)], u = s ? (st.t - s.t0) / s.d : 0, trick = s && s.hit && s.kind !== 'flug', q = SPRANG.next(); const want = trick && u > .22 && u < .7 ? 1 - .15 * min(4, st.i) : q && q.left < .8 ? .72 + max(0, st.i - 2) * .06 : !s && st.i > 1 && st.t - st.plan.land < .9 ? .62 : 1; st.slow = lerp(st.slow, want, min(1, dt * 7)); st.t += dt * st.slow;
   const n = segAt(st.t); if (n >= 0 && n !== st.said) { st.said = n; if (!st.replay && st.i > 1 && n && !st.hits[n] && misst(n) > 1) { st.datt = n; st.plan = plan(st.i, st.hits, n); call.sound('miss'); call.caption('Misstir taktinn!', false); return; } const e = st.plan.segs[n]; if (n) call.sound('kick'); call.caption(e.hit ? SPRANG.STOKK[e.kind] + (n && st.fullkomid === n ? ' ★' : '') : n ? 'Næstum!' : SPRANG.STOKK.flug, e.hit); if (e.hit && n) call.spark(st.pos, st.i); }
   if (!st.done && st.t > st.plan.land + 1.5) { st.done = true; call.sound(st.datt ? 'miss' : 'land'); if (!st.datt) call.land(st.pos, st.i, SPRANG.stars()); } if (st.t > st.plan.end + (st.i > 2 ? .9 : .3)) { st.phase = 'done'; st.t = 0; call.done(st.replay); } };
 
@@ -195,11 +197,17 @@ const SHOT = {
   ofan: (p, t, h) => { at(ANCHOR.x + 4.4, ANCHOR.y + 2.6, 1.5, wantEye); wantLook.copy(p); return 62; },
   haegri: (p, t, h) => { at(10 + h * .4, 2 + h * .7, 15, wantEye); wantLook.copy(p); return 40; },
   lending: (p, t, h) => { const a = sin(t * .45) * .7; at(9.5 + cos(a) * 6.2, 1.5, sin(a) * 6.2, wantEye); wantLook.copy(p); wantLook.y += st.phase === 'done' ? -1 : .9; return 52; } };
-const CUTS = [['vitt'], ['vitt', 'eltir'], ['vitt', 'undir', 'hring'], ['undir', 'eltir', 'haegri', 'hring'], ['ofan', 'undir', 'hring', 'eltir', 'hring']], AGAIN = [['undir'], ['undir', 'hring'], ['ofan', 'haegri', 'hring'], ['ofan', 'undir', 'hring', 'haegri'], ['haegri', 'ofan', 'undir', 'hring', 'undir']];
+const CUTS = [['vitt'], ['vitt', 'eltir'], ['vitt', 'undir', 'hring'], ['undir', 'eltir', 'haegri', 'hring'], ['ofan', 'undir', 'hring', 'eltir', 'hring'], ['ofan', 'eltir', 'hring', 'undir', 'hring']], AGAIN = [['undir'], ['undir', 'hring'], ['ofan', 'haegri', 'hring'], ['ofan', 'undir', 'hring', 'haegri'], ['haegri', 'ofan', 'undir', 'hring', 'undir'], ['undir', 'hring', 'ofan', 'haegri', 'hring']];
 SPRANG.shoot = (cam, dt) => { const h = S[st.i][2], p = st.pos; let name = 'vitt', id = 'v'; if (st.phase === 'ready') { name = 'haegri'; id = 'r'; }
   if (st.phase === 'done' || st.phase === 'fly' && st.t > st.plan.land + .55) { name = 'lending'; id = 'l'; } else if (st.phase === 'fly') { const n = max(0, segAt(st.t)), L = (st.replay ? AGAIN : CUTS)[st.i]; name = segAt(st.t) < 0 ? L[L.length - 1] : L[n]; id = 'f' + n + name + st.replay; }
   const upp = st.phase === 'up' || st.phase === 'ready'; if (upp) { const y = p.y - FOOT - 1; wantEye.copy(p).add(tv.set(5.2 + y * .14, 1 - y * .06, 3.9)); wantLook.copy(p); wantLook.y += .7; id = 'v'; if (st.phase === 'ready') { wantEye.copy(p).add(tv.set(4.6, .9, 4.4)); wantLook.copy(p).add(tv.set(.8, .3, .4)); } } let fov = upp ? 55 : SHOT[name](p, st.real, h); if (!upp && name !== 'lending') { const l = tv.subVectors(wantEye, p).length(), m = name === 'vitt' || name === 'haegri' ? 13 : 9.5; if (l > m) wantEye.copy(p).addScaledVector(tv, m / l); wantEye.x = max(wantEye.x, OX + 1.2 + max(bx(wantEye.y - FOOT, wantEye.z - OZ), bx(wantEye.y - FOOT, wantEye.z - OZ + .8), bx(wantEye.y - FOOT, wantEye.z - OZ - .8))); } // aldrei of langt frá og aldrei inni í berginu
   if (cam.aspect < 1) { fov += 14; wantEye.x += 3; } const cut = st.shot !== id && !(upp && st.swoop), k = cut ? 1 : upp ? 1 - Math.exp(-dt * 3.2) : min(1, dt * (name === 'hring' || name === 'eltir' ? 6 : 9)); st.shot = id; st.shotName = name; eye.lerp(wantEye, k); look.lerp(wantLook, k); if (st.phase === 'fly' && st.i > 1 && st.slow > .9) { eye.y += sin(st.real * 31) * .012 * st.i; }
   eye.y = max(eye.y, FOOT + .6); cam.position.copy(eye); cam.lookAt(look); fov -= (1 - st.slow) * 9; if (abs(cam.fov - fov) > .05) { cam.fov = cut ? fov : lerp(cam.fov, fov, min(1, dt * 8)); cam.updateProjectionMatrix(); } };
 SPRANG.wall = wall; SPRANG.foot = FOOT; SPRANG.path = (i, hits, t, o) => { const p = plan(i, hits); pathAt(p, t, o); return p; };
+/* Skóflan og merkið á leynisyllunni, gyllta bandið og lundarnir sem snúa aftur í klettinn */
+let dot, lundar; SPRANG.saga = (scene, { band, skofla }) => { rope.material.color.set(band ? '#f2b62c' : '#e0cfa2');
+  if (!dot) { const [, , h, z] = LEYNI; dot = new T3.Group(); const m = PERS.merkid(1.45, '#fbf4e0'), y = h + 1.95, zz = z + 1.35, a = surf(y - .3, zz), b = surf(y + .3, zz); m.rotation.set(0, PI / 2, 0); m.position.set(OX + max(a, b) + .16, FOOT + y, OZ + zz); dot.add(m); dot.sk = PERS.skofla(); dot.sk.scale.setScalar(1.05); dot.sk.rotation.set(.12, PI / 2, .22, 'YXZ'); dot.sk.position.set(OX + wall(h, z) + .85, FOOT + h + .28, OZ + z + 1.05); dot.add(dot.sk); scene.add(dot); }
+  dot.sk.visible = !skofla;
+  if (skofla && !lundar) { lundar = []; const dn = new V3(0, -1, 0); for (const [z, x, a] of [[-24, -.9, .3], [-20.5, -.8, -.4], [-17.6, -.9, .2], [6.4, -.9, .5], [7.5, -1.0, -.3], [10.8, -.9, .1], [14.4, -.9, -.5], [15.3, -.8, .6], [19.2, -.9, .2]]) { const h = roof(z); ray.set(at3(wall(h, z) + x, h + 6, z), dn); const q = ray.intersectObjects(ROCK, false)[0]; if (!q) continue; const l = PERS.lundi(); l.position.copy(q.point); l.position.y -= .04; l.rotation.y = PI / 2 + a; l.scale.setScalar(.95); l.a = l.rotation.y; scene.add(l); lundar.push(l); } } if (lundar) for (const l of lundar) l.visible = !!skofla; };
+SPRANG.lifa = clock => { if (lundar) lundar.forEach((l, i) => { l.rotation.y = l.a + sin(clock * .5 + i * 2) * .5; l.rotation.z = sin(clock * 2 + i * 1.7) * .03; }); };
 }

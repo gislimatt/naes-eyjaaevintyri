@@ -1,0 +1,40 @@
+/* Tónlistin: frumsamin og leikin beint í vafranum, engar hljóðskrár. Harpa, flauta, strengir og tromma.
+   Kvöldstefið er bjart, næturstefið rólegt og dreift, og takturinn bætist við þegar hjólið er á ferð. */
+const TONLIST = (() => {
+  const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, hz = n => { const m = /^([A-G])(#?)(\d)$/.exec(n); return 440 * 2 ** ((SEMI[m[1]] + (m[2] ? 1 : 0) + (m[3] - 4) * 12 - 9) / 12); };
+  const line = s => s.trim().split(/\s+/).map(q => { const [n, l] = q.split(':'); return [n === '-' ? null : hz(n), +l]; }); // nóta:lengd í áttundupörtum
+  const CH = { D: ['D2', 'D3 F#3 A3 D4 F#4 A4'], C: ['C2', 'C3 E3 G3 C4 E4 G4'], G: ['G2', 'D3 G3 B3 D4 G4 B4'], Bm: ['B2', 'D3 F#3 B3 D4 F#4 B4'], Em: ['E2', 'E3 G3 B3 D4 G4 B4'], A: ['A2', 'E3 A3 C#4 E4 A4 C#5'], F: ['F#2', 'F#3 A3 C#4 F#4 A4 C#5'] };
+  for (const k in CH) CH[k] = [hz(CH[k][0]), CH[k][1].split(' ').map(hz)];
+  const STEF = {
+    kvold: { bpm: 94, ch: 'D C G D Bm G Em A D C G D Bm G D D'.split(' '), mel: line(`F#4:2 A4:1 B4:1 D5:4  E5:3 D5:1 C5:2 G4:2  B4:3 A4:1 G4:2 B4:2  A4:6 -:2
+      D5:2 C#5:1 D5:1 F#5:4  E5:2 D5:2 B4:4  G4:2 B4:2 E5:3 D5:1  C#5:6 -:2
+      F#4:2 A4:1 B4:1 D5:4  E5:2 G5:2 E5:2 C5:2  D5:3 B4:1 D5:2 G5:2  F#5:6 E5:1 D5:1
+      B4:2 D5:2 F#5:2 B5:2  A5:2 G5:1 F#5:1 E5:2 B4:2  D5:8  -:8`), arp: [0, 2, 3, 4, 5, 4, 3, 2] },
+    nott: { bpm: 78, ch: 'Bm G D A Bm Em F Bm'.split(' '), mel: line(`F#4:4 B4:2 C#5:2  D5:6 -:2  A4:3 F#4:1 A4:4  C#5:6 -:2  D5:2 C#5:2 B4:4  G4:3 B4:1 E5:4  C#5:3 A4:1 F#4:4  B4:6 -:2`), arp: [0, -1, 3, -1, 5, -1, 4, -1] } };
+  let C = null, out, verb, dry, timer = 0, st = { night: 0, ride: false, on: true }, cur = STEF.kvold, step = 0, round = 0, next = 0, mel = [];
+  const starts = m => { let t = 0; return m.map(([f, l]) => { const o = { t, f, l }; t += l; return o; }).filter(o => o.f); };
+  const env = (t, a, peak, len, rel, to = dry, wet = .3) => { const g = C.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.setValueAtTime(peak, Math.max(t + a, t + len)); g.gain.setTargetAtTime(0, Math.max(t + a, t + len), rel); g.connect(to); if (wet) { const w = C.createGain(); w.gain.value = wet; g.connect(w).connect(verb); } return g; };
+  const osc = (type, f, t, end, to, det = 0) => { const o = C.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = det; o.connect(to); o.start(t); o.stop(end); return o; };
+  const harp = (f, t, v) => { const g = C.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(v * .28, t + .28); g.gain.exponentialRampToValueAtTime(.0004, t + 1.5); g.connect(dry); const w = C.createGain(); w.gain.value = .45; g.connect(w).connect(verb); osc('triangle', f, t, t + 1.55, g); const h = C.createGain(); h.gain.setValueAtTime(.35, t); h.gain.exponentialRampToValueAtTime(.001, t + .35); h.connect(g); osc('sine', f * 2.003, t, t + .4, h); };
+  const flute = (f, t, len, v) => { const e = t + len, g = env(t, .07, v, len - .06, .07, dry, .55), o = osc('sine', f, t, e + .5, g), h = C.createGain(); h.gain.value = .16; h.connect(g); osc('triangle', f * 2, t, e + .5, h); o.frequency.setValueAtTime(f * .985, t); o.frequency.linearRampToValueAtTime(f, t + .07);
+    if (len > .5) { const l = C.createOscillator(), d = C.createGain(); l.frequency.value = 5.1; d.gain.setValueAtTime(0, t); d.gain.linearRampToValueAtTime(f * .0065, t + .55); l.connect(d).connect(o.frequency); l.start(t); l.stop(e + .5); } };
+  const strings = (fs, t, len, v) => { const lp = C.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(env(t, .5, v, len - .3, .35, dry, .6)); for (const f of fs) for (const d of [-7, 6]) osc('sawtooth', f, t, t + len + 1.4, lp, d); };
+  const bass = (f, t, len, v) => { const g = env(t, .015, v, len * .7, .08, dry, .08); osc('triangle', f, t, t + len + .4, g); osc('sine', f / (f > 90 ? 2 : 1), t, t + len + .4, g); };
+  const drum = (t, v, low) => { const g = C.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0005, t + (low ? .3 : .13)); g.connect(dry); const w = C.createGain(); w.gain.value = .25; g.connect(w).connect(verb); const o = osc('sine', low ? 120 : 260, t, t + .32, g); o.frequency.exponentialRampToValueAtTime(low ? 52 : 170, t + .1); };
+  const shake = (t, v) => { const g = C.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0004, t + .07); g.connect(dry); osc('sine', 1250, t, t + .09, g); }; // lágur trésmellur
+  const bell = (f, t, v) => { const g = C.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0004, t + 2.2); g.connect(dry); const w = C.createGain(); w.gain.value = .8; g.connect(w).connect(verb); osc('sine', f, t, t + 2.3, g); const h = C.createGain(); h.gain.value = .22; h.connect(g); osc('sine', f * 2.76, t, t + 1.2, h); };
+  const tick = t => { const e = 30 / (st.ride ? Math.max(cur.bpm, 90) * 1.16 : cur.bpm), bar = step >> 3, i = step & 7, [root, tones] = CH[cur.ch[bar]], dark = cur === STEF.nott, solo = round % 2 === 1 && !st.ride; // önnur hver umferð er bara harpa, svo lagið andi
+    const a = cur.arp[i], hum = ((step * 7919) % 13) / 13 * .012; if (a >= 0) harp(tones[a], t + hum, (dark ? .10 : .115) * (i ? .82 : 1)); if (dark && i === 6 && bar % 2) bell(tones[5] * 2, t, .022);
+    if (!i) { strings(dark ? tones.slice(0, 3) : tones.slice(1, 4), t, e * 8, dark ? .013 : .016); if (!st.ride) bass(root, t, e * 6, .10); }
+    if (st.ride) { if (i === 0 || i === 3 || i === 4 || i === 6) bass(i === 3 ? root * 1.5 : root, t, e * .9, .15); if (i === 0 || i === 4) drum(t, .30, true); if (i === 3 || i === 6 || i === 7) drum(t, .11, false); shake(t, i % 2 ? .02 : .034); }
+    if (!solo) for (const m of mel) if (m.t === step) { if (dark && !st.ride) flute(m.f, t, m.l * e * .96, .075); else { flute(m.f, t, m.l * e * .96, st.ride ? .12 : .10); if (st.ride) strings([m.f / 2], t, m.l * e, .02); } }
+    if (++step >= cur.ch.length * 8) { step = 0; round++; } if (!(step & 31)) { const w = st.night > .5 ? STEF.nott : STEF.kvold; if (w !== cur) { cur = w; step = 0; round = 0; mel = starts(cur.mel); } } return e; };
+  const init = (ctx, dest) => { C = ctx; out = C.createGain(); out.gain.value = 0; const cp = C.createDynamicsCompressor(); cp.threshold.value = -16; cp.ratio.value = 3; out.connect(cp).connect(dest || C.destination); dry = C.createGain(); dry.connect(out); verb = C.createGain(); const damp = C.createBiquadFilter(), vg = C.createGain(); damp.type = 'lowpass'; damp.frequency.value = 2200; vg.gain.value = .34; verb.connect(damp);
+    for (const [sek, hlid] of [[.113, -.6], [.171, .6], [.263, 0]]) { const d = C.createDelay(.5), f = C.createGain(); d.delayTime.value = sek; f.gain.value = .42; damp.connect(d); d.connect(f).connect(d); if (C.createStereoPanner) { const p = C.createStereoPanner(); p.pan.value = hlid; d.connect(p).connect(vg); } else d.connect(vg); } vg.connect(out); // bergmál: þrjú endurköst í stað þungs hljómsalar
+    mel = starts(cur.mel); next = C.currentTime + .15; };
+  const level = () => st.on ? st.night > .5 && !st.ride ? .44 : .56 : 0;
+  const pump = until => { while (next < until) next += tick(next); };
+  const start = (ctx, dest) => { clearInterval(timer); init(ctx, dest); timer = setInterval(() => { if (C.state !== 'running') return; out.gain.setTargetAtTime(level(), C.currentTime, .4); if (!st.on) { next = C.currentTime + .1; return; } if (next < C.currentTime) next = C.currentTime + .05; pump(C.currentTime + .35); }, 90); };
+  return { start, set: o => Object.assign(st, o), get on() { return st.on; }, get now() { return { step, round, night: cur === STEF.nott }; },
+    taka: async (sek, plan, R = 32000) => { const x = new OfflineAudioContext(2, sek * R, R); init(x); out.gain.value = .8; for (const [t, o] of plan) { pump(t); Object.assign(st, o); } pump(sek - 2); return x.startRendering(); } }; // taka: upptaka fyrir prófanir
+})();

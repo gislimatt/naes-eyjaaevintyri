@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<title>NÆS eyjaævintýri</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Ævintýraleikur fyrir krakka í Vestmannaeyjum. Bjargaðu lundapysjum, dorgaðu, tíndu jurtir og eldaðu með Gísla Matt á NÆS.">
+<meta property="og:type" content="website"><meta property="og:title" content="NÆS eyjaævintýri"><meta property="og:description" content="Ævintýraleikur fyrir krakka í Vestmannaeyjum. Bjargaðu lundapysjum, dorgaðu, tíndu jurtir og eldaðu með Gísla Matt á NÆS."><meta property="og:url" content="https://gislimatt.github.io/naes-eyjaaevintyri/"><meta property="og:image" content="https://gislimatt.github.io/naes-eyjaaevintyri/deilimynd.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="is_IS"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="ikon/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="ikon/vafri-32.png"><link rel="icon" type="image/png" sizes="48x48" href="ikon/vafri-48.png">
+<link rel="apple-touch-icon" sizes="152x152" href="ikon/ipad-152.png"><link rel="apple-touch-icon" sizes="167x167" href="ikon/ipad-167.png"><link rel="apple-touch-icon" sizes="180x180" href="ikon/ipad-180.png">
+<link rel="manifest" href="leikur.webmanifest"><meta name="theme-color" content="#0f6f8f"><meta name="apple-mobile-web-app-title" content="Eyjaævintýri"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:500;font-display:swap;src:url(letur/baloo-2-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:"Baloo 2";font-weight:500;font-display:swap;src:url(letur/baloo-2-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2212}
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(letur/baloo-2-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(letur/baloo-2-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2212}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(letur/baloo-2-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(letur/baloo-2-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2212}
+:root{color-scheme:light;--ink:#1d2126;--white:#fff;--beak:#ff6b1a;--beak2:#c9470a;--sea:#0f6f8f;--soft:#e3f1f4;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#8fcbe0;color:var(--ink);font:500 17px/1.35 "Baloo 2",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;touch-action:manipulation}
+.btn{background:var(--beak);color:#1d1006;font-weight:800;font-size:20px;border-radius:16px;padding:10px 24px;min-height:52px;box-shadow:0 5px 0 var(--beak2)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--beak2)}.btn[disabled]{background:#d5dcde;box-shadow:0 5px 0 #b3bdc0;color:#5a6468}
+.btn.alt{background:#fff;box-shadow:0 5px 0 #c4d3d8}
+:focus-visible{outline:4px solid var(--sea);outline-offset:2px}
+[hidden]{display:none!important}
+.over{position:fixed;inset:0;display:flex;padding:calc(16px + var(--st)) calc(16px + var(--sr)) calc(16px + var(--sb)) calc(16px + var(--sl));z-index:20}
+.card{background:#fff;border-radius:26px;padding:20px 22px;box-shadow:0 14px 40px #0a2c3a55;max-height:100%;overflow-y:auto;touch-action:pan-y}
+h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="NÆS eyjaævintýri"></canvas>
+
+<style>
+#title{flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
+#title h1{text-wrap:balance;font-size:clamp(42px,9vw,96px);color:#fff;letter-spacing:-.02em;text-shadow:0 .05em 0 #1d2126,0 .12em .3em #0a2c3a66;margin-top:2vh}
+@media (max-height:480px){#title h1{font-size:min(74px,9vw)}}
+#title p{margin:6px 0 0;font-size:clamp(17px,2.4vw,24px);font-weight:700;color:#fff;text-shadow:0 2px 6px #0a2c3a}
+.tunga{position:absolute;right:calc(14px + var(--sr));top:calc(14px + var(--st));min-height:46px;font-size:17px;padding:4px 18px}
+#slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(860px,100%)}
+@media(max-width:640px){#slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slot{background:#fff;border-radius:22px;padding:14px 10px;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 6px 0 #1d212633;width:100%}
+.slot b{font-size:22px;line-height:1.1;overflow-wrap:anywhere}.slot small{font-size:15px;color:#46545a}.slot i{width:44px;height:44px;border-radius:50%;border:5px solid #1d2126;position:relative}
+.slot.new i{background:var(--beak)}.slot.new i::before,.slot.new i::after{content:"";position:absolute;background:#1d2126;border-radius:3px;inset:15px 7px}.slot.new i::after{transform:rotate(90deg)}
+.wrapslot{position:relative}.del{position:absolute;right:4px;top:4px;background:none;font-size:14px;padding:8px 10px;min-height:44px;color:#7a3527;border-radius:12px}
+#load{font-weight:800;font-size:22px;color:#fff;text-shadow:0 2px 6px #0a2c3a;padding:20px}
+</style>
+<section class="over" id="title">
+  <div><h1 data-nafn>NÆS eyjaævintýri</h1><p>Hver ætlar að leika?</p></div>
+  <button class="btn alt tunga">English</button><button class="btn alt" id="umtakki">Um leikinn</button>
+  <div id="load">Eyjan rís úr sjónum…</div>
+  <div id="slots" hidden></div>
+</section>
+<style>
+#umtakki{position:absolute;left:calc(14px + var(--sl));top:calc(14px + var(--st));min-height:46px;font-size:17px;padding:4px 18px}
+@media(max-width:700px){#title h1{margin-top:62px}}
+#um{align-items:center;justify-content:center;z-index:30;background:#0f6f8f99}#um .card{width:min(760px,100%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0;overflow:hidden}#um h2{padding:18px 22px 8px}#umb{overflow-y:auto;touch-action:pan-y;padding:0 22px 14px}#umb p{margin:0 0 6px;font-size:17px}#umb h3{font-size:20px;font-weight:800;margin:14px 0 8px;line-height:1.1}
+.umlisti{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px}.umlisti>div{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:8px 12px 8px 8px}.umlisti img{width:54px;height:54px;flex:none}.umlisti b{display:block;font-size:18px;font-weight:800;line-height:1.15}.umlisti small{display:block;font-size:15px;line-height:1.25}
+#um .btn{margin:12px 22px 20px}@media(max-height:480px){#um h2{padding-top:12px;font-size:23px}#um .btn{margin:8px 22px 14px;min-height:46px;padding:5px}}
+</style>
+<section class="over" id="um" hidden><div class="card"><h2 data-nafn>NÆS eyjaævintýri</h2><div id="umb"></div><button class="btn">Byrja að leika</button></div></section>
+
+<style>
+#maker{justify-content:flex-end;align-items:center;pointer-events:none}#maker .card{pointer-events:auto;width:min(400px,100%);display:grid;gap:12px}
+@media(max-width:700px) and (orientation:portrait){#maker{align-items:flex-end}}
+#nafn{width:100%;font-size:22px;font-weight:700;border:3px solid #c4d3d8;border-radius:14px;padding:8px 14px;user-select:text;-webkit-user-select:text;background:#fff;color:var(--ink)}
+#maker header{display:flex;justify-content:space-between;align-items:center;gap:10px}#dice{font-size:17px;min-height:44px;padding:4px 16px}
+#maker .card{max-height:100%;grid-template-rows:auto auto auto minmax(0,1fr) auto;overflow:hidden}#picks{display:grid;gap:12px;align-content:start;overflow-y:auto;touch-action:pan-y;padding:4px;height:min(380px,40vh)}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tab{background:var(--soft);border-radius:12px;min-height:46px;font-weight:800;padding:4px}.tab[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-height:480px){#picks{height:auto}#maker .card{gap:7px;padding:12px 16px}#maker h2{font-size:21px}#nafn{font-size:18px;padding:4px 12px}}
+@media(max-width:700px) and (orientation:portrait){#picks{height:23vh}#maker .card{gap:9px;padding:14px 18px;max-height:56%}#maker h2{font-size:23px}#nafn{font-size:18px;padding:5px 12px}}
+.pick{display:grid;gap:4px}.pick span{font-weight:700}.pick div{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #c4d3d8}.sw[aria-pressed=true]{box-shadow:0 0 0 5px var(--sea)}
+.tx{border-radius:12px;padding:6px 13px;min-height:44px;background:var(--soft);font-weight:700}.tx[aria-pressed=true]{background:var(--sea);color:#fff}
+</style>
+<section class="over" id="maker" hidden><div class="card">
+  <header><h2>Hver ert þú?</h2><button class="btn alt" id="dice">Koma á óvart</button></header>
+  <input id="nafn" maxlength="12" placeholder="Nafnið þitt" aria-label="Nafnið þitt" autocomplete="off" spellcheck="false">
+  <div id="tabs" role="group" aria-label="Flokkar"></div>
+  <div id="picks"></div>
+  <button class="btn" id="go">Af stað!</button>
+</div></section>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}#hud>*{position:absolute}#hud button{pointer-events:auto}
+#quest{left:calc(12px + var(--sl));top:calc(12px + var(--st));background:#fff;border-radius:18px;padding:8px 16px;text-align:left;max-width:min(340px,69vw);box-shadow:0 4px 0 #1d212633;min-height:52px}
+#quest{display:flex;align-items:center;gap:12px}#klukka{font-weight:800;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;padding-right:12px;border-right:2px solid #1d212622}#svefn{position:fixed;inset:0;z-index:20;background:#0c1b3a;opacity:0;transition:opacity .65s}#svefn.dimmt{opacity:1}#svefn[hidden]{display:none}@media(max-width:480px){#quest{gap:9px;padding:8px 12px}#klukka{font-size:21px;padding-right:9px}#quest b{font-size:16px}#quest small{font-size:13px}}@media(max-width:380px){#quest{gap:7px;padding:8px 10px}#klukka{font-size:18px;padding-right:7px}#quest b{font-size:15px}#quest small{font-size:12px}#viti .stada{font-size:16px!important;gap:9px!important;padding:8px 12px!important}}
+#quest b{display:block;font-weight:800;font-size:18px;line-height:1.15}#quest small{white-space:nowrap;font-size:15px;color:#3c4a50;line-height:1.2;display:block}
+#vinstri{left:calc(12px + var(--sl));top:calc(74px + var(--st));display:grid;gap:8px;justify-items:start}.sjor #eign{display:none}#boost{display:grid;gap:7px;justify-items:start}#boost[hidden]{display:none}#boost div{border-radius:14px;padding:4px 14px;font-weight:800;font-size:16px;color:#1d1006;box-shadow:0 3px 0 #1d212633}
+.uppskrift{margin:4px 0 12px;padding-left:22px;font-size:19px;line-height:1.5}#hiti{left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:8px 18px 8px 12px;box-shadow:0 4px 0 #1d212633}#hiti[hidden]{display:none}#hiti i{width:18px;height:46px;border-radius:9px;background:#e8e4d8;position:relative;overflow:hidden}#hiti i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h,20%);background:var(--c,#5fa8d8);border-radius:9px;transition:height .25s}#hiti b{display:block;font-size:24px;line-height:1.1}#hiti small{font-size:15px;font-weight:700}#eign{position:fixed;left:50%;top:calc(12px + var(--st));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:calc(100vw - 760px)}#eign[hidden]{display:none}#eign div{display:flex;align-items:center;gap:3px;background:#fff;border-radius:14px;padding:2px 10px 2px 5px;box-shadow:0 3px 0 #1d212633}#eign img{width:34px;height:34px}#eign b{font-size:18px;font-weight:800}#eign .nog{background:#d9f5c4}
+@media (max-width:1200px){#eign{position:static;max-width:250px;transform:none;justify-content:flex-start;gap:4px}#eign div{padding:1px 8px 1px 3px}#eign img{width:28px;height:28px}#eign b{font-size:16px}}
+@media (max-width:620px){#eign{max-width:calc(100vw - 150px)}.touch #act{right:calc(14px + var(--sr));bottom:calc(136px + var(--sb));max-width:calc(100vw - 190px);white-space:normal;line-height:1.1;font-size:19px;padding:0 16px}.touch #act2{right:calc(14px + var(--sr));bottom:calc(224px + var(--sb))}#hiti{bottom:calc(300px + env(safe-area-inset-bottom,0px))}}
+@media (max-height:480px){#eign{max-width:340px}.dorg #tools{display:none}}
+.smamynd{width:48px;height:48px;vertical-align:middle;margin-right:6px}
+#quest.late{background:#ffe1a8}
+#mini{right:calc(12px + var(--sr));top:calc(12px + var(--st));width:clamp(96px,17vmin,150px);aspect-ratio:1;border-radius:50%;padding:0;overflow:hidden;border:5px solid #fff;background:#7cc4d8;box-shadow:0 4px 0 #1d212633}#mini canvas{width:100%;height:100%;display:block}
+#stam{left:50%;bottom:calc(22px + var(--sb));transform:translateX(-50%);width:min(240px,34vw);height:18px;background:#1d2126;border-radius:9px;padding:4px;opacity:0;transition:opacity .3s}#stam i{display:block;height:100%;border-radius:5px;background:#7ed957;width:100%}#stam.low i{background:#ff5a3c}
+#joy{left:calc(26px + var(--sl));bottom:calc(26px + var(--sb));width:132px;height:132px;border-radius:50%;background:#ffffff4d;border:4px solid #ffffffb0}#joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #1d212644}
+#jump,#act{border-radius:50%;font-weight:800;box-shadow:0 5px 0 #1d212644;touch-action:none}
+#jump{right:calc(24px + var(--sr));bottom:calc(28px + var(--sb));width:92px;height:92px;background:#fff;font-size:18px}
+#act{right:calc(128px + var(--sr));bottom:calc(40px + var(--sb));min-width:108px;height:76px;border-radius:38px;padding:0 22px;background:var(--beak);color:#1d1006;font-size:21px;box-shadow:0 5px 0 var(--beak2);white-space:nowrap}
+#act:active,#jump:active{transform:translateY(3px)}
+#act kbd{font:800 14px/1 inherit;background:#fff;border-radius:6px;padding:3px 7px;margin-left:8px}.touch #act kbd{display:none}
+#act2{position:absolute;right:calc(128px + var(--sr));bottom:calc(128px + var(--sb));min-width:108px;height:56px;border-radius:28px;padding:0 20px;background:#fff;font-weight:800;font-size:19px;box-shadow:0 5px 0 #1d212644;touch-action:none;white-space:nowrap}#act2[hidden],#act[hidden]+#act2,.sjor #act2{display:none}#act2 kbd{font:800 14px/1 inherit;background:#e4f0f3;border-radius:6px;padding:3px 7px;margin-left:8px}.touch #act2 kbd{display:none}body:not(.touch) #act2{right:50%;transform:translateX(50%);bottom:calc(130px + var(--sb));height:52px}body:not(.touch) #joy{display:none}body:not(.touch) #jump{display:none}body:not(.touch) #act{right:50%;transform:translateX(50%);bottom:calc(60px + var(--sb));height:58px}
+#toast{pointer-events:none;left:50%;top:calc(16% + var(--st));transform:translateX(-50%);display:grid;gap:8px;justify-items:center;width:min(480px,92vw)}#toast div{background:#1d2126;color:#fff;border-radius:16px;padding:8px 18px;font-weight:700;font-size:19px;text-align:center;animation:pop .25s}
+@media (max-width:620px){#toast{top:calc(262px + var(--st))}#toast div{font-size:17px}}@media (max-height:480px){#toast{top:auto;bottom:calc(52px + var(--sb));left:calc(50% - 60px);width:min(360px,calc(100vw - 520px))}#act,#act2,#jump{z-index:2}#toast div{font-size:16px;padding:6px 14px}}.sjor #toast{top:auto;bottom:calc(150px + var(--sb))}@media (max-width:700px) and (orientation:portrait){.sjor #toast{left:calc(14px + var(--sl));transform:none;justify-items:start;width:calc(100vw - 160px);bottom:calc(190px + var(--sb))}}@media (max-height:480px){.sjor #toast{bottom:calc(20px + var(--sb))}}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+#go{position:sticky;bottom:0;z-index:1;box-shadow:0 5px 0 var(--beak2),0 6px 0 14px #fff}
+#place{left:0;right:0;top:24%;text-align:center;color:#fff;font-weight:800;font-size:clamp(34px,7vw,64px);line-height:1;text-shadow:0 .05em 0 #1d2126,0 .1em .3em #0a2c3a88;opacity:0;transition:opacity .5s}
+#tools{right:calc(12px + var(--sr));top:calc(26px + var(--st) + clamp(96px,17vmin,150px));display:grid;gap:8px}#tools button{background:#fff;border-radius:14px;min-height:44px;padding:4px 12px;font-weight:700;font-size:15px;box-shadow:0 3px 0 #1d212633}
+</style>
+<div id="hud" hidden>
+  <button id="quest" aria-label="Opna verkefni"><time id="klukka" data-nafn></time><span><b></b><small></small></span></button>
+  <button id="mini" aria-label="Opna kort"><canvas width="220" height="220"></canvas></button>
+  <div id="tools"><button id="snd">Hljóð á</button><button id="menu">Valmynd</button></div>
+  <div id="place"></div><div id="toast" role="status"></div>
+  <div id="vinstri"><div id="eign" hidden></div><button id="kraftar" hidden><span>Kraftar</span> <b>0</b></button><div id="boost" hidden></div></div>
+  <div id="hiti" hidden><i></i><span><b></b><small></small></span></div>
+  <div id="stam"><i></i></div>
+  <div id="joy"><i></i></div>
+  <button id="act" hidden></button><button id="act2" hidden></button><button id="jump">Hoppa</button>
+</div>
+
+<style>
+#talk{align-items:flex-end;justify-content:center}#talk .card{width:min(640px,100%);padding:18px 22px}#talk b{color:var(--sea);font-size:20px}#talk p{margin:4px 0 12px;font-size:21px;line-height:1.3}
+#talk .btn{float:right}
+#flug{position:fixed;inset:0;z-index:8;touch-action:none;user-select:none;-webkit-user-select:none;text-align:center}.flug #hud>*{visibility:hidden}.flug #toast{visibility:hidden}
+#flug.mynd::before,#flug.mynd::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#0c0f13;animation:rammi .4s}#flug.mynd::before{top:0}#flug.mynd::after{bottom:0}
+#flug .efst{position:absolute;left:50%;top:calc(14px + var(--st));transform:translateX(-50%);width:min(460px,calc(100vw - 28px));background:#fff;border-radius:20px;padding:10px 18px 12px}#flug h2{font-size:22px;margin:0}#flug p{margin:2px 0 0;font-size:17px;line-height:1.25}
+#flug .btn,#viti .btn{position:absolute;right:calc(34px + var(--sr));bottom:calc(34px + var(--sb));width:136px;height:136px;border-radius:50%;padding:0;font-size:24px;background:radial-gradient(circle,#fff 61%,#0000 62%),conic-gradient(#ff6b1a var(--v,0%),#cfe3e8 0);box-shadow:0 5px 0 #1d212644}#viti .btn.of{background:radial-gradient(circle,#ffd0c4 61%,#0000 62%),conic-gradient(#d8331f var(--v,0%),#ffe4dc 0)}#flug .btn.nuna,#viti .btn.nuna{background:radial-gradient(circle,#7ed957 61%,#0000 62%),conic-gradient(#2f8f1e var(--v,0%),#d9f5cc 0)}
+#flug .haetta,#viti .haetta{position:absolute;left:calc(18px + var(--sl));bottom:calc(34px + var(--sb));background:#fff;border-radius:14px;min-height:46px;padding:4px 18px;font-weight:700}
+#viti{position:fixed;inset:0;z-index:8;touch-action:none;user-select:none;-webkit-user-select:none;text-align:center}#viti [hidden]{display:none}
+#viti .stada{position:absolute;left:50%;top:calc(12px + var(--st));transform:translateX(-50%);display:flex;gap:14px;align-items:center;background:#1d2126;color:#fff;border-radius:18px;padding:8px 18px;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}#viti .stada b{font-size:24px}#viti .stada span+span{border-left:2px solid #ffffff44;padding-left:14px}
+#viti .texti{position:absolute;left:0;right:0;top:17vh;color:#fff;font-weight:800;font-size:clamp(34px,9vw,96px);line-height:1;text-shadow:0 .05em 0 #1d2126,0 .1em .3em #0a2c3a88;opacity:0;pointer-events:none}#viti .syna{animation:stokk 1.7s both}#viti .daufur{font-size:clamp(32px,7vw,68px)}
+#viti .hvad{position:absolute;left:50%;top:calc(66px + var(--st));transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 28px));background:#fff;border-radius:14px;padding:6px 16px;margin:0;font-size:17px;line-height:1.25;pointer-events:none}
+#viti .lok{position:absolute;left:50%;bottom:calc(5vh + var(--sb));transform:translateX(-50%);width:min(520px,calc(100vw - 24px));background:#fff;border-radius:24px;padding:14px 20px 18px;box-shadow:0 5px 0 #1d212633}#viti .lok p{margin:4px 0 12px;font-size:17px}#viti .lok div{display:flex;gap:8px;justify-content:center}#viti .lok button{border-radius:16px;min-height:50px;padding:6px 22px;font-size:18px;font-weight:800;background:var(--soft)}#viti .lok button:first-child{background:var(--beak)}#viti:has(.lok:not([hidden])) .haetta{display:none}
+#flug .midja{position:absolute;left:0;right:0;top:13vh;color:#fff;font-weight:800;line-height:1;text-shadow:0 .05em 0 #1d2126,0 .1em .3em #0a2c3a88;pointer-events:none}#flug .tala{font-size:clamp(34px,8vw,84px);font-variant-numeric:tabular-nums}#flug .stj{font-size:clamp(34px,7vw,64px);color:#ffc93c}
+#flug.mynd .efst{background:none;color:#fff;top:auto;bottom:calc(11vh + var(--sb));text-shadow:0 2px 0 #1d2126,0 0 10px #0a2c3a}#flug.mynd p{font-size:clamp(20px,3.4vw,32px);font-weight:800}#flug.mynd h2,#flug.mynd button{display:none}
+@media(max-height:480px){#flug .efst{top:calc(8px + var(--st));padding:6px 14px 8px}#flug h2{font-size:18px}#flug p{font-size:15px}#flug .btn,#viti .btn{bottom:calc(18px + var(--sb));width:116px;height:116px}#flug .haetta,#viti .haetta{bottom:calc(18px + var(--sb))}}
+#panel{align-items:center;justify-content:center;background:#0f6f8f66}#panel .card{width:min(680px,100%)}#panel header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:2px solid var(--soft)}.row b{font-size:20px;font-weight:800;line-height:1.15}.row small{font-size:16px;color:#3c4a50}.row .btn{font-size:17px;min-height:46px;padding:6px 16px}
+.row meter,.prog{grid-column:1/-1;height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;background:#54b339;border-radius:5px}
+.inv{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.inv span{background:var(--soft);border-radius:12px;padding:5px 12px;font-weight:700;font-size:16px}
+.ok{color:#2c7a18;font-weight:700}.no{color:#a33b12;font-weight:700}
+.naeslogo{display:block;width:150px;margin:0 auto 12px}.glas{display:inline-block;width:16px;height:20px;border-radius:3px 3px 7px 7px;border:2px solid #1d2126;margin-right:9px;vertical-align:-4px}
+#bigmap{width:100%;display:block;border-radius:16px;touch-action:none}
+</style>
+<section class="over" id="naes" hidden><div class="card"><img class="mynd" alt="" hidden><b data-nafn>Gísli Matt</b><div class="txt"></div><div class="val"></div></div></section>
+<section class="over" id="talk" hidden><div class="card"><b></b><p></p><button class="btn">Áfram</button></div></section>
+<style>
+#fish{position:fixed;z-index:6;left:50%;bottom:calc(14px + var(--sb));transform:translateX(-50%);width:min(440px,calc(100vw - 24px));background:#fff;border-radius:22px;padding:12px 16px 14px;box-shadow:0 5px 0 #1d212633;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#fish[hidden]{display:none}#fish b{font-size:20px;font-weight:800;line-height:1.15}#fish p{margin:2px 0 10px;font-size:16px;line-height:1.25}#fish .btn{flex:1;min-height:62px;font-size:23px;touch-action:none}#fish .btn.nuna{background:#e8372c;color:#fff;box-shadow:0 5px 0 #a3221a}
+#fish .takkar{display:flex;gap:10px}#fish .haetta{padding:0 16px;border-radius:18px;background:var(--soft);font-weight:700}
+#fbar,#fbar2{height:20px;border-radius:10px;background:#1d2126;padding:4px;margin-bottom:7px}#fbar2{height:12px;padding:3px;margin-bottom:11px}#fbar[hidden],#fbar2[hidden]{display:none}#fbar i,#fbar2 i{display:block;height:100%;width:0;border-radius:7px;background:#7ed957}#fbar2 i{background:#7cc4d8}
+.dorg #joy,.dorg #jump,.dorg #place{display:none}@media (max-height:480px){#fish{left:auto;right:calc(12px + var(--sr));transform:none;width:min(330px,46vw)}.dorg #toast{display:none}}
+.flipar{display:flex;gap:8px;margin:10px 0 4px}
+</style>
+<section id="fish" hidden><b></b><p></p><div id="fbar" hidden aria-label="Álagið á línunni"><i></i></div><div id="fbar2" hidden aria-label="Hversu nálægt fiskurinn er"><i></i></div><div class="takkar"><button class="haetta">Hætta</button><button class="btn">Kippa</button></div></section>
+<style>
+#sprang{position:fixed;inset:0;z-index:8;touch-action:none;user-select:none;-webkit-user-select:none}#sprang::before,#sprang::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#0c0f13;animation:rammi .4s}#sprang::before{top:0}#sprang::after{bottom:0}@keyframes rammi{from{height:0}}
+.spranga #hud>*,.inni #hud>*{visibility:hidden}
+#kraftar{background:#fff;border-radius:16px;min-height:44px;padding:4px 8px 4px 16px;font-weight:800;font-size:17px;box-shadow:0 4px 0 #1d212633}#kraftar[hidden]{display:none}#kraftar b{display:inline-block;min-width:28px;margin-left:6px;padding:2px 7px;border-radius:10px;background:var(--beak);text-align:center}.sjor #kraftar{display:none}
+@media(max-height:480px){#vinstri{grid-template-columns:auto auto;justify-content:start}#vinstri #eign{grid-column:1/-1}}
+#naes{align-items:flex-end;justify-content:center;background:none}#naes .card{width:min(760px,100%);padding:14px 20px;max-height:50vh;overflow-y:auto}#naes .card>b{color:var(--sea);font-size:20px}#naes .txt{margin:2px 0 10px}#naes p{margin:0 0 4px;font-size:20px;line-height:1.3}#naes .mynd{float:right;width:132px;height:176px;object-fit:contain;margin:0 0 8px 14px;border-radius:12px;background:#fff}#naes .mynd[hidden]{display:none}#naes .val{display:flex;flex-wrap:wrap;gap:8px}#naes .val .btn{display:flex;align-items:center;gap:6px;min-height:50px;font-size:17px;padding:4px 16px}#naes .val img{width:38px;height:38px;margin:-2px 0 -2px -8px}#naes .val .btn:disabled{opacity:.4}
+#naes .jurt{display:flex;align-items:center;gap:6px;flex:1 1 300px;font-weight:700}#naes .jurt img{margin:0}#naes .jurt span{flex:1}#naes .jurt b{min-width:66px;text-align:center;font-variant-numeric:tabular-nums}#naes .jurt button{width:44px;min-height:44px;padding:0;font-size:22px;font-weight:800}#naes .jurt button:disabled{opacity:.35}
+@media(max-width:620px){#naes .mynd{width:96px;height:128px}#naes p{font-size:18px}#naes .val{gap:6px}#naes .val>.btn{font-size:15px;padding:3px 10px;min-height:46px;flex:1 1 44%;justify-content:center}#naes .val>.btn:only-child{flex:none;font-size:17px;padding:4px 18px}}@media(max-height:480px){#naes{justify-content:flex-end}#naes .card{width:min(52vw,460px);max-height:calc(100vh - 20px);padding:10px 14px}#naes p{font-size:17px}}
+#sprang .texti{position:absolute;left:0;right:0;top:15vh;text-align:center;color:#fff;font-weight:800;font-size:clamp(30px,7vw,76px);line-height:1;text-shadow:0 .05em 0 #1d2126,0 .1em .3em #0a2c3a88;opacity:0}#sprang .syna{animation:stokk 1.7s both}#sprang .daufur{font-size:clamp(24px,5vw,46px)}@keyframes stokk{0%{opacity:0;transform:scale(1.7)}14%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+#sprang .btn{position:absolute;right:calc(34px + var(--sr));bottom:calc(9vh + 26px + var(--sb));width:132px;height:132px;border-radius:50%;padding:0;font-size:23px;background:#fff;box-shadow:0 5px 0 #1d212644}#sprang .btn i{position:absolute;inset:0;border-radius:50%;border:6px solid #fff;pointer-events:none}#sprang .btn.nuna{background:#7ed957}#sprang .btn.nuna i{border-color:#7ed957}
+#sprang .hvad{position:absolute;left:50%;bottom:calc(9vh + 14px + var(--sb));transform:translateX(-50%);max-width:min(420px,calc(100vw - 210px));background:#1d2126;color:#fff;border-radius:14px;padding:6px 16px;font-weight:700;text-align:center;margin:0}@media (max-width:620px){#sprang .hvad{left:14px;transform:none}}
+#sprang .hopp{position:absolute;right:calc(14px + var(--sr));top:calc(9vh + 12px);background:#fff;border-radius:14px;min-height:44px;padding:4px 16px;font-weight:700;z-index:2}
+#sprang .lok{position:absolute;left:50%;bottom:calc(5vh + var(--sb));transform:translateX(-50%);width:min(520px,calc(100vw - 24px));background:#fff;border-radius:24px;padding:14px 20px 18px;text-align:center;z-index:2;box-shadow:0 5px 0 #1d212633}#sprang .lok .stj{font-size:44px;line-height:1;color:#e8930c}#sprang .lok p{margin:4px 0 12px;font-size:17px}#sprang .lok div:last-child{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#sprang .lok button{position:static;width:auto;height:auto;border-radius:16px;min-height:50px;padding:6px 18px;font-size:18px;font-weight:800;background:var(--soft)}#sprang .lok button:first-child{background:var(--beak)}
+.kraftur{background:#d9f5c4;border-radius:14px;padding:8px 14px;font-weight:700}
+</style>
+<section id="sprang" hidden><div class="texti" role="status"></div><p class="hvad" hidden></p><button class="hopp">Hætta</button><button class="btn" hidden>Stökkva!<i></i></button><div class="lok" hidden><h2 data-nafn></h2><div class="stj"></div><p></p><div><button>Aftur</button><button>Horfa aftur</button><button>Hætta</button></div></div></section>
+<div id="svefn" hidden></div>
+<section id="tur" hidden><p></p><div id="dypt" hidden aria-label="Dýpi króksins"><i class="torfa"></i><i class="lin"></i><i class="krokur"></i></div><div id="krokar" hidden></div><button class="heim">Heim</button><button class="btn" hidden>Renna færi</button></section>
+<style>
+#tur{position:fixed;inset:0;z-index:6;pointer-events:none;user-select:none;-webkit-user-select:none}#tur[hidden]{display:none}#tur button{pointer-events:auto;touch-action:none}
+#tur p{position:absolute;left:50%;top:calc(96px + var(--st,0px));transform:translateX(-50%);width:max-content;max-width:min(460px,calc(100vw - 32px));margin:0;background:#fff;border-radius:18px;padding:9px 18px;font-weight:700;font-size:18px;line-height:1.25;text-align:center;box-shadow:0 4px 0 #1d212633}#tur p:empty{display:none}
+#tur .btn{position:absolute;right:calc(26px + var(--sr));bottom:calc(30px + var(--sb));min-width:132px;min-height:76px;border-radius:38px;padding:0 24px;font-size:22px}#tur .btn[hidden]{display:none}#tur .btn.nuna{background:#7ed957;box-shadow:0 5px 0 #4f9c35}
+#tur .heim{position:absolute;left:calc(14px + var(--sl));top:84px;background:#fff;border-radius:14px;min-height:46px;padding:4px 18px;font-weight:700;box-shadow:0 4px 0 #1d212633}#tur .heim.nuna{background:var(--beak);font-size:20px}
+#dypt{position:absolute;right:calc(70px + var(--sr));bottom:calc(126px + var(--sb));width:46px;height:min(44vh,340px);border-radius:23px;background:linear-gradient(#7cc4d8,#1b5d8c 55%,#0c2440);border:4px solid #fff;box-shadow:0 5px 0 #1d212633;overflow:hidden}#dypt[hidden],#krokar[hidden]{display:none}#dypt i{position:absolute;left:0;right:0}#dypt .torfa{height:28%;background:repeating-linear-gradient(115deg,#ffd873 0 7px,#ffd873aa 7px 14px);border-radius:12px}#dypt .lin{left:50%;width:3px;margin-left:-1.5px;top:0;background:#fff}#dypt .krokur{height:16px;margin-top:-8px;left:11px;right:11px;border-radius:9px;background:#e8372c;border:3px solid #fff}#dypt.inni .krokur{background:#7ed957}
+#krokar{position:absolute;right:calc(128px + var(--sr));bottom:calc(132px + var(--sb));display:grid;gap:5px}#krokar img{width:42px;height:42px;opacity:.28;filter:grayscale(1)}#krokar img.a{opacity:1;filter:none}
+.sjor #jump,.sjor #act,.sjor #place,.sjor.veidir #joy{display:none!important}@media (max-width:700px) and (orientation:portrait){#tur p{top:calc(150px + var(--st,0px));left:calc(14px + var(--sl));transform:none;max-width:calc(100vw - 140px);font-size:16px}}@media (max-height:480px){#tur p{top:12px;left:calc(50% + 32px);max-width:min(330px,40vw);font-size:15px}#dypt{right:calc(190px + var(--sr));bottom:calc(22px + var(--sb));height:58vh}#krokar{right:calc(246px + var(--sr));bottom:calc(26px + var(--sb));gap:2px}#krokar img{width:36px;height:36px}#tur .btn{min-height:62px}}
+</style>
+<section id="viti" hidden><div class="stada"></div><div class="texti" role="status"></div><p class="hvad" hidden></p><button class="haetta">Hætta</button><button class="btn" hidden>Skjóta!</button><div class="lok" hidden><h2></h2><p></p><div><button>Aftur</button><button>Hætta</button></div></div></section>
+<section id="flug" hidden><div class="midja"><div class="tala" role="status"></div><div class="stj"></div></div><div class="efst"><h2></h2><p></p></div><button class="haetta">Hætta</button><button class="btn">Kasta!</button></section>
+<section class="over" id="panel" hidden><div class="card"><header><h2></h2><button class="btn alt" id="close">Loka</button></header><div id="pbody"></div></div></section>
+
+<script src="three.min.js"></script>
+<script src="eyjar.js"></script>
+<script src="klettur.js"></script>
+<script src="baer.js"></script>
+<script src="hus.js"></script>
+<script src="naes.js"></script>
+<script src="batur.js"></script>
+<script src="world.js"></script>
+<script src="stil.js"></script>
+<script src="personur.js"></script>
+<script src="krakki.js"></script>
+<script src="hetja.js"></script>
+<script src="hestar.js"></script>
+<script src="rugbraud.js"></script>
+<script src="sjomadur.js"></script>
+<script src="gisli.js"></script>
+<script src="midin.js"></script>
+<script src="tonlist.js"></script>
+<script src="dorg.js"></script>
+<script src="spranga.js"></script>
+<script src="flug.js"></script>
+<script src="bolti.js"></script>
+<script src="game.js"></script>
+<script src="enska.js"></script>
+</body>
+</html>

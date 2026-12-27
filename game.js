@@ -30,7 +30,7 @@ const SPOTS = [ // Aldrei við höfnina eða Skansinn: þar getur verið olía �
   { name: 'Nýja hraunið', x: 892, z: 196 },
   { name: 'Stórhöfði', x: -416, z: 1728 },
 ];
-const PLACES = [['Magnahúsið', -78.2, -108, 7], ['NÆS', -86, -101, 13], ['Heima', -24, 468, 12], ['Skansinn', 213, -169, 26], ['Herjólfsdalur', -520, -104, 80], ['Eldheimar', 237, 245, 16], ['Landakirkja', -5, 156, 16], ['Eldfell', 448, 360, 150], ['Helgafell', 244, 524, 120], ['Heimaklettur', 170, -384, 96],
+const PLACES = [['Magnahúsið', -78.2, -108, 3.4], ['NÆS', -86, -101, 13], ['Heima', -24, 468, 12], ['Skansinn', 213, -169, 26], ['Herjólfsdalur', -520, -104, 80], ['Eldheimar', 237, 245, 16], ['Landakirkja', -5, 156, 16], ['Eldfell', 448, 360, 150], ['Helgafell', 244, 524, 120], ['Heimaklettur', 170, -384, 96],
   ['Eiðið', -40, -340, 50], ['Sprangan', -243, -157, 19], ['Stórhöfði', -320, 1780, 180], ['Flugvöllurinn', -80, 680, 160], ['Smábátahöfnin', 36, -138, 26], ['Höfnin', -90, -190, 90], ['Nýja hraunið', 520, -40, 180], ['Miðbærinn', 10, -40, 60], ['Hásteinsvöllur', -314, 50, 22]];
 
 /* ---------- Vistun: fjögur hólf í þessu tæki ---------- */
@@ -222,7 +222,7 @@ const drawSheep = dt => { for (const s of sheep) { s.g.visible = !!s.near; if (!
 /* me.rug.st: 0 ekkert, 1 með deig, 2 grafið. n = góð brauð alls. me.rugbraud = brauð í pokanum, þau má geyma og gefa */
 const BAKSTUR = .5, HRAUN_SECONDS = 60, BOBBA = { x: -80.8, z: -100.5, a: PI + .3 }; let bobba = null, hitiN = 0, hitiFyrr = 0, hitiAtt = 0, graf = 0;
 const rug = () => me.rug ||= { st: 0, n: 0 };
-const buildBobba = () => { let b = null; for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) { const x = BOBBA.x + i * .7, z = BOBBA.z + j * .7, d = hypot(i, j); if (W.terrain(x, z) > 1 && !W.near(x, z).some(s => W.inside(s, x, z, 1)) && hypot(x - DOOR.x, z - DOOR.z) > 4.6 && hypot(x - PARK.x, z - PARK.z) > 5 && (!b || d < b[2])) b = [x, z, d]; } if (b) { BOBBA.x = b[0]; BOBBA.z = b[1]; } bobba = PERS.bobba(); bobba.g.scale.multiplyScalar(HS); { const y = W.ground(BOBBA.x, BOBBA.z); bobba.g.position.set(BOBBA.x, y + W.lyft(BOBBA.x, BOBBA.z, y), BOBBA.z); } scene.add(bobba.g); };
+const buildBobba = () => { let b = null; for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) { const x = BOBBA.x + i * .7, z = BOBBA.z + j * .7, d = hypot(i, j); if (W.terrain(x, z) > 1 && !W.near(x, z).some(s => W.inside(s, x, z, 1)) && hypot(x - DOOR.x, z - DOOR.z) > 4.6 && hypot(x - PARK.x, z - PARK.z) > 5 && (!b || d < b[2])) b = [x, z, d]; } if (b) { BOBBA.x = b[0]; BOBBA.z = b[1]; } bobba = PERS.bobba(); bobba.g.scale.multiply(new THREE.Vector3(.79, .73, .79)).multiplyScalar(HS); /* Amma Bobba er lágvaxin */ { const y = W.ground(BOBBA.x, BOBBA.z); bobba.g.position.set(BOBBA.x, y + W.lyft(BOBBA.x, BOBBA.z, y), BOBBA.z); } scene.add(bobba.g); };
 const byBobba = () => hypot(BOBBA.x - pl.p.x, BOBBA.z - pl.p.z) < 3;
 const segja = (l, end) => { pl.speed = 0; pl.a = atan2(BOBBA.x - pl.p.x, BOBBA.z - pl.p.z); talk(l, end, 'Amma Bobba'); };
 const faDeig = () => { const r = rug(); r.st = 1; r.grof = null; r.stadir = RUG.finnaStadi(r.stadir); jingle([440, 554, 659]); hud(); save(); toast('Þú ert með deig í fernu. Farðu með það upp á Eldfell!'); };
@@ -381,7 +381,7 @@ const buildExtras = () => { for (const r of W.STREETS) for (let i = 0; i < r.len
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 60, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#ffb27a', transparent: true, opacity: .22, side: THREE.DoubleSide, depthWrite: false, fog: false })); beam.position.set(s.x, s.y + 30, s.z); scene.add(beam); beams.push(beam); } };
 
 /* ---------- Spilarinn ---------- */
-const HOME = { x: -76, z: -100.6 }, WORLD = 6; // WORLD hækkar þegar eyjan breytist, svo gömul vistun lendi ekki inni í fjalli
+const HOME = { x: -80.5, z: -104.5, a: Math.atan2(-6.5, 6.5) }, WORLD = 6; // WORLD hækkar þegar eyjan breytist, svo gömul vistun lendi ekki inni í fjalli
 const pl = { p: new THREE.Vector3(HOME.x, 5, HOME.z), vy: 0, a: 0, on: true, swim: false, step: 0, kid: null, speed: 0, air: 0 };
 const view = { yaw: PI, pitch: .32, dist: 7.4, d: 7.4, held: 0 };
 const keys = {}, joy = { id: null, x: 0, y: 0, ox: 0, oy: 0 }, looks = new Map();
@@ -411,7 +411,7 @@ const movePlayer = dt => { if (mode === 'tur') return updTur(dt); if (mode === '
     else { pl.on = false; pl.air += dt; pl.vy = max(boost('thorskur') ? -3 : -32, pl.vy - GRAV * dt); p.y += pl.vy * dt; const g2 = W.ground(p.x, p.z, p.y + .9); if (p.y <= g2 && pl.vy <= 0) { p.y = g2; if (pl.air > .5) tone(160, 70, .1, .1); pl.vy = 0; pl.on = true; pl.air = 0; } }
     if (jumpAsk && pl.on) { pl.vy = JUMP * (boost('thorskur') ? 1.5 : 1); pl.on = false; jumpAsk = 0; p.y += .02; tone(280, 520, .13, .06); } }
   if (W.terrain(p.x, p.z) < -5 && W.coast(p.x, p.z) < -140) { toast('Of langt út! Hafnsögubáturinn skutlaði þér heim.'); goHome(); } };
-const goHome = () => { afBaki(true); pl.climb = null; pl.p.set(HOME.x, W.ground(HOME.x, HOME.z) + .1, HOME.z); pl.vy = 0; pl.on = true; pl.swim = false; view.yaw = PI; pl.ride = false; if (atv.g) parkHome(); };
+const goHome = () => { afBaki(true); pl.climb = null; pl.p.set(HOME.x, W.ground(HOME.x, HOME.z) + .1, HOME.z); pl.vy = 0; pl.on = true; pl.swim = false; pl.a = HOME.a; view.yaw = HOME.a + PI; pl.ride = false; if (atv.g) parkHome(); }; // á móti NÆS svo húsið sé það fyrsta sem sést
 
 /* ---------- Fjórhjólið ---------- */
 const atv = { g: null, x: 0, y: 0, z: 0, a: 0, v: 0, vy: 0, on: true, steer: 0, spin: 0, puff: 0 }, PARK = { x: -90.2, z: -103.9, a: 1.42 }; // við dyrnar á NÆS;
@@ -613,7 +613,7 @@ const drawPicks = () => { $('#tabs').replaceChildren(...PERS.TABS.map((t, i) => 
 $('#dice').onclick = () => { me.look = newLook(); me.hatOff = 1; dressUp(); drawPicks(); };
 $('#go').onclick = () => { me.name = $('#nafn').value.trim() || 'Bjargvættur'; $('#nafn').blur(); show('#maker', false); startPlay(makerNew); };
 $('#nafn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('#go').click(); });
-const startPlay = fresh => { mode = 'play'; view.pitch = .32; view.yaw = pl.a + PI;
+const startPlay = fresh => { mode = 'play'; view.pitch = fresh ? .2 : .32; if (fresh) pl.a = HOME.a; view.yaw = pl.a + PI;
   const same = !fresh && me.world === WORLD && [me.x, me.y, me.z].every(Number.isFinite); me.night ||= 1; me.got ||= 0; if (!fresh) { if (same) pl.p.set(me.x, me.y, me.z); else goHome(); pl.on = true; pl.vy = 0; }
   if (same && me.atv) parkAt(...me.atv); else parkHome();
   BOLTI.gold(boltiWins() >= 3); dressUp(); show('#hud'); if (same && me.t < 1) { time = me.dagur ? me.t : me.t * DAWN; if (!me.dagur) me.done = 0; me.late = 0; $('#quest').classList.remove('late'); fillTown(); hud(); } else startNight(); moveCam(0, true); 

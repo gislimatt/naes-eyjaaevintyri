@@ -132,10 +132,14 @@ const HER = V(.62, 0, .55), BAK = V(-3.9, 0, -.6), KR = V(-.62, 0, 1.55), st = S
 const hreinsa = g => { while (g.children.length) g.remove(g.children[0]); };
 SALUR.inn = scene => { SALUR.init(scene); rum.visible = true; Object.assign(st, { a: 'veifar', t: 0, ferd: 0, gefa: null }); hreinsa(hlutur); hreinsa(gisli.diskur); gisli.g.position.copy(HER); };
 SALUR.ut = () => { rum.visible = false; };
+/* Blómin frá Kötu: hver sending skreytir sinn hluta af salnum */
+const BLOM = [['m', [[2.73, .772, -.62, .95], [2.73, .772, -2.95, .95], [1.03, .772, -2.55, .95]]], ['s', [[3.24, .62, -1.98, 1.15], [3.24, .62, -4.72, 1.15], [.83, .772, -4.75, .95]]], ['a', [[-.97, .772, -3.4, 1.0], [-2.82, .772, -2.2, 1.0], [-1.07, .772, -5.35, 1.0]]], ['v', [[-1.75, 0, -.95, 2.1]]]]; let blomin = null, blomN = -1;
+SALUR.blom = n => { if (n === blomN) return; blomN = n; if (blomin) { rum.remove(blomin); blomin.traverse(o => o.geometry && o.geometry.dispose()); } rum.add(blomin = new T3.Group()); for (const [t, L] of BLOM.slice(0, n)) for (const [x, y, z, k] of L) { const b = PERS.blomapottur(t, k, 1); b.position.set(x, y, z); blomin.add(b); } };
 /* Hlutur fer úr höndum hetjunnar til Gísla */
 SALUR.gefa = o => { hreinsa(hlutur); hreinsa(gisli.diskur); const b = new T3.Box3().setFromObject(o), s = b.getSize(V()), c = b.getCenter(V()), k = .42 / max(s.x, s.y, s.z); o.scale.multiplyScalar(k); o.position.sub(c.multiplyScalar(k)); hlutur.add(o); st.gefa = 0; st.a = 'tekur'; };
 /* Hann fer inn í eldhús og kemur aftur með réttinn */
 SALUR.elda = (o, buid) => { st.ferd = .001; st.kemur = o; st.buid = buid; };
+SALUR.sleppa = () => { hreinsa(hlutur); st.gefa = null; };
 SALUR.taka = () => { hreinsa(gisli.diskur); st.a = 'stendur'; };
 const FERD = 1.25, IELDH = .7;
 SALUR.upd = dt => { st.t += dt; if (st.a === 'veifar' && st.t > 1.7) st.a = 'stendur'; if (st.gefa !== null) { st.gefa = min(1, st.gefa + dt / .7); }

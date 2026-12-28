@@ -12,6 +12,7 @@ const H = FYRSTA.H = {
   rabarbari: ['Rabarbari', 'Rauðir og súrir leggir. Laufblöðin á aldrei að borða!', 'Einhver sagði að með honum sæi maður lengra á kortinu.', jurt('rabarbari')],
   blodberg: ['Blóðberg', 'Lítil fjólublá blóm sem ilma á hrauninu.', 'Með blóðbergi liggur engum lífið á.', jurt('blodberg')],
   sol: ['Söl', 'Rauð blöð úr fjörunni. Þau eru þurrkuð og borðuð eins og snakk.', 'Gott nesti fyrir þau sem þurfa að bera mikið.', jurt('sol')],
+  blalilja: ['Blálilja', 'Ljósblá laufblöð og blá blóm. Hún er líka kölluð ostrulauf, því hún bragðast eins og ferskar ostrur.', 'Hún vex ein og ein. Selunum þætti hún örugglega góð.', jurt('blalilja')],
   thorskur: ['Þorskur', 'Frægasti fiskur Íslands. Hann er með einn skeggþráð á hökunni.', 'Á NÆS fær hann vængi. Kannski þú líka.', fiskur('thorskur')],
   ysa: ['Ýsa', 'Hún þekkist á dökka blettinum á hliðinni.', 'Góð fyrir þau sem vilja hitta vel þegar þau kasta.', fiskur('ysa')],
   ufsi: ['Ufsi', 'Dökkur á bakið og mjög sprettharður.', 'Það er eins og fjórhjólið verði hrifið af honum.', fiskur('ufsi')],

@@ -33,7 +33,7 @@ const LOOK = PERS.LOOK = { // [heiti, valkostir, flipi]
   skin: ['Húð', ['#ffdcc2', '#f0bd95', '#c98d62', '#8a5a3b', '#ffe9da', '#5f3c28'], 0],
   eyes: ['Augu', ['#2f7fc0', '#4f8a4a', '#7a4a22', '#2f9a78', '#8a55b0', '#c9862a', '#5a6470'], 0],
   face: ['Andlit', ['Slétt', 'Freknur', 'Gleraugu', 'Plástur', 'Málning', 'Freknur og gleraugu'], 0],
-  size: ['Stærð', ['Lítil', 'Mið', 'Stór'], 0],
+  size: ['Stærð', ['Lítil', 'Stór'], 0],
   style: ['Greiðsla', ['Stutt', 'Sítt', 'Tagl', 'Krullur', 'Fléttur', 'Snúðar', 'Kambur', 'Snoðað', '', '', '', 'Bob með topp', 'Toppsnúður', 'Víkingaflétta', 'Öldur'], 1],
   hair: ['Hárlitur', ['#3a2417', '#7a4a23', '#d9a648', '#c4501f', '#20201f', '#e88fb4', '#f1ead8', '#3f8fc4', '#5fae5a', '#8b5fb0', '#d92b4b', '#1fa9a0', '#ff8a3d', '#b9c7dc'], 1],
   hat: ['Á höfði', ['Ekkert', 'Prjónahúfa', 'Sjóhattur', 'Hetta', 'Blómakrans'], 1],
@@ -50,7 +50,7 @@ const LOOK = PERS.LOOK = { // [heiti, valkostir, flipi]
   belt: ['Við beltið', ['Taska', 'Sprangband', 'Taska og band', 'Ekkert'], 3],
 };
 PERS.TABS = ['Andlit', 'Hár', 'Föt', 'Dót'];
-PERS.fix = l => { const old = l.eyes === undefined; for (const k in LOOK) if (!(l[k] >= 0 && l[k] < LOOK[k][1].length)) l[k] = 0; if (old) { l.size = 1; l.neckc = l.coat === 2 || l.coat === 5 ? 1 : 0; l.patc = l.coat === 5 ? 5 : 0; } return l; }; // eldri vistanir vantar nýju valkostina
+PERS.fix = l => { const old = l.eyes === undefined; if (l.size > 1) l.size = 1; for (const k in LOOK) if (!(l[k] >= 0 && l[k] < LOOK[k][1].length)) l[k] = 0; if (old) { l.size = 1; l.neckc = l.coat === 2 || l.coat === 5 ? 1 : 0; l.patc = l.coat === 5 ? 5 : 0; } return l; }; // eldri vistanir vantar nýju valkostina
 const BANG = { // toppurinn og hárið, eitt snið fyrir hverja greiðslu
   0: h => [[-.24, .24, .2, -.36, .3, .34, -.33, .08, .36], [-.08, .3, .24, -.2, .32, .44, -.17, .11, .41], [.06, .31, .24, .06, .36, .46, .0, .15, .42], [.17, .28, .22, .3, .34, .38, .22, .11, .38], [.26, .2, .14, .42, .22, .22, .37, -.0, .22], [-.27, .18, .1, -.45, .18, .14, -.38, -.06, .16],
     [0, .32, -.05, .05, .56, -.1, .2, .5, -.2], [-.14, .3, -.08, -.2, .54, -.14, -.12, .52, -.3], [.18, .26, -.1, .36, .44, -.14, .42, .36, -.28], [-.2, .2, -.2, -.42, .34, -.3, -.44, .2, -.4], [0, .2, -.28, 0, .3, -.52, .1, .1, -.54], [.12, .06, -.3, .22, .06, -.46, .26, -.14, -.4], [-.12, .06, -.3, -.22, .06, -.46, -.26, -.14, -.4], [0, 0, -.32, 0, -.02, -.44, 0, -.26, -.36]],

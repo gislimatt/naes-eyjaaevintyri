@@ -19,6 +19,8 @@ Object.assign(W, { clamp, ss, lerp, rnd, vnoise });
 const VSCALE = 2.5, CELL = 10; // 1 eining = 2,5 m á alla kanta, svo fjöllin eru í réttum hlutföllum
 EYJAR.dx *= 2; EYJAR.dz *= 2; for (const e of EYJAR.list) { e.x *= 2; e.z *= 2; } KLETTUR.x *= 2; KLETTUR.z *= 2; KLETTUR.c *= 2; // gögnin eru geymd í 5 m einingum
 for (const e of EYJAR.list) { const b = atob(e.d), n = b.length / 2; e.h = new Float32Array(n); for (let i = 0; i < n; i++) e.h[i] = (b.charCodeAt(i * 2) | b.charCodeAt(i * 2 + 1) << 8) / 10; delete e.d; }
+/* Geldungur vantaði í gögnin: lítil, brött eyja milli Helliseyjar og Súlnaskers (lögunin er áætluð) */
+EYJAR.list.push({ n: 'Geldungur', w: 9, x: -1530, z: 2420, h: Float32Array.from([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 9, 4, 0, 0, 0, 0, 0, 7, 22, 30, 21, 6, 0, 0, 0, 0, 9, 27, 34, 26, 8, 0, 0, 0, 0, 5, 18, 24, 15, 3, 0, 0, 0, 0, 0, 4, 7, 9, 12, 4, 0, 0, 0, 0, 0, 3, 14, 15, 3, 0, 0, 0, 0, 0, 0, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) });
 const demAt = (e, x, z) => { const a = (x - e.x) / EYJAR.dx, b = (z - e.z) / EYJAR.dz, i = floor(a), j = floor(b), u = a - i, v = b - j; let h = 0, land = 0;
   for (const [p, q, w] of [[i, j, (1 - u) * (1 - v)], [i + 1, j, u * (1 - v)], [i, j + 1, (1 - u) * v], [i + 1, j + 1, u * v]]) { const t = p < 0 || q < 0 || p >= e.w || q >= e.h_ ? 0 : e.h[q * e.w + p]; if (t > 0) { land += w; h += t * w; } }
   return [land ? h / land : 0, land]; };
@@ -381,9 +383,11 @@ W.build = scene => { W.scene = scene;
 
 /* ---------- Kort ---------- */
 W.MAP = { x0: -1240, z0: -660, size: 2800, px: 700 };
+/* Úteyjarnar hver fyrir sig, fyrir stóra kortið: [x, z, mynd], fjórar einingar í punkti */
+W.eyjaMyndir = () => EYJAR.list.slice(1).map(e => { const w = Math.ceil(e.w * EYJAR.dx / 4) + 4, h = Math.ceil(e.h_ * EYJAR.dz / 4) + 4, x0 = e.x - 8, z0 = e.z - 8, c = document.createElement('canvas'), x = c.getContext('2d'), o = C(0); c.width = w; c.height = h; const im = x.createImageData(w, h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) kortPunktur(im.data, (j * w + i) * 4, x0 + i * 4 + 2, z0 + j * 4 + 2, o, 1); x.putImageData(im, 0, 0); return { n: e.n, x: x0, z: z0, w: w * 4, h: h * 4, c }; });
+const kortPunktur = (D, k, a, b, o, glaer) => { const y = terrain(a, b); if (y < -.2) { o.set(y < -4 ? '#7cc4d8' : '#a4dbe6'); if (glaer && y < -4) { D[k + 3] = 0; return; } } else { const nx = terrain(a - 2, b) - terrain(a + 2, b), nz = terrain(a, b - 2) - terrain(a, b + 2); faceColor(a, max(y, 1.4), b, 4 / hypot(4, nx, nz), o); const s = clamp(1 - (nx - nz) * .05, .75, 1.25); o.r *= s; o.g *= s; o.b *= s; }
+  D[k] = min(255, o.r * 255); D[k + 1] = min(255, o.g * 255); D[k + 2] = min(255, o.b * 255); D[k + 3] = 255; };
 W.mapImage = () => { const n = W.MAP.px, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(n, n), o = C(0);
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = W.MAP.x0 + i * 4 + 2, b = W.MAP.z0 + j * 4 + 2, y = terrain(a, b), k = (j * n + i) * 4;
-    if (y < -.2) { o.set(y < -4 ? '#7cc4d8' : '#a4dbe6'); } else { const nx = terrain(a - 2, b) - terrain(a + 2, b), nz = terrain(a, b - 2) - terrain(a, b + 2); faceColor(a, max(y, 1.4), b, 4 / hypot(4, nx, nz), o); const s = clamp(1 - (nx - nz) * .05, .75, 1.25); o.r *= s; o.g *= s; o.b *= s; }
-    im.data[k] = min(255, o.r * 255); im.data[k + 1] = min(255, o.g * 255); im.data[k + 2] = min(255, o.b * 255); im.data[k + 3] = 255; }
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) kortPunktur(im.data, (j * n + i) * 4, W.MAP.x0 + i * 4 + 2, W.MAP.z0 + j * 4 + 2, o);
   x.putImageData(im, 0, 0); x.lineCap = x.lineJoin = 'round'; for (const r of ROADS) { x.strokeStyle = r.w < 2 ? '#a08e6e' : '#5d6265'; x.lineWidth = r.w < 2 ? .6 : r.w > 3 ? 1.3 : .9; x.beginPath(); r.forEach(([a, b]) => x.lineTo((a - W.MAP.x0) / 4, (b - W.MAP.z0) / 4)); x.stroke(); } x.fillStyle = '#efe9da'; for (let i = 0, h = BAER.hus; i < h.length; i += 6) { x.save(); x.translate((h[i] / 10 - W.MAP.x0) / 4, (h[i + 1] / 10 - W.MAP.z0) / 4); x.rotate(h[i + 4] * PI / 180); x.fillRect(-h[i + 2] / 80, -h[i + 3] / 80, h[i + 2] / 40, h[i + 3] / 40); x.restore(); } return c; };
 }

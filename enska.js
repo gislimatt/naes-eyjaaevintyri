@@ -70,6 +70,7 @@ const M = {
   'Herjólfsdalur er kominn með tjöldum, tjörn og sviði.': 'The valley Herjólfsdalur is here, with tents, a pond and a stage.',
   'Örin vísar á fyrstu pysjuna. Læðstu að henni!': 'The arrow points to your first puffling. Sneak up on it!',
   'Nýir leikir byrja rólegar: ör vísar á fyrstu pysjuna.': 'New games start more gently: an arrow points to the first puffling.',
+  'Hásteinsvöllur, stúkan og Eldheimar eru aftur á sínum stað.': 'The Hásteinsvöllur pitch, the stand and Eldheimar are back in place.',
   'Kveikt á hljóði': 'Sound is on', 'Slökkt á hljóði': 'Sound is off',
   'Hljóðtakkinn virkar aftur. Hátalari með krossi þýðir að slökkt sé á hljóðinu.': 'The sound button works again. A speaker with a cross means the sound is off.',
   'Myndir af fiskum og jurtum og litla kortið hverfa ekki lengur í síma.': 'Pictures of fish and herbs and the small map no longer disappear on phones.',

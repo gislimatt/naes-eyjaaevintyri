@@ -29,6 +29,8 @@ Object.assign(FYRSTA.M, {
   l_hnapp: () => mesh([[spun([[.001, .0], [.17, .0], [.20, .02], [.20, .05], [.175, .07], [.16, .052], [.001, .045]], 36), '#e3b04a', 0, 0, 0, PI / 2 - .25, 0, 0], [ring(.105, .010, 30), '#b8842c', 0, .012, .052, -.25], [ball(.034, 14), '#b8842c', 0, .015, .052, 0, 0, 0, 1, 1, .45], [ball(.034, 12), '#b8842c', 0, -.0, -.02, 0, 0, 0, 1, 1, .6]]),
   l_hundur: () => { const h = PERS.hundur(0, .28); PERS.hundaganga(h, { dt: 1, st: 'situr' }); h.g.rotation.y = .45; return h.g; } });
 FYRSTA.NY.push(...HUNDUR.DOT, 'l_hundur');
+/* Myndir af hverjum hesti og hverjum hundalit, svo flautan sýni þann sem maður á sjálfur */
+PERS.HUNDAR.forEach((_, i) => { FYRSTA.M['kh_' + i] = () => { const h = PERS.hundur(i, .28); PERS.hundaganga(h, { dt: 1, st: 'situr' }); h.g.rotation.y = .45; return h.g; }; FYRSTA.NY.push('kh_' + i); }); PERS.HESTAR.forEach((_, i) => { FYRSTA.M['he_' + i] = () => { const g = PERS.hestur(i).g; g.rotation.y = .7; return g; }; FYRSTA.NY.push('he_' + i); });
 
 /* Hrafninn: fætur í núlli, snýr að +z */
 const FJ = '#1b1c24', hrafn = () => { const g = new T3.Group(), b = new T3.Group(), hf = new T3.Group(), hs = V(0, .47, .19); g.add(b);
@@ -60,7 +62,7 @@ const vinur = () => !!(G.me && G.me.hundur && G.me.hundur.n), dagur = () => G.ti
 /* ---------- Byrjun ---------- */
 HUNDUR.init = g => { G = g; byggja(); };
 const nyr = () => { hver = G.me; const m = hver, q = m.hundur; if (!h || h.i !== (q ? q.l : 0)) litur(q ? q.l : 0); D = { p: V(0, 0, 0), a: 0, v: 0, st: '', t: 0, glad: .3, nef: 0, eyru: 0, horfa: 0, til: 'fylgja', fast: 0, sest: 0, kold: 6, vagg: 0, klapp: 0, hop: 0, bakka: 0, uti: true, reyna: 0, heils: 0, hlid: 1 }; KYNNI.bid = KYNNI.ferd = 0; KYNNI.sagt = false; L.h.i = min(HRAFN.length - 1, (m.leynd || {}).hr || 0); L.h.flug = null;
-  D.eftir = 0; D.fundir = 0; D.jurt = null; D.kallT = 0; if (vinur()) { heima(); if (!m.flautTip) { m.flautTip = 1; G.toast(`Flautaðu nálægt NÆS og þá kemur ${m.hundur.n}.`); } } else { D.til = 'bida'; const x = BID.x, z = BID.z; D.p.set(x, jord(x, z), z); D.a = atan2(G.pl.p.x - x, G.pl.p.z - z); } };
+  D.eftir = 0; D.fundir = 0; D.jurt = null; D.kallT = 0; if (vinur()) { heima(); if (!m.flautTip) { m.flautTip = 1; G.toast(`Flautaðu og þá kemur ${m.hundur.n}.`); } } else { D.til = 'bida'; const x = BID.x, z = BID.z; D.p.set(x, jord(x, z), z); D.a = atan2(G.pl.p.x - x, G.pl.p.z - z); } };
 
 /* ---------- Að ganga um eyjuna ---------- */
 const autt = (x, z, y) => { const g = jord(x, z, y + .8); return g > .9 && abs(g - y) < 1.5 && !W.near(x, z).some(s => s.top > g + .4 && W.inside(s, x, z, .32)); };
@@ -156,9 +158,8 @@ HUNDUR.draw = dt => { const m = G.me; if (!h) return; const t = G.clock, md = G.
 /* Hetjan krýpur á annað hnéð og réttir fram höndina */
 const krjupa = () => { const k = G.pl.kid; if (!k || !k.elb) return; const { lL, lR, knees, bolur, g } = k, laeri = abs(knees[0].position.y); lL.rotation.set(-1.44, 0, -.12); knees[0].rotation.x = 1.44; lR.rotation.set(.10, 0, .06); knees[1].rotation.x = 1.80; bolur.rotation.set(.16, 0, 0); PERS.hond(k, 0, -.12, .04, .30, .4); PERS.hond(k, 1, .13, .16, .46, .25); let mjodm = 0; for (let o = lL; o && o !== g; o = o.parent) mjodm += o.position.y; g.position.y -= (mjodm - laeri - .09) * g.scale.y; k.head.rotation.set(.08, 0, 0); k.merki = null; }; // merki: annars réttir hetja.js aftur úr hnjánum
 
-/* ---------- Flautan: skjar.js sýnir takkann efst, bara þegar hann er kominn heim og er í kallfæri. Q á lyklaborði gerir það sama ---------- */
-const KALLFAERI = 60; HUNDUR.maKalla = () => maFlauta() && hypot(G.pl.p.x - D.p.x, G.pl.p.z - D.p.z) < KALLFAERI; HUNDUR.kalla = () => { if (HUNDUR.maKalla()) flauta(); };
-addEventListener('keydown', e => { if (e.code === 'KeyQ' && !e.repeat && e.target.tagName !== 'INPUT') HUNDUR.kalla(); });
+/* ---------- Flautan: takkinn og Q eru í kall.js ---------- */
+HUNDUR.maKalla = maFlauta; HUNDUR.kalla = flauta;
 
 /* ---------- Nafn og litur ---------- */
 const NEFNA = { on: false, sest: false, nyr: false, l: 0 }; let still = false;
@@ -184,6 +185,7 @@ HUNDUR.annad = () => vinur() && D && D.klapp > 0 && D.uti && hypot(D.p.x - G.pl.
 /* Ljósin í Minningabókinni: bara það sem er búið að finna. mi er fallið úr minningar.js */
 HUNDUR.minningar = (m, mi) => { if (m.hundur && m.hundur.n) mi('hundur', m.hundur.n, 'l_hundur', 'Þú stoppaðir og beiðst. Þá kom hundurinn til þín.', m.hundur.s); const l = m.leynd || {}; for (const [k, i, n, t] of [['v', 'l_vettl', 'Sporin í hrauninu', 'Þau voru pínulítil og enduðu við stein. Þar lá vettlingur.'], ['k', 'l_kikir', 'Kíkirinn á fjallinu', 'Einhver hafði skilið hann eftir á milli steina.'], ['h', 'l_hnapp', 'Hrafninn og hnappurinn', 'Hann flaug alltaf aðeins lengra. Svo sýndi hann þér safnið sitt.']]) if (l[k]) mi('leynd_' + k, n, i, t, l[k]); };
 /* Ljós feldurinn verður skjannahvítur alveg upp við vasaljósið: það dofnar mjúkt þegar hundurinn er nær en 7 einingar */
+HUNDUR.stadur = () => h && h.g.visible ? D.p : null;
 HUNDUR.birta = p => { if (!h || !h.g.visible) return 1; if (NEFNA.on) return .13; const d = Math.hypot(D.p.x - p.x, D.p.z - p.z); return .16 + .84 * Math.min(1, Math.max(0, d - 1.5) / 5.5); };
 HUNDUR.profa = { get D() { return D; }, get L() { return L; }, KYNNI, NEFNA, SPOR, KIKIR, HRAFN, BID, nefna, koma, flauta, maFlauta, jurtir: () => G.herbs, lykt, mark, get h() { return h; } }; // fyrir prófanir
 
@@ -194,5 +196,5 @@ HUNDUR.enska = { 'Stoppaðu aðeins og heilsaðu hundinum.': 'Stop for a moment 
   'Gamall kíkir': 'Old spyglass', 'Úr messing og svolítið beyglaður, en glerið er heilt.': 'Made of brass and a little dented, but the glass is whole.', 'Einhver stóð lengi hér uppi og horfði. Á hvað?': 'Somebody stood up here for a long time, watching. Watching what?',
   'Glansandi hnappur': 'Shiny button', 'Hrafninn vildi á endanum skipta á honum og smá athygli.': 'In the end the raven was happy to swap it for a little attention.', 'Hann hefur dottið af fínum frakka. Hrafninn veit hver á hann en segir ekki neitt.': 'It fell off a fine coat. The raven knows whose it is but is not telling.',
   'Þú stoppaðir og beiðst. Þá kom hundurinn til þín.': 'You stopped and waited. Then the dog came to you.', 'Sporin í hrauninu': 'The footprints in the lava', 'Þau voru pínulítil og enduðu við stein. Þar lá vettlingur.': 'They were tiny and ended by a rock. There lay a mitten.', 'Kíkirinn á fjallinu': 'The spyglass on the mountain', 'Einhver hafði skilið hann eftir á milli steina.': 'Somebody had left it between some stones.', 'Hrafninn og hnappurinn': 'The raven and the button', 'Hann flaug alltaf aðeins lengra. Svo sýndi hann þér safnið sitt.': 'It always flew a little further. Then it showed you its collection.' };
-HUNDUR.enskaR = [[/^(.+) kom að heilsa! Flautaðu ef þú vilt að .+ komi með\.$/, (_, a) => `${a} came to say hello! Whistle if you want ${a} to come along.`], [/^(.+) fann einhverja lykt!$/, (_, a) => `${a} has picked up a scent!`], [/^(.+) er vinur þinn! Hann á heima við NÆS\.$/, (_, a) => `${a} is your friend! You will find it at NÆS.`], [/^Flautaðu nálægt NÆS og þá kemur (.+)\.$/, (_, a) => `Whistle near NÆS and ${a} will come.`], [/^(.+) skokkar heim að NÆS\.$/, (_, a) => `${a} trots off home to NÆS.`], [/^(.+) heyrir ekki í þér héðan\.$/, (_, a) => `${a} cannot hear you from here.`]];
+HUNDUR.enskaR = [[/^(.+) kom að heilsa! Flautaðu ef þú vilt að .+ komi með\.$/, (_, a) => `${a} came to say hello! Whistle if you want ${a} to come along.`], [/^(.+) fann einhverja lykt!$/, (_, a) => `${a} has picked up a scent!`], [/^(.+) er vinur þinn! Hann á heima við NÆS\.$/, (_, a) => `${a} is your friend! You will find it at NÆS.`], [/^Flautaðu og þá kemur (.+)\.$/, (_, a) => `Whistle and ${a} will come.`], [/^(.+) skokkar heim að NÆS\.$/, (_, a) => `${a} trots off home to NÆS.`], [/^(.+) heyrir ekki í þér héðan\.$/, (_, a) => `${a} cannot hear you from here.`]];
 }

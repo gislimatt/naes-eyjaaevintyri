@@ -5,6 +5,7 @@ const MINNI = {};
 {
 const mynd = k => `bok/${k}.webp`, el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s !== undefined) e.textContent = s; return e; };
 const FISKAR = ['thorskur', 'ysa', 'ufsi', 'karfi', 'skotuselur', 'luda'], kg = v => v.toFixed(1).replace('.', ',') + ' kg';
+const UPPSKRIFT = MINNI.UPPSKRIFT = ['Tvö stór brauð. Bakaðu með fullorðnum!', '500 ml mjólk', '500 ml volgt vatn', '500 g sykur', '500 g hveiti', '1,5 kg rúgmjöl', '3 matskeiðar salt', '3 matskeiðar þurrger', 'Blandaðu öllu saman og settu í tvö form. Fylltu þau mest að tveimur þriðju.', 'Bakaðu við um 90 gráður í 12 tíma. Hafðu vatn með í ofninum svo það myndist gufa.'];
 const KORT = { x: -1700, z: -1000, b: 3000 }; // kortið í bókinni: hornið og breiddin í einingum leiksins
 
 /* g = { me, FISH, HERB, ICON, SOGUR, STADIR }. Hver færsla: { k: lykill, n: nafn, m: lítil mynd, stor: stór mynd, t: [málsgreinar], v: [línur neðst] } */
@@ -17,10 +18,11 @@ MINNI.efni = g => { const me = g.me, F = me.fyrst || {}, H = me.herbs || {}, P =
   const sogur = [], G = g.SOGUR, bl = (k, n, m, hver, t) => sogur.push({ k, n, m: m === 'h_skofla' ? g.ICON[m] : mynd(m), t, v: [hver] });
   if (saga.n >= 3) bl('lundar', 'Lundarnir á syllunum', 'lundi', 'Saga sagði þér þetta.', G.saga[2].slice(1, 3)); if (saga.n >= 4) bl('merkid', 'Merkið í berginu', 'lundi', 'Saga sagði þér þetta.', G.saga[3].slice(1, 4)); if (me.skofla && saga.s) bl('skofla', 'Skóflan í klettinum', 'h_skofla', 'Saga sagði þér þetta.', G.skofla.slice(0, 3));
   if (loa.n >= 2) bl('hvita', 'Hvíta pysjan', 'hvit', 'Lóa sagði þér þetta.', G.loa[1].slice(0, 3)); if (loa.n >= 3) bl('barn', 'Barnið sem sá hana', 'hvit', 'Lóa sagði þér þetta.', G.loa[2].slice(1, 2));
-  const minn = [], mi = (k, n, m, t, s, c) => minn.push({ k, n, m: m === 'rugbraud' || m.startsWith('l_') ? g.ICON[m] : mynd(m), t, x: s[0], z: s[1], c });
+  const minn = [], mi = (k, n, m, t, s, c) => minn.push({ k, n, m: m === 'rugbraud' || m === 'bolti' || m.startsWith('l_') ? g.ICON[m] : mynd(m), t, x: s[0], z: s[1], c });
   if (me.saved > 0) mi('pysja', 'Fyrsta pysjan', 'pysja', 'Þú slepptir henni og hún flaug út á haf.', (me.minn || {}).pysja || S.pysja);
   if ((me.hellar || {}).paska > 1) mi('hellir', 'Páskahellir', 'hellir', 'Krítarteikningin á veggnum sagði hvar jörðin er heit.', S.hellir, 1);
-  if (me.hraun || (me.rug || {}).upp) mi('rug', 'Brauð úr eldfjalli', 'rugbraud', 'Jörðin bakaði það og Amma Bobba fékk fyrstu sneiðina.', S.rug);
+  if (me.hraun || (me.rug || {}).upp) mi('rug', 'Brauð úr eldfjalli', 'rugbraud', 'Jörðin bakaði það og Amma Bobba fékk fyrstu sneiðina. Ýttu til að sjá uppskriftina.', S.rug);
+  if (me.mork > 0) mi('bolti', 'Á Hásteinsvelli', 'bolti', `Mörk: ${me.mork}${g.VITI ? `. Unnar vítakeppnir: ${g.VITI}` : ''}`, S.bolti);
   if (tur.n > 0) mi('tur', 'Á sjó með Auðunni', 'thorskur', 'Þið funduð fuglinn og fiskurinn var þar.', S.tur);
   if (Object.keys(me.hestar || {}).length) mi('hestur', 'Hesturinn minn', 'hestur', 'Hann fékk brauð og þið urðuð vinir.', S.hestur);
   if (me.lopa) mi('peysa', 'Peysan úr ullinni', 'kind', 'Kindin gaf ullina og Amma Bobba prjónaði.', S.peysa);
@@ -67,7 +69,7 @@ const teikna = () => { const R = document.getElementById('bok'), e = ein(), B = 
     const u = el('div', 'undir'); for (const [k, n] of HLUTAR) { const b = el('button', '', n); b.setAttribute('aria-pressed', k === hluti); b.onclick = () => { hluti = k; valid.natturan = null; teikna(); }; u.append(b); } vr.append(u);
     if (!L.length) vr.append(el('p', '', HLUTAR.find(h => h[0] === hluti)[2])); else { const d = el('div', 'g'); for (const o of L) d.append(takki(o, o === q)); vr.append(d); } if (q) lysing(hr, q); } }
   else if (flipi === 'sogur') { L = E.sogur; q = L.find(q => q.k === valid.sogur) || !e && L[0]; if (!L.length) tomt('Sögur', 'Hér skrifast sögurnar sem fólkið á eyjunni segir þér.'); else if (e && q) { vr.append(baka()); lysing(vr, q); } else { vr.append(el('h2', '', 'Sögur af eyjunni'), linur(L, false, q && q.k)); if (q) lysing(hr, q); } }
-  else { L = E.minn; q = L.find(q => q.k === valid.minningar); const k = el('div', 'kl'); k.append(el('div', 'kort')); for (const o of L) { const i = el('i', o === q ? 'ljos a' : 'ljos'); i.style.left = (o.x - KORT.x) / KORT.b * 100 + '%'; i.style.top = (o.z - KORT.z) / KORT.b * 100 + '%'; k.append(i); } vr.append(el('h1', '', 'Heimaey'), k); const M = L.length ? [el('h2', '', 'Eyjan man'), linur(L, true, q && q.k)] : [el('h2', '', 'Eyjan man'), el('p', '', 'Þegar eitthvað merkilegt gerist kviknar ljós á kortinu.')]; (e ? vr : hr).append(...M); }
+  else { L = E.minn; q = L.find(q => q.k === valid.minningar); const k = el('div', 'kl'); k.append(el('div', 'kort')); for (const o of L) { const i = el('i', o === q ? 'ljos a' : 'ljos'); i.style.left = (o.x - KORT.x) / KORT.b * 100 + '%'; i.style.top = (o.z - KORT.z) / KORT.b * 100 + '%'; k.append(i); } vr.append(el('h1', '', 'Heimaey'), k); const M = L.length ? [el('h2', '', 'Eyjan man'), linur(L, true, q && q.k)] : [el('h2', '', 'Eyjan man'), el('p', '', 'Þegar eitthvað merkilegt gerist kviknar ljós á kortinu.')]; if (q && q.k === 'rug') { const d = el('div', 'nedst'); d.append(el('h2', '', 'Rúgbrauð Ömmu Bobbu'), ...UPPSKRIFT.map(t => el('p', '', t))); M.push(d); } (e ? vr : hr).append(...M); if (q && q.k === 'rug') M[2].scrollIntoView({ block: 'nearest' }); }
   const x = el('button', 'x'); x.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.setAttribute('aria-label', 'Loka bókinni'); x.onclick = () => MINNI.loka();
   B.append(fl, v, ...(hs ? [h] : []), x); R.replaceChildren(B); if (sami) R.querySelectorAll('.r').forEach((r, i) => { r.scrollTop = nu[i] || 0; }); };
 MINNI.opin = () => !!lok; MINNI.opna = (gogn, loka) => { saekjaStil(); g = gogn; E = MINNI.efni(g); lok = loka; if (ein()) valid = { minningar: valid.minningar }; const R = document.getElementById('bok'); R.dataset.f = ''; teikna(); R.hidden = false; return E.fjoldi; };

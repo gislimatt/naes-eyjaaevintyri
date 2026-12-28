@@ -69,6 +69,8 @@ const bilEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors: 
 const BIL = []; const bilaUppsetning = () => { const gamli = scene.children.find(o => o.isInstancedMesh && o.instanceMatrix.count === W.CARS.length && o.instanceColor && o.castShadow); if (!gamli) return; gamli.visible = false; const e = bilEfni(), n = W.CARS.length;
   for (let i = 0; i < n; i++) { const m = new THREE.Matrix4(); gamli.getMatrixAt(i, m); const t = [0, 1, 2, 3, 4, 0, 2, 1][floor(hsh(i, 3.3) * 8)], L = LITIR[t]; if (hsh(i, 8.8) > .5) m.multiply(new THREE.Matrix4().makeRotationY(PI)); BIL.push({ m, t, lit: C(L[floor(hsh(i, 5.1) * L.length)]), x: W.CARS[i][0], z: W.CARS[i][1] }); }
   bilar = GERDIR.map((G, t) => { const k = max(1, BIL.filter(b => b.t === t).length); return [1, 0].map(fin => { const o = new THREE.InstancedMesh(smidaBil(G, fin), e, k); o.setColorAt(0, C('#fff')); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; scene.add(o); return o; }); }); };
+/* Bílar á ferð (mannlif.js) nota sömu net og bílarnir í stæðunum */
+UTLIT.bill = { net: (t, fin) => bilar[t][fin ? 0 : 1].geometry, efni: () => bilar[0][0].material, litur: t => C(LITIR[t][floor(Math.random() * LITIR[t].length)]) };
 const radaBilum = (x, z) => { const N = bilar.map(() => [0, 0]); for (const b of BIL) { const d = hypot(b.x - x, b.z - z); if (d > GAEDI[gd].sest) continue; const f = d < GAEDI[gd].bill ? 0 : 1, o = bilar[b.t][f], i = N[b.t][f]++; o.setMatrixAt(i, b.m); o.setColorAt(i, b.lit); } bilar.forEach((p, t) => p.forEach((o, f) => { o.count = N[t][f]; o.visible = !!o.count; o.instanceMatrix.needsUpdate = o.instanceColor.needsUpdate = true; })); };
 
 /* ---------- Grjót: höggnir steinar með ljósum brúnum og mosa, í hrauni, fjörum og undir klettum ---------- */

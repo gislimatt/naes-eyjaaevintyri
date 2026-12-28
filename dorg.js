@@ -6,12 +6,12 @@ const ball = (r, n = 12) => new T3.SphereGeometry(r, n, Math.round(n * .7));
 
 /* [nafn, þolfall, rétturinn, hvað hann gerir, litur, þyngd frá og til í kg, hvað hann togar fast, líkur við höfnina, líkur á öðrum stöðum] */
 DORG.FISH = {
-  thorskur: ['Þorskur', 'þorsk', 'Þorskvængir', 'Þú hoppar hátt og svífur niður', '#e9c46a', 2, 14, 1, 30, 34],
-  ysa: ['Ýsa', 'ýsu', 'Plokkfiskur', 'Græna svæðið í kastinu er miklu stærra', '#f3e6c4', 1, 4, .75, 24, 22],
-  ufsi: ['Ufsi', 'ufsa', 'Ufsabollur', 'Fjórhjólið er hraðara og pysjurnar heyra varla í því', '#8fb8c9', 1, 9, 1.05, 40, 18],
-  karfi: ['Karfi', 'karfa', 'Steiktur karfi', 'Þú nærð pysjunum af lengra færi', '#f08a5d', 1, 4, .9, 8, 16],
-  skotuselur: ['Skötuselur', 'skötusel', 'Grillaður skötuselur', 'Ljósið þitt lýsir miklu lengra', '#ffb25e', 3, 18, 1.2, 5, 20],
-  luda: ['Lúða', 'lúðu', 'Lúðusúpa', 'Pysjurnar í kring koma sjálfar til þín', '#ffd3e0', 15, 90, 1.45, 1, 6] };
+  thorskur: ['Þorskur', 'þorsk', 'Þorskvængir', 'Þú hoppar hátt og svífur niður', '#e9c46a', .8, 2.5, 1, 30, 34],
+  ysa: ['Ýsa', 'ýsu', 'Plokkfiskur', 'Græna svæðið í kastinu er miklu stærra', '#f3e6c4', .5, 2.2, .75, 24, 22],
+  ufsi: ['Ufsi', 'ufsa', 'Ufsabollur', 'Fjórhjólið er hraðara og pysjurnar heyra varla í því', '#8fb8c9', .5, 2.5, 1.05, 40, 18],
+  karfi: ['Karfi', 'karfa', 'Steiktur karfi', 'Þú nærð pysjunum af lengra færi', '#f08a5d', .4, 1.6, .9, 8, 16],
+  skotuselur: ['Skötuselur', 'skötusel', 'Grillaður skötuselur', 'Ljósið þitt lýsir miklu lengra', '#ffb25e', .9, 2.5, 1.2, 5, 20],
+  luda: ['Lúða', 'lúðu', 'Lúðusúpa', 'Pysjurnar í kring koma sjálfar til þín', '#ffd3e0', 1, 2.5, 1.45, 1, 6] };
 const FISH = DORG.FISH;
 
 /* ---------- Fiskarnir: snúa hausnum í +x, um 1 eining á lengd ---------- */
@@ -75,5 +75,5 @@ DORG.draw = (kid, p, t, face) => { rings.forEach((g, i) => { const s = DORG.SPOT
   const tilt = reel ? .75 - st.tens * .35 : st.phase === 'bite' ? 1.15 : .95; rod.visible = line.visible = float.visible = !got; rod.position.set(p.x + u * .5, p.y + 1.02, p.z + v * .5); rod.rotation.set(0, 0, 0); rod.quaternion.setFromUnitVectors(UP, D.set(u * sin(tilt), cos(tilt), v * sin(tilt)).normalize()); A.copy(D).multiplyScalar(1.3).add(rod.position);
   const dip = st.phase === 'bite' ? -.62 + sin(t * 26) * .08 : -st.dip * .3, k = reel ? st.prog : 0, w = reel ? sin(t * (st.fight ? 13 : 5)) * (st.fight ? .5 : .2) : 0; float.position.set(lerp(s.fx, s.x + u * 1.3, k * .75) + v * w, sea + .02 + dip, lerp(s.fz, s.z + v * 1.3, k * .75) - u * w); float.rotation.set(sin(t * 2) * .1, 0, reel ? .6 : sin(t * 1.7) * .12);
   B.copy(float.position); B.y += .7; const l = A.distanceTo(B); line.position.copy(A).add(B).multiplyScalar(.5); line.scale.y = l; line.quaternion.setFromUnitVectors(UP, D.copy(B).sub(A).normalize());
-  if (got && held) { const f = FISH[st.k], z = clamp((st.kg - f[5]) / (f[6] - f[5])), big = (st.k === 'luda' ? 1.7 : 1) * (.95 + z * .55); held.scale.setScalar(big); const fu = sin(face), fv = cos(face), L = st.k === 'luda'; held.position.set(p.x + fu * (L ? .75 : .62), p.y + (L ? .95 : 1.02) * kid.size + abs(sin(t * 7)) * .06, p.z + fv * (L ? .75 : .62)); held.rotation.set(0, face, sin(t * 11) * .1); } };
+  if (got && held) { const f = FISH[st.k], z = clamp((st.kg - f[5]) / (f[6] - f[5])), big = (st.k === 'luda' ? 1.3 : 1) * (.62 + z * .33); held.scale.setScalar(big); const fu = sin(face), fv = cos(face), L = st.k === 'luda'; held.position.set(p.x + fu * (L ? .75 : .62), p.y + (L ? .95 : 1.02) * kid.size + abs(sin(t * 7)) * .06, p.z + fv * (L ? .75 : .62)); held.rotation.set(0, face, sin(t * 11) * .1); } };
 }

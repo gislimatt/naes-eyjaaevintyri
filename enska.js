@@ -303,7 +303,7 @@ const M = {
   "Flott!": "Great!",
   "Tala við Kötu": "Talk to Kata",
   "Gefa Kötu fimm jurtir": "Give Kata five herbs",
-  "Blómið er gróðurhúsið hennar Kötu.": "The flower is Kata's greenhouse.", "Eyjarnar": "The islands", "Súma inn": "Zoom in", "Súma út": "Zoom out", "Allar eyjar": "All islands", "Hani, Hæna, Hrauney og Grasleysa": "Hani, Hæna, Hrauney and Grasleysa",
+  "Blómið er gróðurhúsið hennar Kötu.": "The flower is Kata's greenhouse.", "Eyjarnar": "The islands", "Kalla á hjálp": "Call for help", "Hafnsögubáturinn skutlaði þér í land.": "The pilot boat took you ashore.", "Eltu örina. Hún vísar á næsta gula stiga eða fjöru þar sem þú kemst á land.": "Follow the arrow. It points to the nearest yellow ladder or beach where you can get ashore.", "Bryggjan er of há til að hoppa upp. Eltu örina, hún vísar á næsta stiga eða fjöru.": "The quay is too high to jump onto. Follow the arrow to the nearest ladder or beach.", "Súma inn": "Zoom in", "Súma út": "Zoom out", "Allar eyjar": "All islands", "Hani, Hæna, Hrauney og Grasleysa": "Hani, Hæna, Hrauney and Grasleysa",
   "Blómið er gróðurhúsið hennar Kötu og skærin eru hárgreiðslustofan Sjampó.": "The flower is Kata's greenhouse and the scissors are the hair salon Sjampó.",
   "Inn á Sjampó": "Go into Sjampó", "Nýja klippingu": "A new haircut", "Áttu ráð handa mér?": "Any advice for me?", "Það náðist ekki að opna. Athugaðu hvort þú sért með netsamband.": "It could not open. Check that you are online.",
   "Farðu hægt að pysjunum. Þær heyra í þér ef þú hleypur.": "Move slowly near the pufflings. They hear you if you run.",

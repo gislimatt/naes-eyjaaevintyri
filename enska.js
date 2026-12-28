@@ -66,6 +66,7 @@ const M = {
   'Stakkó er komið. Þar má hoppa og renna sér.': 'The Stakkó playground is here. You can bounce and slide.',
   'Landakirkja lítur nú út eins og í alvörunni.': 'The church Landakirkja now looks like the real one.',
   'Renna sér': 'Slide down',
+  'Lúpínurnar blómstra á hrauninu við Skansinn.': 'The lupins are in bloom on the lava by Skansinn.',
   'Kveikt á hljóði': 'Sound is on', 'Slökkt á hljóði': 'Sound is off',
   'Hljóðtakkinn virkar aftur. Hátalari með krossi þýðir að slökkt sé á hljóðinu.': 'The sound button works again. A speaker with a cross means the sound is off.',
   'Myndir af fiskum og jurtum og litla kortið hverfa ekki lengur í síma.': 'Pictures of fish and herbs and the small map no longer disappear on phones.',
@@ -519,7 +520,7 @@ const R = [
   [/^(.+): (\d+), stærst ([\d,]+) kg$/, (_, a, b, c) => `${t(a)}: ${b}, biggest ${c.replace(',', '.')} kg`], [/^(.+): (\d+) af (\d+)$/, (_, a, b, c) => `${t(a)}: ${b} of ${c}`], [/^(\d+) af (\d+)$/, (_, a, b) => `${a} of ${b}`], [/^(\d+) bjargað$/, (_, a) => `${a} rescued`],
   [/^Hæ (.+)! Pysjurnar eru að yfirgefa holurnar sínar\. .+$/, (_, a) => `Hi ${a}! The pufflings are leaving their burrows. They want to fly out to sea, but the lights in town confuse them.`], [/^Slepptu þeim við opið haf, aldrei í höfnin\S+ .+ Náðu (\d+)!$/, (_, a) => `Release them by the open sea, never in the harbour, because there can be oil in the water. The quad bike at NÆS will take you there. Collect until five o'clock and release before noon. Rescue ${a}!`],
   [/^(.+) · (\d+) s$/, (_, a, b) => `${t(a)} · ${b} s`], [/^([^\d:.!]+): (\d+)$/, (_, a, b) => `${t(a)}: ${b}`], [/^(\S+( \S+){0,2}) (\d+)$/, (_, a, b, c) => `${t(a)} ${c}`], [/^([^.!]+)! ([^.!]+)\.$/, (_, a, b) => M[a] && M[b] ? `${M[a]}! ${M[b]}.` : _] ];
-Object.assign(M, HUNDUR.enska); R.unshift(...HUNDUR.enskaR);
+Object.assign(M, HUNDUR.enska); R.unshift(...HUNDUR.enskaR); Object.assign(M, KAFLI.enska); R.unshift(...KAFLI.enskaR);
 const t = s => { if (M[s]) return M[s]; for (const [r, f] of R) { const m = s.match(r); if (m) return f(...m); } return s; };
 ENSKA.t = s => ENSKA.on ? t(s) : s; ENSKA.prufa = t;
 

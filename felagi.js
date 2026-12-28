@@ -135,6 +135,7 @@ const hrafnUpd = dt => { const o = L.h, P = G.pl.p, n = HRAFN.length - 1; if (o.
 
 /* ---------- Teikning ---------- */
 const stig = (g, x, y, z, a, dt) => { g.position.set(x, y, z); g.rotation.order = 'YXZ'; const e = .42, u = -Math.atan(clamp((jord(x + sin(a) * e, z + cos(a) * e, D.p.y + .8) - jord(x - sin(a) * e, z - cos(a) * e, D.p.y + .8)) / (2 * e), -.8, .8)); g.rotation.x += (u - g.rotation.x) * min(1, dt * 10); g.rotation.y = a; };
+HUNDUR.fela = () => { if (!h) return; h.g.visible = false; for (const k in L) L[k].g.visible = L[k].st.visible = false; L.h.fugl.g.visible = false; };
 HUNDUR.draw = dt => { const m = G.me; if (!h) return; flautTakki(); const t = G.clock, md = G.mode, P = G.pl.p, uti = md === 'play' || md === 'panel' || md === 'talk' || md === 'throw' || md === 'fish' || md === 'hlutur' || md === 'sleep';
   if (!m || m !== hver) { h.g.visible = false; for (const k in L) L[k].g.visible = L[k].st.visible = false; L.h.fugl.g.visible = false; return; }
   const d = hypot(D.p.x - P.x, D.p.z - P.z); h.g.visible = D.uti && uti && d < 100 && !(md === 'hlutur' && d < 5);

@@ -82,6 +82,7 @@ const M = {
   'Sagan skilur þig ekki lengur eftir uppi á þaki.': 'The story no longer leaves you standing on a roof.',
   'Kortið er alveg nýtt. Það fyllist út þegar þú finnur nýja staði!': 'The map is brand new. It fills in as you find new places!',
   'Sögur úr Eyjum': 'Tales from the Westman Islands', 'Hvíta pysjan': 'The White Puffling', 'Sögur úr Eyjum: Hvíta pysjan': 'Tales from the Westman Islands: The White Puffling', 'Leikurinn hefur fengið nýtt nafn: Sögur úr Eyjum: Hvíta pysjan. Leikirnir þínir eru allir á sínum stað.': 'The game has a new name: Tales from the Westman Islands: The White Puffling. All your saved games are still here.',
+  'Leikurinn er kominn með nýja mynd: hvíta pysju í vatnslitum. Hún sést þegar þú setur leikinn á heimaskjáinn.': 'The game has a new picture: a white puffling in watercolours. You see it when you add the game to your home screen.',
   'Kveikt á hljóði': 'Sound is on', 'Slökkt á hljóði': 'Sound is off',
   'Hljóðtakkinn virkar aftur. Hátalari með krossi þýðir að slökkt sé á hljóðinu.': 'The sound button works again. A speaker with a cross means the sound is off.',
   'Myndir af fiskum og jurtum og litla kortið hverfa ekki lengur í síma.': 'Pictures of fish and herbs and the small map no longer disappear on phones.',

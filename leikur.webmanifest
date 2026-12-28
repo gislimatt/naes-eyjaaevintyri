@@ -5,16 +5,16 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#8fcbe0",
+ "background_color": "#faf5e8",
  "theme_color": "#0f6f8f",
  "icons": [
   {
-   "src": "ikon/android-192.png",
+   "src": "ikon/pysja-android-192.png",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "ikon/android-512.png",
+   "src": "ikon/pysja-android-512.png",
    "sizes": "512x512",
    "type": "image/png"
   }

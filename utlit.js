@@ -11,8 +11,8 @@ const { sin, cos, min, max, hypot, floor, PI } = Math, V = (a, b, c) => new THRE
 const GAEDI = [
   { stra: 44, toppur: 3, langt: 84, skuggi: 2048, msaa: 4, ao: 8 },
   { stra: 24, toppur: 2, langt: 58, skuggi: 1024, msaa: 4, ao: 0 },
-  { stra: 15, toppur: 2, langt: 42, skuggi: 1024, msaa: 2, ao: 0 },
-  { stra: 9, toppur: 2, langt: 30, skuggi: 1024, msaa: 0, ao: 0 },
+  { stra: 15, toppur: 2, langt: 42, skuggi: 1024, msaa: 4, ao: 0 },
+  { stra: 9, toppur: 2, langt: 30, skuggi: 1024, msaa: 2, ao: 0 },
 ];
 let gd = 0, scene, cam, R, U, sky, sea, gomul, blom, size = new THREE.Vector2(), rt, rtA, rtB, quad, qcam, M = {};
 const VINDUR = V(.86, 0, .51); // vindáttin, úr vestri og aðeins að norðan

@@ -80,10 +80,11 @@ const kynni = (dt, d) => { const { pl } = G, P = pl.p, m = G.me, att = beygja(D.
   if (d > NAER + 4 || pl.swim || pl.climb || abs(P.y - D.p.y) > 3) { nullstilla(); D.glad = .15; D.eyru = d < 26 ? 1 : 0; if (heim > 3 && d > NAER + 4) { D.st = ''; D.horfa = 0; skref(dt, BID.x, BID.z, 2); return; } D.v = 0; if (d < 26) D.a += att * min(1, dt * 1.5); return; }
   if (d > NAER && !KYNNI.bid) { D.v = 0; D.glad = .4; D.eyru = 1; D.a += att * min(1, dt * 2); return; }
   const kyrr = G.input()[2] < .25 && pl.speed < .8; D.st = ''; D.glad = kyrr ? 1 : .7; D.eyru = kyrr ? .2 : 1;
-  if (!kyrr) { D.v = 0; D.a += att * min(1, dt * 4); if ((KYNNI.ferd += dt) > 3 && !KYNNI.sagt) { KYNNI.sagt = true; G.toast('Stoppaðu aðeins, þá kemur hann til þín.'); } return; }
-  if (!KYNNI.bid) { gelt(1, .07); D.hop = .5; } KYNNI.bid += dt; if (!pl.ride && !pl.hest) pl.a += beygja(pl.a, atan2(D.p.x - P.x, D.p.z - P.z)) * min(1, dt * 3);
-  if (d > (pl.ride || pl.hest ? 2.6 : 1.7)) { if (d > 4) D.sest = 0; if (KYNNI.bid < .5) { D.v = 0; D.a += att * min(1, dt * 6); } else { D.horfa = 0; skref(dt, P.x, P.z, clamp(d * .9, 2, 5)); if (KYNNI.bid > 9) koma0(); } return; }
-  D.v = 0; D.a += att * min(1, dt * 6); if ((D.sest += dt) > .9) { nullstilla(); gelt(2, .08); nefna(true); } };
+  if (!KYNNI.bid) { gelt(1, .07); D.hop = .5; } KYNNI.bid += dt; if (kyrr && !pl.ride && !pl.hest) pl.a += beygja(pl.a, atan2(D.p.x - P.x, D.p.z - P.z)) * min(1, dt * 3);
+  /* Hann kemur til manns hvort sem maður stendur kyrr eða er á ferð. Komist hann ekki (pysja eða hús á milli) er hann kominn eftir smástund */
+  if (d > (pl.ride || pl.hest ? 2.6 : 1.9)) { D.sest = 0; if (KYNNI.bid < .4) { D.v = 0; D.a += att * min(1, dt * 6); } else { D.horfa = 0; skref(dt, P.x, P.z, kyrr ? clamp(d * 1.1, 2.4, 5.5) : clamp(d * 1.6, 3, 7.5)); if (kyrr && (D.fast > .8 || KYNNI.bid > 6)) { koma0(); D.fast = 0; } } if (!kyrr) minna(dt); return; }
+  D.v = 0; D.a += att * min(1, dt * 6); if (!kyrr) { D.sest = 0; minna(dt); return; } if ((D.sest += dt) > .6) { nullstilla(); gelt(2, .08); nefna(true); } };
+const minna = dt => { if ((KYNNI.ferd += dt) > 2.5 && !KYNNI.sagt) { KYNNI.sagt = true; G.toast('Stoppaðu aðeins og heilsaðu hundinum.'); } };
 const koma0 = () => { const P = G.pl.p, a = atan2(D.p.x - P.x, D.p.z - P.z); for (const o of [0, .5, -.5, 1, -1, 2, -2, 3]) { const x = P.x + sin(a + o) * 1.4, z = P.z + cos(a + o) * 1.4; if (autt(x, z, P.y)) { D.p.set(x, jord(x, z, P.y + .8), z); return; } } };
 
 /* ---------- Heimsóknin: flauta, stutt stund, heim ---------- */
@@ -171,10 +172,12 @@ HUNDUR.adgerd = () => { const { pl } = G, m = G.me; if (!m || m !== hver || pl.r
 HUNDUR.annad = () => vinur() && D && D.klapp > 0 && D.uti && hypot(D.p.x - G.pl.p.x, D.p.z - G.pl.p.z) < 3 ? ['Nafn og litur', () => nefna(false)] : null;
 /* Ljósin í Minningabókinni: bara það sem er búið að finna. mi er fallið úr minningar.js */
 HUNDUR.minningar = (m, mi) => { if (m.hundur && m.hundur.n) mi('hundur', m.hundur.n, 'l_hundur', 'Þú stoppaðir og beiðst. Þá kom hundurinn til þín.', m.hundur.s); const l = m.leynd || {}; for (const [k, i, n, t] of [['v', 'l_vettl', 'Sporin í hrauninu', 'Þau voru pínulítil og enduðu við stein. Þar lá vettlingur.'], ['k', 'l_kikir', 'Kíkirinn á fjallinu', 'Einhver hafði skilið hann eftir á milli steina.'], ['h', 'l_hnapp', 'Hrafninn og hnappurinn', 'Hann flaug alltaf aðeins lengra. Svo sýndi hann þér safnið sitt.']]) if (l[k]) mi('leynd_' + k, n, i, t, l[k]); };
+/* Ljós feldurinn verður skjannahvítur alveg upp við vasaljósið: það dofnar mjúkt þegar hundurinn er nær en 7 einingar */
+HUNDUR.birta = p => { if (!h || !h.g.visible) return 1; if (NEFNA.on) return .13; const d = Math.hypot(D.p.x - p.x, D.p.z - p.z); return .16 + .84 * Math.min(1, Math.max(0, d - 1.5) / 5.5); };
 HUNDUR.profa = { get D() { return D; }, get L() { return L; }, KYNNI, NEFNA, SPOR, KIKIR, HRAFN, BID, nefna, koma, flauta, maFlauta, jurtir: () => G.herbs, lykt, mark, get h() { return h; } }; // fyrir prófanir
 
 /* Enski textinn: enska.js tekur þessar línur inn */
-HUNDUR.enska = { 'Flauta': 'Whistle', 'Klappa hundinum': 'Pet the dog', 'Nafn og litur': 'Name and colour', 'Skoða þetta': 'Take a look', 'Hvað á hundurinn að heita?': 'What is the dog called?', 'Skrifaðu nafn': 'Type a name', 'Nafn hundsins': 'The dog\'s name', 'Þetta er hundurinn minn!': 'This is my dog!', 'Svona á þetta að vera': 'That is how I want it', 'Gulur': 'Golden', 'Svartur': 'Black', 'Mórauður': 'Brown',
+HUNDUR.enska = { 'Stoppaðu aðeins og heilsaðu hundinum.': 'Stop for a moment and say hello to the dog.', 'Flauta': 'Whistle', 'Klappa hundinum': 'Pet the dog', 'Nafn og litur': 'Name and colour', 'Skoða þetta': 'Take a look', 'Hvað á hundurinn að heita?': 'What is the dog called?', 'Skrifaðu nafn': 'Type a name', 'Nafn hundsins': 'The dog\'s name', 'Þetta er hundurinn minn!': 'This is my dog!', 'Svona á þetta að vera': 'That is how I want it', 'Gulur': 'Golden', 'Svartur': 'Black', 'Mórauður': 'Brown',
   'Það er hundur hér rétt hjá. Stoppaðu hjá honum, þá kemur hann til þín.': 'There is a dog nearby. Stop next to it and it will come to you.', 'Stoppaðu aðeins, þá kemur hann til þín.': 'Stop for a moment and it will come to you.',
   'Pínulítill vettlingur': 'Tiny mitten', 'Hann passar varla á þumalinn á þér. Samt er hann prjónaður af mikilli natni.': 'It hardly fits on your thumb. Still, somebody knitted it with great care.', 'Hver á svona litlar hendur? Og hvert fór hinn vettlingurinn?': 'Who has hands that small? And where did the other mitten go?',
   'Gamall kíkir': 'Old spyglass', 'Úr messing og svolítið beyglaður, en glerið er heilt.': 'Made of brass and a little dented, but the glass is whole.', 'Einhver stóð lengi hér uppi og horfði. Á hvað?': 'Somebody stood up here for a long time, watching. Watching what?',

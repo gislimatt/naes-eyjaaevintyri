@@ -678,7 +678,9 @@ const moveCam = (dt, snap) => { const cp = cos(view.pitch), dx = sin(view.yaw) *
   view.d = snap ? d : lerp(view.d, d, min(1, dt * (d < view.d ? 7 : 2.5))); cam.position.set(aim.x + dx * view.d, max(aim.y + dy * view.d, .9, W.terrain(aim.x + dx * view.d, aim.z + dz * view.d) + .4), aim.z + dz * view.d); cam.lookAt(aim); };
 
 /* ---------- Skilaboð ---------- */
-const toast = txt => { const d = document.createElement('div'); d.textContent = txt; $('#toast').append(d); while ($('#toast').children.length > 2) $('#toast').firstChild.remove(); setTimeout(() => d.remove(), 3600); };
+/* Stutt skilaboð. Í síma sem er haldið uppréttum kemur eitt í einu, svo þau hylji ekki hetjuna */
+const MJOTT = matchMedia('(max-width:620px) and (orientation:portrait)'); let toastBid = [];
+const toast = txt => { const t = $('#toast'); if (MJOTT.matches && t.children.length) { if (t.lastChild.textContent !== txt && !toastBid.includes(txt)) toastBid = [...toastBid.slice(-1), txt]; return; } const d = document.createElement('div'); d.textContent = txt; t.append(d); while (t.children.length > 2) t.firstChild.remove(); setTimeout(() => { d.remove(); if (toastBid.length) toast(toastBid.shift()); }, MJOTT.matches ? 3000 : 3600); };
 let placeNow = '', placeT = 0;
 /* Tónlistin fylgir landslaginu: hvert svæði er vægi frá 0 til 1 og skilin eru mjúk. Hæst uppi á tindum er næstum þögn */
 const mjk = (a, b, v) => { const k = clamp((v - a) / (b - a)); return k * k * (3 - 2 * k); }, tonstadur = () => {

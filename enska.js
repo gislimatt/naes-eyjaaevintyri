@@ -7,7 +7,7 @@ const M = {
   /* Hafdís */
   'Pysjurnar heyra í þér langar leiðir. Læðstu, og láttu hárið um að vera með læti.': 'The pufflings hear you from far away. Sneak, and leave the noise to your hair.',
   'Ég kann klippingar sem enginn á eyjunni er með. Þær kosta engar krónur, en ég er veik fyrir öllu sem grær.': 'I know haircuts nobody else on the island has. They cost no money, but I have a soft spot for anything that grows.',
-  'Nýja klippingu? Já, en þá vil ég eitthvað í staðinn. Ekki krónur. Ég elska plöntur og blóm og fæ aldrei nóg af þeim hérna inn.': 'A new haircut? Sure, but then I want something in return. Not money. I love plants and flowers and can never have enough of them in here.',
+  'Nýja klippingu? Já, en þá vil ég eitthvað í staðinn. Ekki krónur. Ég elska plöntur og blóm og fæ aldrei nóg af þeim.': 'A new haircut? Sure, but then I want something in return. Not money. I love plants and flowers and can never have enough of them.',
   'Skærin mín eru í góðu skapi en þau vilja láta koma sér á óvart. Komdu með eitthvað sem ilmar betur en sjampóið mitt.': 'My scissors are in a good mood, but they like surprises. Bring something that smells better than my shampoo.',
   'Hér vex aðallega hár. Færðu mér eitthvað annað sem grær og þá skal ég galdra.': 'Mostly hair grows in here. Bring me something else that grows and I will work some magic.',
   'Aðra klippingu? Mér líst vel á þig. En blómunum mínum leiðist. Þau vilja félagsskap.': 'Another haircut? I like your style. But my flowers are bored. They want company.',

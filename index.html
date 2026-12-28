@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>NÆS eyjaævintýri</title>
-<meta name="utgafa" content="44">
+<meta name="utgafa" content="45">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="Ævintýraleikur fyrir krakka í Vestmannaeyjum. Bjargaðu lundapysjum, dorgaðu, tíndu jurtir og eldaðu með Gísla Matt á NÆS.">
 <meta property="og:type" content="website"><meta property="og:title" content="NÆS eyjaævintýri"><meta property="og:description" content="Ævintýraleikur fyrir krakka í Vestmannaeyjum. Bjargaðu lundapysjum, dorgaðu, tíndu jurtir og eldaðu með Gísla Matt á NÆS."><meta property="og:url" content="https://gislimatt.github.io/naes-eyjaaevintyri/"><meta property="og:image" content="https://gislimatt.github.io/naes-eyjaaevintyri/deilimynd.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="is_IS"><meta name="twitter:card" content="summary_large_image">
@@ -98,7 +98,7 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5}#hud>*{position:absolute}#hud button{pointer-events:auto}
 #quest{left:calc(12px + var(--sl));top:calc(12px + var(--st));background:#fff;border-radius:18px;padding:8px 16px;text-align:left;max-width:min(340px,69vw);box-shadow:0 4px 0 #1d212633;min-height:52px}
-#quest{display:flex;align-items:center;gap:12px}#klukka{font-weight:800;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;padding-right:12px;border-right:2px solid #1d212622}#svefn{position:fixed;inset:0;z-index:20;background:#0c1b3a;opacity:0;transition:opacity .65s}#svefn.dimmt{opacity:1}#svefn[hidden]{display:none}@media(max-width:480px){#quest{gap:9px;padding:8px 12px}#klukka{font-size:21px;padding-right:9px}#quest b{font-size:16px}#quest small{font-size:13px}}@media(max-width:380px){#quest{gap:7px;padding:8px 10px}#klukka{font-size:18px;padding-right:7px}#quest b{font-size:15px}#quest small{font-size:12px}#viti .stada{font-size:16px!important;gap:9px!important;padding:8px 12px!important}}
+#quest{display:flex;align-items:center;gap:12px}#sol{width:44px;height:44px;flex:none;margin:-4px -2px -4px -4px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 1px 5px #0003}#valm .nb .timar{display:block;margin-top:4px;font-weight:700;color:var(--sea)}@media(max-width:480px){#sol{width:34px;height:34px}#quest.quest,#quest{gap:7px}}#klukka{font-weight:800;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;padding-right:12px;border-right:2px solid #1d212622}#svefn{position:fixed;inset:0;z-index:20;background:#0c1b3a;opacity:0;transition:opacity .65s}#svefn.dimmt{opacity:1}#svefn[hidden]{display:none}@media(max-width:480px){#quest{gap:9px;padding:8px 12px}#klukka{font-size:20px;padding-right:8px}#quest b{font-size:16px}#quest small{font-size:13px}}@media(max-width:380px){#quest{gap:7px;padding:8px 10px}#klukka{font-size:18px;padding-right:7px}#quest b{font-size:15px}#quest small{font-size:12px}#viti .stada{font-size:16px!important;gap:9px!important;padding:8px 12px!important}}
 #quest b{display:block;font-weight:800;font-size:18px;line-height:1.15}#quest small{white-space:nowrap;font-size:15px;color:#3c4a50;line-height:1.2;display:block}
 #vinstri{left:calc(12px + var(--sl));top:calc(74px + var(--st));display:grid;gap:8px;justify-items:start}.sjor #eign{display:none}#boost{display:grid;gap:7px;justify-items:start}#boost[hidden]{display:none}#boost.thett{gap:4px}#boost.thett div{font-size:13px;padding:2px 10px;box-shadow:none}.panta{display:grid;gap:4px;justify-items:center;text-align:center}@media(max-height:480px){#boost.thett{grid-template-columns:auto auto}#kraftar{align-self:start}}@media(orientation:portrait){#toast{z-index:8}}#boost div{border-radius:14px;padding:4px 14px;font-weight:800;font-size:16px;color:#1d1006;box-shadow:0 3px 0 #1d212633}
 .uppskrift{margin:4px 0 12px;padding-left:22px;font-size:19px;line-height:1.5}#hiti{left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:8px 18px 8px 12px;box-shadow:0 4px 0 #1d212633}#hiti[hidden]{display:none}#hiti i{width:18px;height:46px;border-radius:9px;background:#e8e4d8;position:relative;overflow:hidden}#hiti i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h,20%);background:var(--c,#5fa8d8);border-radius:9px;transition:height .25s}#hiti b{display:block;font-size:24px;line-height:1.1}#hiti small{font-size:15px;font-weight:700}#eign{position:fixed;left:50%;top:calc(12px + var(--st));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:calc(100vw - 760px)}#eign[hidden]{display:none}#eign div{display:flex;align-items:center;gap:3px;background:#fff;border-radius:14px;padding:2px 10px 2px 5px;box-shadow:0 3px 0 #1d212633}#eign img{width:34px;height:34px}#eign b{font-size:18px;font-weight:800}#eign .nog{background:#d9f5c4}
@@ -124,9 +124,9 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
 #tools{right:calc(12px + var(--sr));top:calc(26px + var(--st) + clamp(96px,17vmin,150px));display:grid;gap:8px}#tools button{background:#fff;border-radius:14px;min-height:44px;padding:4px 12px;font-weight:700;font-size:15px;box-shadow:0 3px 0 #1d212633}
 </style>
 <div id="hud" hidden>
-  <button id="quest" aria-label="Opna verkefni"><time id="klukka" data-nafn></time><span><b></b><small></small></span></button>
+  <button id="quest" aria-label="Opna verkefni"><canvas id="sol" width="88" height="88" aria-hidden="true"></canvas><time id="klukka" data-nafn></time><span><b></b><small></small></span></button>
   <button id="mini" aria-label="Opna kort"><canvas width="220" height="220"></canvas></button>
-  <div id="tools"><button id="snd">Hljóð á</button><button id="menu">Valmynd</button></div>
+  <div id="tools"><button id="snd">Hljóð á</button><button id="menu">Valmynd</button><button id="nyrri" hidden>Ný útgáfa</button></div>
   <div id="place"></div><div id="toast" role="status"></div>
   <div id="vinstri"><div id="eign" hidden></div><button id="kraftar" hidden><span>Kraftar</span> <b>0</b></button><div id="boost" hidden></div></div>
   <div id="hiti" hidden><i></i><span><b></b><small></small></span></div>
@@ -146,7 +146,7 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
 @media(max-height:480px){#hlutur{align-items:center;justify-content:flex-end}#hlutur .card{width:min(400px,52vw);grid-template-columns:72px minmax(0,1fr);padding:12px 16px}#hlutur img{width:72px;height:72px;align-self:start}#hlutur .btn{grid-column:1/-1}#hlutur h2{font-size:24px}#hlutur p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#hlutur.inn .card{animation:none}}
 .stadir{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 14px}.stadir button{background:var(--soft);border-radius:14px;min-height:52px;padding:6px 10px;font-weight:700;font-size:17px;line-height:1.15}.stadir button:active{background:#c5e2e8}
-#nytt{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(20px + var(--sb));white-space:nowrap}#nytt[hidden]{display:none}
+#tools #nyrri{background:var(--beak);font-weight:800}#nyrri[hidden]{display:none}#nytt{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(20px + var(--sb));white-space:nowrap}#nytt[hidden]{display:none}
 #flug{position:fixed;inset:0;z-index:8;touch-action:none;user-select:none;-webkit-user-select:none;text-align:center}.flug #hud>*{visibility:hidden}.flug #toast{visibility:hidden}
 #flug.mynd::before,#flug.mynd::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#0c0f13;animation:rammi .4s}#flug.mynd::before{top:0}#flug.mynd::after{bottom:0}
 #flug .efst{position:absolute;left:50%;top:calc(14px + var(--st));transform:translateX(-50%);width:min(460px,calc(100vw - 28px));background:#fff;border-radius:20px;padding:10px 18px 12px}#flug h2{font-size:22px;margin:0}#flug p{margin:2px 0 0;font-size:17px;line-height:1.25}
@@ -234,32 +234,32 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
 <section class="over" id="valm" hidden><h2 data-nafn></h2><div class="spj"><div class="top"></div><div class="bl"></div><div class="nb" hidden></div></div></section>
 <section class="over" id="panel" hidden><div class="card"><header><h2></h2><button class="btn alt" id="close">Loka</button></header><div id="pbody"></div></div></section>
 
-<script src="three.min.js?v=46"></script>
-<script src="eyjar.js?v=46"></script>
-<script src="klettur.js?v=46"></script>
-<script src="baer.js?v=46"></script>
-<script src="hus.js?v=46"></script>
-<script src="naes.js?v=46"></script>
-<script src="batur.js?v=46"></script>
-<script src="world.js?v=46"></script>
-<script src="stil.js?v=46"></script>
-<script src="personur.js?v=46"></script>
-<script src="krakki.js?v=46"></script>
-<script src="hetja.js?v=46"></script>
-<script src="hestar.js?v=46"></script>
-<script src="rugbraud.js?v=46"></script>
-<script src="sjomadur.js?v=46"></script>
-<script src="gisli.js?v=46"></script><script src="sprangmeistari.js?v=46"></script><script src="pysjuvordur.js?v=46"></script><script src="blomakona.js?v=46"></script><script src="sjampo.js?v=46"></script>
-<script src="fyrsta.js?v=46"></script>
-<script src="midin.js?v=46"></script>
-<script src="tonlist.js?v=46"></script>
-<script src="dorg.js?v=46"></script>
-<script src="spranga.js?v=46"></script>
-<script src="flug.js?v=46"></script>
-<script src="bolti.js?v=46"></script>
-<script src="athvarf.js?v=46"></script>
-<script src="andlit.js?v=46"></script>
-<script src="game.js?v=46"></script>
-<script src="enska.js?v=46"></script>
+<script src="three.min.js?v=47"></script>
+<script src="eyjar.js?v=47"></script>
+<script src="klettur.js?v=47"></script>
+<script src="baer.js?v=47"></script>
+<script src="hus.js?v=47"></script>
+<script src="naes.js?v=47"></script>
+<script src="batur.js?v=47"></script>
+<script src="world.js?v=47"></script>
+<script src="stil.js?v=47"></script>
+<script src="personur.js?v=47"></script>
+<script src="krakki.js?v=47"></script>
+<script src="hetja.js?v=47"></script>
+<script src="hestar.js?v=47"></script>
+<script src="rugbraud.js?v=47"></script>
+<script src="sjomadur.js?v=47"></script>
+<script src="gisli.js?v=47"></script><script src="sprangmeistari.js?v=47"></script><script src="pysjuvordur.js?v=47"></script><script src="blomakona.js?v=47"></script><script src="sjampo.js?v=47"></script>
+<script src="fyrsta.js?v=47"></script>
+<script src="midin.js?v=47"></script>
+<script src="tonlist.js?v=47"></script>
+<script src="dorg.js?v=47"></script>
+<script src="spranga.js?v=47"></script>
+<script src="flug.js?v=47"></script>
+<script src="bolti.js?v=47"></script>
+<script src="athvarf.js?v=47"></script>
+<script src="andlit.js?v=47"></script>
+<script src="game.js?v=47"></script>
+<script src="enska.js?v=47"></script>
 </body>
 </html>

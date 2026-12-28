@@ -30,7 +30,7 @@ PERS.gisli = () => { const GR = '#373b22', SV = '#3d3031', DK = '#171922', HUD =
   k.diskur = new T3.Group(); k.diskur.position.set(0, .16, .30); k.bolur.add(k.diskur); k.diskur.scale.set(1 / 1.22, 1 / 1.04, 1 / 1.34);
   k.g.scale.set(1.10, 1.09, 1.10); return k; };
 /* a: hvað hann gerir. 'stendur', 'tekur' (réttir fram hendur), 'heldur' (á diski), sp er gönguhraði */
-PERS.gisliLifir = (k, dt, t, a = 'stendur', sp = 0, stig = 0) => { PERS.hreyfa(k, { t, dt, sp, f: min(1, sp / 3), carrying: false, ham: '', stig, vind: [0, 0] }); if (!sp) { k.bolur.rotation.x = sin(t * 1.4) * .012; k.bolur.rotation.z = sin(t * .7) * .012; k.head.rotation.x = .02 + sin(t * 1.1) * .02; k.head.rotation.y = sin(t * .5) * .07; }
+PERS.gisliLifir = (k, dt, t, a = 'stendur', sp = 0, stig = 0) => { PERS.hreyfa(k, { t, dt, sp, f: min(1, sp / 3), carrying: false, ham: '', stig, vind: [0, 0] }); if (!sp) { k.bolur.rotation.x = sin(t * 1.4) * .012; k.bolur.rotation.z = sin(t * .7) * .012; k.head.rotation.x = 0.07 + sin(t * 1.1) * .02; k.head.rotation.y = sin(t * .5) * .07; }
   const h = k.hh ||= [[-.20, .02, .10], [.20, .02, .10]], w = a === 'heldur' ? [[-.105, .13, .20], [.105, .13, .20]] : a === 'tekur' ? [[-.09, .20, .25], [.09, .20, .25]] : a === 'veifar' ? [[-.205, .02, .09], [.265 + sin(t * 8) * .03, .74, .13]] : [[-.262, -.115, .075], [.262, -.115, .075]], f = min(1, dt * 9); if (sp && a === 'stendur') { k.hh = null; } else for (const i of [0, 1]) { for (const j of [0, 1, 2]) h[i][j] = lerp(h[i][j], w[i][j], f); PERS.hond(k, i, ...h[i], .55); } k.merki = [k.aL.rotation.x, k.aR.rotation.x, k.lL.rotation.x, k.lR.rotation.x];
   PERS.live(k, t + .9, 0); };
 

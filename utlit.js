@@ -63,6 +63,8 @@ const jordEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors:
  vec3 rk=mix(vec3(.345,.315,.325),vec3(.500,.440,.385),smoothstep(.24,.52,b));rk=mix(rk,vec3(.630,.565,.480),smoothstep(.44,.72,b));rk=mix(rk,vec3(.720,.665,.570),smoothstep(.60,.84,b)*.7);
  rk=mix(rk,vec3(.285,.265,.300),smoothstep(.36,.16,st2)*mk*.45);rk*=1.-.10*smoothstep(.60,.80,lag2)*mk*smoothstep(.45,.7,st1);rk*=.92+.16*fine*nk+.08*(1.-nk);
  {float l1=vn(vec2(hx*.035+3.+vW.y*.008,vW.y*.030-hx*.017)),l2=vn(vec2(hx*.11+17.,vW.y*.018+hx*.05));rk=mix(rk,rk*vec3(1.17,.97,.77),smoothstep(.45,.78,l1)*.80);rk=mix(rk,rk*vec3(.74,.72,.94),smoothstep(.48,.20,l1)*.70);rk=mix(rk,vec3(.480,.285,.190),smoothstep(.62,.84,l2)*.55);}
+ if(vW.z>1900.)rk=mix(rk,rk*vec3(.50,.50,.54),smoothstep(-1010.,-985.,vW.x)*smoothstep(-745.,-770.,vW.x)); // Suðurey: nær svart berg
+ if(vW.x>1250.)rk=mix(rk,vec3(.80,.78,.72),smoothstep(.50,.72,st1*.6+st2*.4)*smoothstep(6.,14.,vW.y)*smoothstep(1420.,1360.,vW.x)*smoothstep(-900.,-860.,vW.z)*smoothstep(-640.,-690.,vW.z)*.7); // Elliðaey: fugladrit
  rk=mix(rk,rk*vec3(.80,.86,1.06),smoothstep(26.,4.,vW.y)*.5);
  rk=mix(rk,vec3(.72,.70,.64),smoothstep(.66,.86,st3*.5+st1*.5)*smoothstep(8.,22.,vW.y)*.32);
  rk=mix(rk,vec3(.27,.34,.16),smoothstep(.40,.62,up+(st2-.5)*.4)*.55*green);
@@ -85,7 +87,7 @@ const jordEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors:
  // Ræningjatangi: hár bakki úr grábrúnum lögum, dökkar rendur og ljósar skriður, dekkstur efst undir grasinu
  {float bk=smoothstep(92.,70.,length((vW.xz-vec2(2.,1462.))*vec2(1.,1.15)))*smoothstep(1.7,2.7,vW.y)*smoothstep(31.,22.,vW.y+mid*4.)*smoothstep(.988,.965,up+(mid-.5)*.02);if(bk>.01){float hz=vW.y+vW.x*.035+vn(vW.xz*.06)*1.6,l1=vn(vec2(hz*2.3,vW.x*.03)),l2=vn(vec2(hz*6.5,vW.x*.08+9.)),l3=vn(vec2(hz*15.,vW.x*.22+3.)),sk4=vn(vec2(vW.x*.9+vW.y*.8,vW.y*.22));vec3 b1=mix(vec3(.245,.225,.215),vec3(.560,.525,.475),smoothstep(.25,.75,l1*.55+l2*.30+sk4*.25));b1=mix(b1,vec3(.165,.150,.150),smoothstep(.60,.78,l2)*.65*mk);b1*=.90+.20*l3*nk+.10*(1.-nk);b1=mix(b1,vec3(.62,.585,.53),smoothstep(.60,.85,sk4)*smoothstep(8.,2.5,vW.y)*.55);b1*=mix(1.,.55,smoothstep(.955,.985,up+(st2-.5)*.02));o=mix(o,b1,bk);}}
  // Blátindur og Há: dökkbrúnt móberg með ryðblettum, grastoppar á syllunum, gráar skriður og rauðamöl
- {float bt=smoothstep(-870.,-846.,vW.x)*smoothstep(-590.,-612.,vW.x)*smoothstep(-252.,-215.,vW.z),ha=smoothstep(-440.,-420.,vW.x)*smoothstep(-196.,-214.,vW.x)*smoothstep(-150.,-110.,vW.z)*smoothstep(34.,18.,vW.z),fja=max(bt,ha)*smoothstep(1.4,2.6,vW.y);if(fja>.01&&up<.96){
+ {float bt=smoothstep(-870.,-846.,vW.x)*smoothstep(-590.,-612.,vW.x)*smoothstep(-252.,-215.,vW.z)*smoothstep(420.,340.,vW.z),ha=smoothstep(-440.,-420.,vW.x)*smoothstep(-196.,-214.,vW.x)*smoothstep(-150.,-110.,vW.z)*smoothstep(34.,18.,vW.z),fja=max(bt,ha)*smoothstep(1.4,2.6,vW.y);if(fja>.01&&up<.96){
   float h1=vn(vec2(hx*.09+4.,vW.y*.06)),h2=vn(vec2(hx*.31,vW.y*.15+7.)),h3=vn(vec2(hx*.95+2.,vW.y*.55)),h4=nk>.02?mix(.5,vn(vec2(hx*2.9,vW.y*1.9)),nk):.5,fb=hx*.085+vW.y*.030+h1*2.2,fs=fract(sin(floor(fb)*91.7)*437.6),lg=vW.y*(1.-.35*ha*fs)+hx*(.10+ha*(.12+.55*fs))+h1*(7.-4.5*ha)+h2*(2.-ha)+ha*fs*23.,l1=vn(vec2(hx*.05,lg*.34)),l2=vn(vec2(hx*.13+9.,lg*1.15)),rf=vn(vec2(hx*.46+3.,vW.y*.075));
   float bm=mix(1.,smoothstep(.36,.66,vn(vec2(hx*.075+21.,vW.y*.085))),ha),sp=ha*smoothstep(.10,.0,min(fract(fb),1.-fract(fb)))*smoothstep(.35,.6,h2+.12);l2=mix(.5+(h3-.5)*.7,l2,bm);float tn=l1*.34*(1.-.3*ha)+l2*.26+rf*(.28+.10*ha)+h4*.12-.03*ha-sp*.22;vec3 hb=mix(vec3(.150,.128,.120),vec3(.430,.365,.300),smoothstep(.28,.72,tn));hb=mix(hb,vec3(.455,.345,.200),smoothstep(.58,.80,h2*.5+vn(vec2(hx*.17+30.,vW.y*.12))*.5)*.32);hb=mix(hb,vec3(.095,.085,.090),smoothstep(.36,.20,l2)*.60+smoothstep(.30,.14,rf)*.35);
   float bf=bt*smoothstep(-6.,14.,vW.z)*smoothstep(25.,13.,vW.y+(h1-.5)*14.);if(bf>.01){float cu=vn(vec2(hx*.06+l1*.4,(vW.y-hx*.35+h1*9.)*.75));vec3 gb2=mix(vec3(.135,.140,.155),vec3(.390,.395,.405),smoothstep(.25,.80,cu*.55+rf*.30+h4*.15));gb2=mix(gb2,vec3(.640,.640,.620),smoothstep(.74,.86,vn(vec2(hx*.55,vW.y*.9))*.6+h1*.4)*.45);hb=mix(hb,gb2,bf);}
@@ -212,7 +214,7 @@ const smidaSjo = () => { sea.material = new THREE.ShaderMaterial({ uniforms: U, 
 const smidaEftir = () => { qcam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; const vs = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', mk = (f, un, de) => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: f, uniforms: un, defines: de || {}, depthTest: false, depthWrite: false });
   M.bright = mk('varying vec2 u;uniform sampler2D t;uniform vec2 px;uniform float th;void main(){vec3 s=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(float(i-(i/2)*2)-.5,float(i/2)-.5)*2.;s+=texture2D(t,u+o*px).rgb;}s*=.25;float l=max(s.r,max(s.g,s.b));gl_FragColor=vec4(s*smoothstep(th,1.1,l),1.);}', { t: { value: null }, px: { value: new THREE.Vector2() }, th: { value: .8 } });
   M.blur = mk('varying vec2 u;uniform sampler2D t;uniform vec2 dir;void main(){vec3 s=texture2D(t,u).rgb*.20;for(int i=1;i<6;i++){float f=float(i);float w=exp(-f*f/12.)*.185;s+=(texture2D(t,u+dir*f).rgb+texture2D(t,u-dir*f).rgb)*w;}gl_FragColor=vec4(s,1.);}', { t: { value: null }, dir: { value: new THREE.Vector2() } });
-  M.loka = mk(`varying vec2 u;uniform sampler2D t,b,dep;uniform vec2 px;uniform float night,near,far,T,uti,berg;uniform mat4 ivp;uniform vec3 cp,fogC,sunDir,sunCol,low,mid;${NOISE}
+  M.loka = mk(`varying vec2 u;uniform sampler2D t,b,dep;uniform vec2 px;uniform float night,near,far,T,uti,berg;uniform vec3 hus[4];uniform mat4 ivp;uniform vec3 cp,fogC,sunDir,sunCol,low,mid;${NOISE}
  float Z(vec2 q){float z=texture2D(dep,q).r*2.-1.;return 2.*near*far/(far+near-z*(far-near));}
  #if MALA>0
  vec3 mala(vec2 q,vec3 c0){
@@ -233,18 +235,20 @@ vec3 best=c0;float mv=1e9;for(int k=0;k<4;k++){vec2 s=vec2(k==0||k==2?-1.:1.,k<2
    // skuggar skýjanna líða yfir land og sjó
    vec2 k=(P.xz-sunDir.xz/max(sunDir.y,.25)*P.y)*.0042-vec2(.86,.51)*T*.020;float sky=smoothstep(.40,.78,fbm(k+vn(k*2.1)*.2));c*=mix(vec3(1.),vec3(.70,.79,.86),sky*.70*(1.-night)*smoothstep(.10,.22,sunDir.y));
    // mistur: blátt næst, bjartara og hlýrra við sjóndeildarhring, þykkara niðri við sjó
+   // veiðihúsin í úteyjunum: mistrið deyfir þau minna, svo þau sjáist frá Heimaey
+   float hs=0.;if(D>200.)for(int i=0;i<4;i++){vec3 q=P-hus[i];hs=max(hs,smoothstep(190.,70.,dot(q,q)));}hs=1.-hs*.80*smoothstep(.12,.02,(c.g-max(c.r,c.b))/(c.g+.02));
    float hy=max(0.,cp.y*.5+P.y*.5);float m=1.-exp(-max(0.,D-45.)/760.*exp(-hy*.0050));vec3 fc=mix(fogC,mix(low,mid,.42),smoothstep(700.,3800.,D));fc=mix(fc,sunCol,pow(sg,5.)*.34*(1.-night));
-   c=mix(c,fc,m*mix(.88,1.,smoothstep(1500.,4500.,D)));
+   c=mix(c,fc,hs*m*mix(.88,1.,smoothstep(1500.,4500.,D)));
    vec3 sk=mix(mix(mix(low,mid,.45),fogC,.30),vec3(1.),.12);sk=mix(sk,sunCol,pow(sg,4.)*.18);sk=mix(sk,vec3(.30,.36,.52),night);
-   if(D>110.&&P.y<130.){vec2 pv=P.xz*.0060-vec2(.86,.51)*T*.010;float n1=fbm(pv+vec2(0.,P.y*.010)),n2=fbm(pv*2.3+vec2(P.y*.030,T*.008)+5.);float nn=n1*.62+n2*.38;float fj=smoothstep(110.,430.,D);float lag=smoothstep(30.,3.,P.y+(n2-.45)*34.)*smoothstep(.30,.60,nn);float bel=exp(-pow((P.y-46.-(n1-.45)*90.)/17.,2.))*smoothstep(.30,.56,n2);c=mix(c,sk,clamp(lag*.85+bel*.86,0.,.92)*fj);}
-   c=mix(c,sk,smoothstep(700.,2600.,D)*.93*(1.-night));
+   if(D>110.&&P.y<130.){vec2 pv=P.xz*.0060-vec2(.86,.51)*T*.010;float n1=fbm(pv+vec2(0.,P.y*.010)),n2=fbm(pv*2.3+vec2(P.y*.030,T*.008)+5.);float nn=n1*.62+n2*.38;float fj=smoothstep(110.,430.,D);float lag=smoothstep(30.,3.,P.y+(n2-.45)*34.)*smoothstep(.30,.60,nn);float bel=exp(-pow((P.y-46.-(n1-.45)*90.)/17.,2.))*smoothstep(.30,.56,n2);c=mix(c,sk,clamp(lag*.85+bel*.86,0.,.92)*fj*hs);}
+   c=mix(c,sk,smoothstep(700.,2600.,D)*.93*hs*(1.-night));
   }}
  {vec3 bj=texture2D(b,u).rgb;c+=bj*mix(.26,.70,night);}
  // mjúk filmukúrfa, hlý ljós og bláir skuggar
  c=max(c,0.);c=(c*(1.+c*.16))/(1.+c*.24)*1.13;float l=dot(c,vec3(.3,.59,.11));c+=(vec3(-.006,.002,.022)*(1.-smoothstep(0.,.42,l))+vec3(.018,.009,-.014)*smoothstep(.42,.95,l))*(1.-night);{float gg=smoothstep(.02,.22,c.g-max(c.b,c.r*.92));c=mix(c,vec3(dot(c,vec3(.3,.59,.11)))*vec3(1.03,1.04,.86),gg*.42*smoothstep(.40,.85,l)*(1.-night));}c=mix(c,c*.90+vec3(.092,.090,.078),(1.-night)*.75*(uti>.5?1.:.35));
  // inni: jafn bjart og áður, svo stofan, salurinn og hellirinn haldi birtunni sinni
  if(uti<.5){c=clamp(c,0.,1.);float li=dot(c,vec3(.3,.59,.11));c=mix(c,1.-pow(1.-c,vec3(1.55)),smoothstep(.06,.26,li));}
- vec2 w=u-.5;c*=1.-dot(w,w)*mix(.16,.7,night);vec2 g=u/px;c*=.985+.03*(vn(g*.55)*.5+vn(g*.17)*.5);c+=(h21(g)-.5)*.008;gl_FragColor=vec4(c,1.);}`, { t: { value: null }, b: { value: null }, dep: { value: null }, px: { value: new THREE.Vector2() }, night: U.night, T: U.T, uti: { value: 1 }, berg: { value: 0 }, fogC: U.fogC, sunDir: U.sunDir, sunCol: U.sunCol, low: U.low, mid: U.mid, ivp: { value: new THREE.Matrix4() }, cp: { value: V() }, near: { value: .3 }, far: { value: 9000 } }, { AO: GAEDI[gd].ao, MALA: gd < 2 ? 2 - gd : 0 }); };
+ vec2 w=u-.5;c*=1.-dot(w,w)*mix(.16,.7,night);vec2 g=u/px;c*=.985+.03*(vn(g*.55)*.5+vn(g*.17)*.5);c+=(h21(g)-.5)*.008;gl_FragColor=vec4(c,1.);}`, { t: { value: null }, b: { value: null }, dep: { value: null }, px: { value: new THREE.Vector2() }, night: U.night, T: U.T, uti: { value: 1 }, berg: { value: 0 }, hus: { value: UTHUS.stadir }, fogC: U.fogC, sunDir: U.sunDir, sunCol: U.sunCol, low: U.low, mid: U.mid, ivp: { value: new THREE.Matrix4() }, cp: { value: V() }, near: { value: .3 }, far: { value: 9000 } }, { AO: GAEDI[gd].ao, MALA: gd < 2 ? 2 - gd : 0 }); };
 const fletir = () => { R.getDrawingBufferSize(size); if (rt && rt.width === size.x && rt.height === size.y) return; for (const r of [rt, rtA, rtB]) r && r.dispose(); rt = new THREE.WebGLRenderTarget(size.x, size.y, { samples: GAEDI[gd].msaa, depthTexture: new THREE.DepthTexture(size.x, size.y, THREE.UnsignedIntType) }); const a = floor(size.x / 4), b = floor(size.y / 4); rtA = new THREE.WebGLRenderTarget(a, b); rtB = new THREE.WebGLRenderTarget(a, b); };
 const pass = (m, to) => { quad.material = m; R.setRenderTarget(to); R.render(quad, qcam); };
 

@@ -6,12 +6,13 @@ const { sin, cos, abs, min, max, hypot, atan2, PI } = Math, { clamp, lerp, ss, t
 const FULL = 7.4, SHORT = 4.7, REACH = 1.1; // lengd myndanna í sekúndum og hversu langt til hliðar má miða
 const st = FLUG.st = { phase: '' }, call = FLUG.call = {}; // call: hljóð og texti frá game.js
 const at = st.at = new V3(), pos = st.pos = new V3(), before = new V3(), after = new V3(), tv = new V3();
-let scene, bird, flock = [], fan, arrow, streaks, sector = 0; const gusts = [], lens = new V3();
+let scene, bird, flock = [], hinar = [], fan, arrow, streaks, sector = 0; const gusts = [], lens = new V3();
 
 const paint = (color, opacity) => new T3.MeshBasicMaterial({ color, transparent: true, opacity, side: T3.DoubleSide, depthWrite: false, depthTest: false, fog: false });
 FLUG.init = s => { scene = s;
   bird = PERS.chick(); bird.g.rotation.order = 'YXZ';
   for (let i = 0; i < 5; i++) { const b = PERS.chick(), beak = new T3.Mesh(new T3.ConeGeometry(.075, .2, 8), new T3.MeshBasicMaterial({ color: '#ff7a1a' })); beak.rotation.x = PI / 2; beak.position.set(0, -.02, .27); b.h.add(beak); b.g.rotation.order = 'YXZ'; b.g.visible = false; scene.add(b.g); flock.push(b); }
+  for (let i = 0; i < 5; i++) { const b = PERS.chick(); b.g.rotation.order = 'YXZ'; b.g.visible = false; scene.add(b.g); hinar.push(b); } // „Sleppa öllum“: hinar pysjurnar í kassanum
   fan = new T3.Mesh(new T3.BufferGeometry(), paint('#7ed957', .62)); fan.rotation.x = -PI / 2; fan.renderOrder = 8;
   const w = new T3.Group(); w.add(fan); fan.userData.turn = w;
   const q = new T3.Shape([[-.13, 1.6], [.13, 1.6], [.13, 5.1], [.55, 5.1], [0, 6.5], [-.55, 5.1], [-.13, 5.1]].map(([x, y]) => new T3.Vector2(x, y))), a = new T3.Mesh(new T3.ShapeGeometry(q), paint('#ff6b1a', .95)); a.rotation.x = PI / 2; a.renderOrder = 9; arrow = new T3.Group(); arrow.add(a);
@@ -21,8 +22,8 @@ FLUG.init = s => { scene = s;
 
 /* tol er helmingurinn af breidd græna svæðisins í radíönum */
 FLUG.start = (spot, p, tol) => { at.copy(p); st.sea = atan2(spot.ox, spot.oz); st.a = st.phase ? st.a : st.sea; if (tol !== sector) { sector = tol; fan.geometry.dispose(); fan.geometry = new T3.RingGeometry(2.2, 6.9, 30, 1, -PI / 2 - tol, tol * 2); }
-  st.phase = 'aim'; st.t = st.real = 0; st.tol = tol; st.turn = 0; st.p1 = Math.random() * 6; st.p2 = Math.random() * 6; const side = st.side = -(st.side || (Math.random() < .5 ? 1 : -1)); st.w0 = side * (.22 + Math.random() * .5); st.shot = ''; st.slow = 1; blow(); };
-FLUG.stop = () => { st.phase = ''; for (const o of [fan.userData.turn, arrow, streaks, bird.g, ...flock.map(b => b.g)]) o.visible = false; };
+  st.phase = 'aim'; st.fj = 0; for (const b of hinar) b.g.visible = false; st.t = st.real = 0; st.tol = tol; st.turn = 0; st.p1 = Math.random() * 6; st.p2 = Math.random() * 6; const side = st.side = -(st.side || (Math.random() < .5 ? 1 : -1)); st.w0 = side * (.22 + Math.random() * .5); st.shot = ''; st.slow = 1; blow(); };
+FLUG.stop = () => { st.phase = ''; for (const o of [fan.userData.turn, arrow, streaks, bird.g, ...flock.map(b => b.g), ...hinar.map(b => b.g)]) o.visible = false; };
 const blow = () => { const t = st.real; st.wind = st.sea + clamp(st.w0 + .2 * sin(t * .5 + st.p1) + .07 * sin(t * 1.2 + st.p2), -REACH + .1, REACH - .1); st.gust = clamp(.5 + .46 * sin(t * 1.55 + st.p2) + .12 * sin(t * 3.7 + st.p1)); };
 const off = () => st.a - st.wind;
 FLUG.aim = d => { if (st.phase === 'aim') st.a = clamp(st.a + d, st.sea - REACH, st.sea + REACH); };
@@ -37,6 +38,8 @@ FLUG.throw = long => { const good = FLUG.ok(), q = good ? .5 * (1 - abs(off()) /
   /* Myndavélin fer þeim megin sem sjórinn er opinn */
   path(good ? 2.45 : 1.6, tv); const land = q => { let h = 0; for (let i = 1; i < 9; i++) h += max(0, terrain(tv.x + cos(st.a) * q * i + sin(st.a) * i * .8, tv.z - sin(st.a) * q * i + cos(st.a) * i * .8)); return h; }; if (land(st.side) > land(-st.side) + .5) st.side = -st.side;
   call.sound('kast'); return good; };
+/* Allar í einu (Gísli 28.12. 22:59): fyrsta er alltaf kastað, svo mega hinar fljúga saman hver á eftir annarri. Engin met og engar stjörnur, þær koma bara úr köstum */
+FLUG.allar = n => { st.a = st.wind; FLUG.throw(() => false); st.fj = n - 1; st.stars = 0; st.end = 5.6; return true; };
 FLUG.skip = () => { if (st.phase === 'fly' && st.real > .5 && st.t < st.end - .1) { st.t = st.end - .1; } else if (st.phase === 'done' && st.t > .4) st.t = 9; };
 const path = (t, out) => { const k = st.k; let i = 0; while (i < k.length - 2 && t > k[i + 1][0]) i++; const a = k[i], b = k[i + 1], z = k[max(0, i - 1)], c = k[min(k.length - 1, i + 2)], h = b[0] - a[0], u = clamp((t - a[0]) / h), u2 = u * u, u3 = u2 * u;
   const cur = j => { const m0 = (b[j] - z[j]) / (b[0] - z[0] || h) * h, m1 = (c[j] - a[j]) / (c[0] - a[0]) * h; return (2 * u3 - 3 * u2 + 1) * a[j] + (u3 - 2 * u2 + u) * m0 + (3 * u2 - 2 * u3) * b[j] + (u3 - u2) * m1; };
@@ -66,6 +69,7 @@ FLUG.draw = (kid, clock, dt) => { if (!st.phase) return; const aim = st.phase ==
   const u = clamp(t / .3), wave = t > 1 ? sin(clock * 10) * .25 : 0; kid.aL.rotation.set(lerp(-1.5, -2.9, u) + wave, 0, -.25 * u); kid.aR.rotation.set(lerp(-1.5, -2.9, u) - wave, 0, .25 * u);
   bird.g.position.copy(pos); const flat = st.good ? ss(.2, 1, t) : wet ? 0 : ss(.1, .5, t), clumsy = (1 - ss(1.7, 2.3, t)) * flat; bird.g.rotation.set(wet ? -.1 : flat * 1.05 - climb * .55 * flat, yaw + clumsy * sin(st.real * 9) * .35 + (wet ? PI : 0), clumsy * sin(st.real * 11) * .5 + (st.good ? sin(st.real * 1.4) * .16 * ss(3, 4, t) : 0)); bird.h.rotation.set(-flat * .75, wet ? sin(clock * 5) * .4 : 0, 0);
   const glide = st.good && t > 4.4 ? .5 + .5 * sin(st.real * 1.9) : 1; big(bird, wet ? 1 : 1 + .75 * flat); wings(bird, wet ? .5 + sin(clock * 16) * .4 : 1.45 + sin(st.real * (t > 1.1 && t < 2.2 ? 46 : 30)) * .8 * max(.12, glide));
+  hinar.forEach((b, i) => { b.g.visible = i < st.fj && t > .1; if (!b.g.visible) return; const e = max(0, t - .26 * (i + 1)), s = (i % 2 ? 1 : -1) * (.7 + (i >> 1) * .55) * (.35 + ss(.2, 2.4, e) * 1.6); path(e, tv); const px = tv.x, py = tv.y, pz = tv.z; path(e + .08, tv); const kl = Math.atan((tv.y - py) / (hypot(tv.x - px, tv.z - pz) || 1e-3)), fl = ss(.2, 1, e); b.g.position.set(px + cos(yaw) * s, max(.9, py + sin(st.real * 1.9 + i * 2) * .22 * fl), pz - sin(yaw) * s); b.g.rotation.set(fl * 1.05 - kl * .55 * fl, yaw, sin(st.real * 1.5 + i) * .18); b.h.rotation.set(-fl * .75, 0, 0); big(b, 1 + .75 * fl); wings(b, 1.45 + sin(st.real * 31 + i * 1.7) * .75); });
   /* Þrjár stjörnur: lundahópur slæst í för */
   flock.forEach((b, i) => { b.g.visible = st.good && st.stars === 3 && t > 2.9; if (!b.g.visible) return; const e = ss(2.9, 4.5 + i * .25, t), s = (i % 2 ? 1 : -1) * (1.7 + (i >> 1) * 1.5), f = -.7 - (i >> 1) * 1.1 - (1 - e) * 12, x = pos.x + sin(yaw) * f + cos(yaw) * s, z = pos.z + cos(yaw) * f - sin(yaw) * s; b.g.position.set(x, max(.8, pos.y + (i % 3) * .35 - (1 - e) * 5 + sin(st.real * 1.7 + i * 2) * .25), z); b.g.rotation.set(1.05 - climb * .55, yaw, sin(st.real * 1.3 + i) * .15); b.h.rotation.set(-.75, 0, 0); big(b, 1.75); wings(b, 1.45 + sin(st.real * 26 + i * 1.9) * .75); }); };
 

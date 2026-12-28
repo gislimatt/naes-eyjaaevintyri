@@ -20,12 +20,14 @@ Object.assign(W, { clamp, ss, lerp, rnd, vnoise });
 const VSCALE = 2.5, CELL = 10; // 1 eining = 2,5 m á alla kanta, svo fjöllin eru í réttum hlutföllum
 EYJAR.dx *= 2; EYJAR.dz *= 2; for (const e of EYJAR.list) { e.x *= 2; e.z *= 2; } KLETTUR.x *= 2; KLETTUR.z *= 2; KLETTUR.c *= 2; // gögnin eru geymd í 5 m einingum
 for (const e of EYJAR.list) { const b = atob(e.d), n = b.length / 2; e.h = new Float32Array(n); for (let i = 0; i < n; i++) e.h[i] = (b.charCodeAt(i * 2) | b.charCodeAt(i * 2 + 1) << 8) / 10; delete e.d; }
+/* Elliðaey, Bjarnarey, Álsey og Suðurey: nákvæmari mæling úr uteyjar.js. e.F er eins og fjöllin í fjoll.js, svo hamrarnir fá sömu klettarif */
+for (const G of UTGOGN.list) { const e = EYJAR.list.find(e => e.n === G.n), b = atob(G.d), n = b.length / 2, H = new Float32Array(n), S = new Float32Array(n), w = G.w; for (let i = 0; i < n; i++) H[i] = (b.charCodeAt(i * 2) | b.charCodeAt(i * 2 + 1) << 8) / 10; for (let j = 1; j < G.h - 1; j++) for (let i = 1; i < w - 1; i++) { const k = j * w + i; S[k] = hypot(H[k + 1] - H[k - 1], H[k + w] - H[k - w]) / (2 * UTGOGN.c * VSCALE); } Object.assign(e, { x: G.x, z: G.z, w, h: H, dx: UTGOGN.c, dz: UTGOGN.c, F: { n: 'utey', x: G.x, z: G.z, c: UTGOGN.c, w, h: G.h, H, S } }); delete G.d; }
 /* Geldungur vantaði í gögnin: lítil, brött eyja milli Helliseyjar og Súlnaskers (lögunin er áætluð) */
 EYJAR.list.push({ n: 'Geldungur', w: 9, x: -1530, z: 2420, h: Float32Array.from([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 9, 4, 0, 0, 0, 0, 0, 7, 22, 30, 21, 6, 0, 0, 0, 0, 9, 27, 34, 26, 8, 0, 0, 0, 0, 5, 18, 24, 15, 3, 0, 0, 0, 0, 0, 4, 7, 9, 12, 4, 0, 0, 0, 0, 0, 3, 14, 15, 3, 0, 0, 0, 0, 0, 0, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) });
 const demAt = (e, x, z) => { const a = (x - e.x) / EYJAR.dx, b = (z - e.z) / EYJAR.dz, i = floor(a), j = floor(b), u = a - i, v = b - j; let h = 0, land = 0;
   for (const [p, q, w] of [[i, j, (1 - u) * (1 - v)], [i + 1, j, u * (1 - v)], [i, j + 1, (1 - u) * v], [i + 1, j + 1, u * v]]) { const t = p < 0 || q < 0 || p >= e.w || q >= e.h_ ? 0 : e.h[q * e.w + p]; if (t > 0) { land += w; h += t * w; } }
   return [land ? h / land : 0, land]; };
-const HEIMAEY = EYJAR.list[0]; for (const e of EYJAR.list) e.h_ = e.h.length / e.w;
+const HEIMAEY = EYJAR.list[0]; for (const e of EYJAR.list) { e.h_ = e.h.length / e.w; e.dx ||= EYJAR.dx; e.dz ||= EYJAR.dz; }
 const LAVA = [[-250, 224], [-200, 224], [-160, 214], [-120, 148], [-50, 132], [-24, 196], [20, 212], [50, 256], [90, 292], [150, 308], [230, 350], [300, 600], [490, 650], [520, 1800]]; // vesturbrún nýja hraunsins
 const lavaMask = (x, z) => { let i = 0; while (i < LAVA.length - 2 && z > LAVA[i + 1][0]) i++; const [a, u] = LAVA[i], [b, v] = LAVA[i + 1]; return ss(0, 20, x - lerp(u, v, clamp((z - a) / (b - a)))) * ss(-350, -280, z); };
 W.lavaMask = lavaMask;
@@ -58,7 +60,7 @@ const rawMain = (x, z) => { let [h, land] = demAt(HEIMAEY, x, z); for (const F o
   if (flat > 0) y = lerp(y, clamp(y, 2.75, 2.85), flat); // jafnt upp að bryggjunni
   for (const p of PADS) { if (p[4] === undefined) p[4] = 1.5 + smoothH(p[0], p[1], 10) / VSCALE; const k = max(abs(x - p[0]) - p[2], abs(z - p[1]) - p[3]); if (k < 18) y = lerp(p[4], y, ss(0, 18, k)); }
   return lerp(-6.5, y, ss(.3, .62, land)); };
-const rawH = (e, x, z) => { if (e === HEIMAEY) return rawMain(x, z); const [h, l] = demAt(e, x, z); return lerp(-6.5, 1.5 + h / VSCALE, ss(.3, .62, l)); };
+const rawH = (e, x, z) => { if (e === HEIMAEY) return rawMain(x, z); if (e.F) { const F = e.F; if (x <= F.x || z <= F.z || x >= F.x + (F.w - 1) * F.c || z >= F.z + (F.h - 1) * F.c) return -6.5; const h = fjallAt(F, x, z); return lerp(-6.5, 1.5 + h / VSCALE, ss(.15, .75, h / 4)); } const [h, l] = demAt(e, x, z); return lerp(-6.5, 1.5 + h / VSCALE, ss(.3, .62, l)); };
 
 /* ---------- Net: hæðarreitir og litir ---------- */
 const patches = [];
@@ -67,7 +69,7 @@ const col = {};
 const fines = []; const mkNet = (x0, z0, nx, nz, c) => { const H = new Float32Array((nx + 1) * (nz + 1)), p = patches[0]; for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = x0 + i * c, z = z0 + j * c; H[j * (nx + 1) + i] = !i || !j || i === nx || j === nz ? terrain(min(x, p.x1 - .01), min(z, p.z1 - .01)) : rawMain(x, z); } const f = { x0, z0, nx, nz, H, c, x1: x0 + nx * c, z1: z0 + nz * c }; patches.push(f); fines.unshift(f); return f; };
 const FJC = 10 / 3; // jaðrar fínu netanna verða að lenda á 10 eininga reitum, annars opnast gat í landið
 const mkFine = () => { mkNet(-260, -350, 100, 52, 5); mkNet(-880, -270, 90, 105, FJC); mkNet(-450, -230, 57, 42, FJC); mkNet(-450, -90, 81, 36, FJC); const k = KLETTUR; W.fine = mkNet(k.x, k.z, k.w - 1, k.n - 1, k.c); }; // Heimaklettur síðast: hann gengur fyrir
-const mkPatch = e => { const x0 = floor(e.x / CELL) * CELL, z0 = floor(e.z / CELL) * CELL, nx = Math.ceil(e.w * EYJAR.dx / CELL), nz = Math.ceil(e.h_ * EYJAR.dz / CELL), H = new Float32Array((nx + 1) * (nz + 1));
+const mkPatch = e => { const CELL = e.F ? 5 : 10, x0 = floor(e.x / CELL) * CELL, z0 = floor(e.z / CELL) * CELL, nx = Math.ceil(e.w * e.dx / CELL), nz = Math.ceil(e.h_ * e.dz / CELL), H = new Float32Array((nx + 1) * (nz + 1));
   for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) H[j * (nx + 1) + i] = rawH(e, x0 + i * CELL, z0 + j * CELL);
   patches.push({ x0, z0, nx, nz, H, c: CELL, x1: x0 + nx * CELL, z1: z0 + nz * CELL }); };
 /* Fjarlægð frá strönd: plús á landi, mínus á sjó */
@@ -75,12 +77,13 @@ let CD; const buildCoast = () => { const p = patches[0], w = p.nx + 1, h = p.nz 
     const k = CELL, g = CELL * 1.414; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const c = j * w + i; if (i) d[c] = min(d[c], d[c - 1] + k); if (j) { d[c] = min(d[c], d[c - w] + k); if (i) d[c] = min(d[c], d[c - w - 1] + g); if (i < w - 1) d[c] = min(d[c], d[c - w + 1] + g); } }
     for (let j = h; j--;) for (let i = w; i--;) { const c = j * w + i; if (i < w - 1) d[c] = min(d[c], d[c + 1] + k); if (j < h - 1) { d[c] = min(d[c], d[c + w] + k); if (i) d[c] = min(d[c], d[c + w - 1] + g); if (i < w - 1) d[c] = min(d[c], d[c + w + 1] + g); } } return d; };
   const a = far(false), b = far(true); CD = a.map((v, i) => v - b[i]); };
-W.coast = (x, z) => { const p = patches[0], i = Math.round((x - p.x0) / CELL), j = Math.round((z - p.z0) / CELL), a = clamp(i, 0, p.nx), b = clamp(j, 0, p.nz); return CD[b * (p.nx + 1) + a] - hypot(i - a, j - b) * CELL; };
+W.coast = (x, z) => { if (z > 1900) { const q = yfir(x, z); if (q) return terrain(x, z) > 0 ? 30 : -30; } const p = patches[0], i = Math.round((x - p.x0) / CELL), j = Math.round((z - p.z0) / CELL), a = clamp(i, 0, p.nx), b = clamp(j, 0, p.nz); return CD[b * (p.nx + 1) + a] - hypot(i - a, j - b) * CELL; };
 /* Næsti staður þar sem hægt er að standa alveg við sjóinn */
 W.shore = (x, z) => { let best = [x, z], bd = 1e9; for (let i = -90; i <= 90; i += 2) for (let j = -90; j <= 90; j += 2) { const a = x + i, b = z + j, y = terrain(a, b), d = hypot(i, j); if (d > bd || y < 1.2 || y > 7) continue; const c = W.coast(a, b); if (c < 4 || c > 22 || abs(terrain(a + 3, b) - y) > 2 || abs(terrain(a, b + 3) - y) > 2 || abs(terrain(a - 3, b) - y) > 2 || abs(terrain(a, b - 3) - y) > 2) continue; bd = d; best = [a, b]; } return best; };
 /* Nákvæm hæð á þríhyrningnum undir (x,z) */
 const inP = (p, x, z) => x >= p.x0 && x < p.x1 && z >= p.z0 && z < p.z1;
-const terrain = (x, z) => { let f = null; for (const q of fines) if (inP(q, x, z)) { f = q; break; } for (const p of f ? [f] : patches) if (inP(p, x, z)) {
+const yfir = (x, z) => patches.find((p, i) => i && inP(p, x, z));
+const terrain = (x, z) => { let f = null; for (const q of fines) if (inP(q, x, z)) { f = q; break; } for (let p of f ? [f] : patches) if (inP(p, x, z)) { if (p === patches[0] && z > 1900) p = yfir(x, z) || p; // reitur Heimaeyjar nær aðeins inn á Suðurey
     const u = (x - p.x0) / p.c, v = (z - p.z0) / p.c, i = floor(u), j = floor(v), a = u - i, b = v - j, w = p.nx + 1, k = j * w + i;
     const h00 = p.H[k], h10 = p.H[k + 1], h01 = p.H[k + w], h11 = p.H[k + w + 1];
     if ((i + j) & 1) return a + b < 1 ? h00 + (h10 - h00) * a + (h01 - h00) * b : h11 + (h01 - h11) * (1 - a) + (h10 - h11) * (1 - b);
@@ -329,8 +332,7 @@ const buildTown = scene => { carScene = scene;
   put([[box(6, 7, 6), '#ffffff', 0, 3, 0], [box(6.6, .5, 6.6), '#d7362d', 0, 6.6, 0], [cyl(1.5, 1.7, 3, 8), '#d7362d', 0, 8.3, 0], [new THREE.ConeGeometry(2, 1.4, 8), '#d7362d', 0, 10.5, 0], [box(1.3, 2.4, .2), '#d7362d', 0, 1.2, -3.05], [cyl(1.55, 1.55, 1, 8), '#fff3b0', 0, 8.9, 0]], -324, 1800); solid(-324, 1800, 6, 6, terrain(-324, 1800) + 9);
   /* Golfflögg */
   for (const [x, z] of [[-524, 20], [-572, 44], [-480, 50], [-544, 100], [-480, 120]]) put([[cyl(.08, .08, 4, 5), '#fff', 0, 2, 0], [box(1.4, .8, .05), '#d7362d', .7, 3.6, 0], [cyl(4, 4, .3, 10), '#5fc26a', 0, .05, 0]], x, z);
-  /* Húsið í Elliðaey */
-  { const e = EYJAR.list[1], x = e.x + e.w * EYJAR.dx * .5, z = e.z + e.h_ * EYJAR.dz * .55; put([[box(8, 4, 5), '#ffffff', 0, 1.6, 0], [prism(8.6, 2.6, 5.8), '#3d4347', 0, 3.6, 0], ...[-2.4, 0, 2.4].map(x => [box(1, 1.2, .1), '#33495c', x, 2, 2.53])], x, z, .3); }
+  UTHUS.smida(scene, { mesh, box, prism, terrain });
   /* Stigarnir upp Heimaklett */
   { const p = [], S = W.STAIRS; let k = 0; for (let q = 0; q < S.length - 1; q++) { const [a, b] = S[q], [c, d] = S[q + 1], L = hypot(c - a, d - b), ry = atan2(c - a, d - b), ux = (c - a) / L, uz = (d - b) / L; for (let t = 0; t < L;) { const x = a + ux * t, z = b + uz * t, y = terrain(x, z), up = terrain(x + ux * .5, z + uz * .5) - y; const steep = up > .32; p.push([box(steep ? 1.7 : 1.9, .14, .26), k % 2 ? '#c98a4b' : '#b87a3e', x, y + .22, z, 0, ry]); if (steep && k % 3 === 0) for (const e of [-1, 1]) p.push([box(.12, 1.5, .12), '#8a5a30', x + uz * e * .95, y + .7, z - ux * e * .95, 0, ry]); k++; t += steep ? .3 : .75; } } scene.add(mesh(p, false)); }
   /* Herjólfur og fleiri bátar við bryggju */
@@ -401,7 +403,7 @@ W.build = scene => { W.scene = scene;
 W.faceColor = faceColor; // litirnir á landinu, fyrir stóra kortið
 W.MAP = { x0: -1240, z0: -660, size: 2800, px: 700 };
 /* Úteyjarnar hver fyrir sig, fyrir stóra kortið: [x, z, mynd], fjórar einingar í punkti */
-W.eyjaMyndir = () => EYJAR.list.slice(1).map(e => { const w = Math.ceil(e.w * EYJAR.dx / 4) + 4, h = Math.ceil(e.h_ * EYJAR.dz / 4) + 4, x0 = e.x - 8, z0 = e.z - 8, c = document.createElement('canvas'), x = c.getContext('2d'), o = C(0); c.width = w; c.height = h; const im = x.createImageData(w, h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) kortPunktur(im.data, (j * w + i) * 4, x0 + i * 4 + 2, z0 + j * 4 + 2, o, 1); x.putImageData(im, 0, 0); return { n: e.n, x: x0, z: z0, w: w * 4, h: h * 4, c }; });
+W.eyjaMyndir = () => EYJAR.list.slice(1).map(e => { const w = Math.ceil(e.w * e.dx / 4) + 4, h = Math.ceil(e.h_ * e.dz / 4) + 4, x0 = e.x - 8, z0 = e.z - 8, c = document.createElement('canvas'), x = c.getContext('2d'), o = C(0); c.width = w; c.height = h; const im = x.createImageData(w, h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) kortPunktur(im.data, (j * w + i) * 4, x0 + i * 4 + 2, z0 + j * 4 + 2, o, 1); x.putImageData(im, 0, 0); return { n: e.n, x: x0, z: z0, w: w * 4, h: h * 4, c }; });
 const kortPunktur = (D, k, a, b, o, glaer) => { const y = terrain(a, b); if (y < -.2) { o.set(y < -4 ? '#7cc4d8' : '#a4dbe6'); if (glaer && y < -4) { D[k + 3] = 0; return; } } else { const nx = terrain(a - 2, b) - terrain(a + 2, b), nz = terrain(a, b - 2) - terrain(a, b + 2); faceColor(a, max(y, 1.4), b, 4 / hypot(4, nx, nz), o); const s = clamp(1 - (nx - nz) * .05, .75, 1.25); o.r *= s; o.g *= s; o.b *= s; }
   D[k] = min(255, o.r * 255); D[k + 1] = min(255, o.g * 255); D[k + 2] = min(255, o.b * 255); D[k + 3] = 255; };
 W.mapImage = () => { const n = W.MAP.px, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(n, n), o = C(0);

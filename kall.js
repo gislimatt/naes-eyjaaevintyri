@@ -7,9 +7,9 @@ const uti = () => G.me && G.mode === 'play' && !G.inni() && !G.pl.ride && !G.pl.
 const fjar = o => hypot(o.x - G.pl.p.x, o.z - G.pl.p.z);
 /* Hesturinn sem maður reið síðast, annars sá fyrsti sem er vinur manns */
 const hesturinn = () => { const V = G.hestar.filter(G.vinur); return V.find(h => h.i === G.me.hestN) || V[0] || null; };
-/* Það sem hægt er að kalla á núna. Það sem stendur hjá manni er ekki með */
+/* Allt sem maður hefur unnið sér inn er alltaf í valinu, sama hvar það er statt (Gísli 28.12. 23:15) */
 KALL.val = () => { if (!uti()) return []; const L = [], h = hesturinn();
-  if (h && fjar(h) > 9 && !ferd.some(f => f.o === h)) L.push(['hestur', h.nafn, 'he_' + h.i]); if (HUNDUR.maKalla && HUNDUR.maKalla()) L.push(['hundur', G.me.hundur.n, 'kh_' + (G.me.hundur.l || 0)]); if (!G.me.k1 && (fjar(G.atv) > 14 || !G.free(G.atv.x, G.atv.z)) && !ferd.some(f => f.o === G.atv)) L.push(['hjol', 'Fjórhjólið', 'atv']); return L; };
+  if (h) L.push(['hestur', h.nafn, 'he_' + h.i]); if (HUNDUR.maKalla && HUNDUR.maKalla()) L.push(['hundur', G.me.hundur.n, 'kh_' + (G.me.hundur.l || 0)]); if (!G.me.k1) L.push(['hjol', 'Fjórhjólið', 'atv']); return L; };
 
 /* Leitar út frá manni eftir færum reitum og skilar þeim með vegalengd og næsta reit í átt til manns */
 const leita = (hjol, mest) => { const P = G.pl.p, S = new Map(), k = (i, j) => (i + 500) * 1000 + j + 500, B = Array.from({ length: mest * 3 + 8 }, () => []), H = new Map(), at = (i, j) => { const q = k(i, j); if (!H.has(q)) { const x = P.x + i * R, z = P.z + j * R; H.set(q, (hjol ? G.roomy(x, z) : G.free(x, z)) ? W.terrain(x, z) : null); } return H.get(q); };
@@ -26,7 +26,7 @@ const senda = (o, hjol) => { const S = leita(hjol, 62), A = [...S.values()]; let
 /* Komist hjólið ekki alla leið bíður það á næstu götu */
 const leggja = () => { const P = G.pl.p; let b = null; for (let r = 6; r < 420 && !b; r += 3) for (let a = 0; a < 6.28; a += 4 / r) { const x = P.x + sin(a) * r, z = P.z + cos(a) * r; if (G.gata(x, z) && G.roomy(x, z) && !sest(x, z)) { b = [x, z, a]; break; } } if (!b) return false; G.parkAt(b[0], b[1], b[2] + PI); return true; };
 const flaut = () => { G.tone(1150, 1900, .16, .07); setTimeout(() => G.tone(1900, 1450, .24, .07), 190); };
-KALL.kalla = k => { if (!KALL.val().some(v => v[0] === k)) return; if (k === 'hundur') { HUNDUR.kalla(); return; } flaut();
+KALL.kalla = k => { if (!KALL.val().some(v => v[0] === k)) return; if (k === 'hundur') { HUNDUR.kalla(); return; } flaut(); const o = k === 'hestur' ? hesturinn() : G.atv; for (let i = ferd.length; i--;) if (ferd[i].o === o) ferd.splice(i, 1); if (fjar(o) < 4 && abs(o.y - G.pl.p.y) < 1.5 && G.free(o.x, o.z)) { setTimeout(k === 'hestur' ? () => G.hnegg(.045) : G.bilflauta, 600); return; }
   if (k === 'hestur') { const h = hesturinn(); if (senda(h, false)) { setTimeout(() => G.hnegg(.045), 700); G.me.hestN = h.i; } else G.toast(`${h.nafn} kemst ekki hingað.`); }
   if (k === 'hjol') { setTimeout(G.bilflauta, 800); if (!senda(G.atv, true)) G.toast(leggja() ? 'Fjórhjólið bíður á næstu götu.' : (G.saekja(), 'Fjórhjólið er komið.')); } };
 KALL.fer = o => ferd.some(f => f.o === o); KALL.haetta = () => { ferd.length = 0; };

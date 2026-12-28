@@ -7,11 +7,13 @@ const skel = (pr, m, w, n = 30) => new T3.LatheGeometry(pr.map(([r, y]) => new T
 const ror = (P, r, n = 24) => new T3.TubeGeometry(new T3.CatmullRomCurve3(P.map(p => V(...p))), n, r, 7);
 let sd = 5; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
 
-/* ---------- Gísli: stutt dökkt hár, ólífugrænn bolur og brún svunta ---------- */
-PERS.gisli = () => { const GR = '#373b22', SV = '#3d3031', DK = '#171922';
-  const k = PERS.kid({ ...PERS.fix({ skin: 0, eyes: 0, face: 0, size: 2, style: 0, hat: 0, hatc: 0, pat: 4, neck: 2, neckc: 0, back: 0, backc: 0, belt: 3 }), eyes: '#46606e', hair: '#1f1512', coat: GR, patc: GR, legs: DK, boots: '#211e1e', style: 9, face: 9, berar: 1, rond: 1, urlaus: 1 }, {}, []); k.box.visible = false; k.olar.visible = false;
-  k.bolur.scale.set(1.36, 1.04, 1.52); k.head.scale.set(.93, 1.04, .83); k.head.position.y -= .036; k.head.children[0].scale.multiply(V(1.07, 1.0, 1.03)); k.mj.scale.set(1.34, 1, 1.44); for (const e of k.eyes.children) e.scale.y = .74; for (const l of [k.lL, k.lR]) { l.position.x *= 1.35; l.scale.x = l.scale.z = 1.28; }
-  k.bolur.add(mesh([[spun([[.090, .47], [.083, .54], [.080, .62], [.074, .66]], 22), '#d59e80', 0, 0, .002, 0, 0, 0, 1, 1, .84], [ring(.094, .012, 26), shade(GR, -.16), 0, .508, .004, PI / 2 + .2, 0, 0, 1.05, 1, 1]]));
+/* ---------- Gísli: stutt dökkt hár með kollvikum, hlýtt bros, ólífugrænn bolur, brún svunta og jurtir í vasanum ---------- */
+PERS.gisli = () => { const GR = '#373b22', SV = '#3d3031', DK = '#171922', HUD = '#f0bda2';
+  const k = PERS.kid({ ...PERS.fix({ skin: 0, eyes: 0, face: 0, size: 2, style: 0, hat: 0, hatc: 0, pat: 4, neck: 2, neckc: 0, back: 0, backc: 0, belt: 3 }), eyes: '#505f59', hair: '#2e211b', hud: HUD, brun: '#4a372d', brosauga: 1, coat: GR, patc: GR, legs: DK, boots: '#211e1e', style: 21, face: 13, berar: 1, rond: 1, urlaus: 1 }, {}, []); k.box.visible = false; k.olar.visible = false;
+  k.bolur.scale.set(1.22, 1.04, 1.34); k.head.scale.set(.97, 1.08, .93); k.head.position.y -= .040; k.head.children[0].scale.multiply(V(1.09, 1.0, 1.05));
+  /* Breiðari kjálki, rúnnaðar kinnar og breiðara nef en á krökkunum */
+  { const f = k.head.children[0].children[0], q = f.geometry = f.geometry.clone(), p = q.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), j = ss(-.05, -.62, y), n = Math.exp(-((x / .13) ** 2) - ((y + .37) / .10) ** 2) * (z > .6 ? 1 : 0); p.setXYZ(i, x * (1 - .035 * j + .26 * n), y - .17 * ss(-.45, -.95, y), z * (1 + .02 * j * (z > 0 ? 1 : 0)) - .02 * n); } } k.mj.scale.set(1.20, 1, 1.28); for (const l of [k.lL, k.lR]) { l.position.x *= 1.24; l.scale.x = l.scale.z = 1.17; }
+  k.bolur.add(mesh([[spun([[.076, .47], [.094, .515], [.090, .58], [.088, .62], [.078, .67]], 26), HUD, 0, 0, .004, 0, 0, 0, 1, 1, .84], [ring(.097, .012, 30), shade(GR, -.12), 0, .508, .006, PI / 2 + .26, 0, 0, 1.03, .92, 1]]));
   /* Beinar buxur niður á skó */
   for (const l of [k.lL, k.lR]) l.add(mesh([[spun([[.098, .05], [.104, -.02], [.100, -.16], [.092, -.32], [.086, -.45], [.074, -.475]], 20), DK]])); for (const q of k.knees) q.add(mesh([[spun([[.076, .05], [.086, .01], [.086, -.12], [.086, -.26], [.090, -.385], [.082, -.39]], 20), DK]]));
   /* Svuntan: smekkur, vasi, bönd um háls og mitti, pils niður fyrir hné */
@@ -22,13 +24,14 @@ PERS.gisli = () => { const GR = '#373b22', SV = '#3d3031', DK = '#171922';
     [ror(Array.from({ length: 15 }, (_, i) => { const a = -.60 + i / 14 * 1.2; return [sin(a) * .197, .386 - .016 * cos(a / .6 * PI / 2), cos(a) * .197]; }), .006), dl],
     [ror(Array.from({ length: 41 }, (_, i) => { const a = i / 40 * PI * 2; return [sin(a) * .213, .052, cos(a) * .213]; }), .010, 60), dl],
     [skel([[.215, .10], [.219, .16], [.220, .235]], 0, .36), lj], [ror([[-.075, .235, .208], [0, .235, .221], [.075, .235, .208]], .0045), dl],
+    ...[-.052, -.034, -.016, .004].flatMap((x, i) => [[ror([[x, .237, .216], [x * 1.1, .262, .222], [x * 1.35 - .004, .300 + i % 2 * .016, .228]], .0028, 8), '#6f8f45'], ...[0, 1, 2].map(j => [ball(.0115, 8), ['#8fae57', '#7a9c4a', '#a7bf6a'][(i + j) % 3], x * 1.2 + (j - 1) * .011, .272 + j * .014 + i % 2 * .014, .230, 0, 0, j, 1, .62, .6])]),
     [kassi(.7), dl, .03, .045, .222, 0, 0, .3, .030, .018, .014], [ror([[.03, .04, .228], [.01, -.02, .240], [-.01, -.075, .242]], .006), dl], [ror([[.03, .04, .228], [.055, -.01, .236], [.06, -.06, .238]], .006), dl]]));
   k.bolur.add(mesh([-1, 1].map(q => [ror([[q * .108, .37, .134], [q * .110, .44, .112], [q * .100, .505, .055], [q * .085, .545, -.01], [q * .045, .565, -.055], [0, .57, -.065]], .011, 30), dl])));
-  k.diskur = new T3.Group(); k.diskur.position.set(0, .16, .30); k.bolur.add(k.diskur); k.diskur.scale.set(1 / 1.36, 1 / 1.04, 1 / 1.52);
+  k.diskur = new T3.Group(); k.diskur.position.set(0, .16, .30); k.bolur.add(k.diskur); k.diskur.scale.set(1 / 1.22, 1 / 1.04, 1 / 1.34);
   k.g.scale.set(1.10, 1.09, 1.10); return k; };
 /* a: hvað hann gerir. 'stendur', 'tekur' (réttir fram hendur), 'heldur' (á diski), sp er gönguhraði */
 PERS.gisliLifir = (k, dt, t, a = 'stendur', sp = 0, stig = 0) => { PERS.hreyfa(k, { t, dt, sp, f: min(1, sp / 3), carrying: false, ham: '', stig, vind: [0, 0] }); if (!sp) { k.bolur.rotation.x = sin(t * 1.4) * .012; k.bolur.rotation.z = sin(t * .7) * .012; k.head.rotation.x = .02 + sin(t * 1.1) * .02; k.head.rotation.y = sin(t * .5) * .07; }
-  const h = k.hh ||= [[-.20, .02, .10], [.20, .02, .10]], w = a === 'heldur' ? [[-.105, .13, .20], [.105, .13, .20]] : a === 'tekur' ? [[-.09, .20, .25], [.09, .20, .25]] : a === 'veifar' ? [[-.205, .02, .09], [.265 + sin(t * 8) * .03, .74, .13]] : [[-.205, .015, .085], [.205, .015, .085]], f = min(1, dt * 9); if (sp && a === 'stendur') { k.hh = null; } else for (const i of [0, 1]) { for (const j of [0, 1, 2]) h[i][j] = lerp(h[i][j], w[i][j], f); PERS.hond(k, i, ...h[i], .55); } k.merki = [k.aL.rotation.x, k.aR.rotation.x, k.lL.rotation.x, k.lR.rotation.x];
+  const h = k.hh ||= [[-.20, .02, .10], [.20, .02, .10]], w = a === 'heldur' ? [[-.105, .13, .20], [.105, .13, .20]] : a === 'tekur' ? [[-.09, .20, .25], [.09, .20, .25]] : a === 'veifar' ? [[-.205, .02, .09], [.265 + sin(t * 8) * .03, .74, .13]] : [[-.262, -.115, .075], [.262, -.115, .075]], f = min(1, dt * 9); if (sp && a === 'stendur') { k.hh = null; } else for (const i of [0, 1]) { for (const j of [0, 1, 2]) h[i][j] = lerp(h[i][j], w[i][j], f); PERS.hond(k, i, ...h[i], .55); } k.merki = [k.aL.rotation.x, k.aR.rotation.x, k.lL.rotation.x, k.lR.rotation.x];
   PERS.live(k, t + .9, 0); };
 
 /* ---------- Réttir og drykkir ---------- */

@@ -17,7 +17,7 @@ MINNI.efni = g => { const me = g.me, F = me.fyrst || {}, H = me.herbs || {}, P =
   const sogur = [], G = g.SOGUR, bl = (k, n, m, hver, t) => sogur.push({ k, n, m: m === 'h_skofla' ? g.ICON[m] : mynd(m), t, v: [hver] });
   if (saga.n >= 3) bl('lundar', 'Lundarnir á syllunum', 'lundi', 'Saga sagði þér þetta.', G.saga[2].slice(1, 3)); if (saga.n >= 4) bl('merkid', 'Merkið í berginu', 'lundi', 'Saga sagði þér þetta.', G.saga[3].slice(1, 4)); if (me.skofla && saga.s) bl('skofla', 'Skóflan í klettinum', 'h_skofla', 'Saga sagði þér þetta.', G.skofla.slice(0, 3));
   if (loa.n >= 2) bl('hvita', 'Hvíta pysjan', 'hvit', 'Lóa sagði þér þetta.', G.loa[1].slice(0, 3)); if (loa.n >= 3) bl('barn', 'Barnið sem sá hana', 'hvit', 'Lóa sagði þér þetta.', G.loa[2].slice(1, 2));
-  const minn = [], mi = (k, n, m, t, s, c) => minn.push({ k, n, m: m === 'rugbraud' ? g.ICON[m] : mynd(m), t, x: s[0], z: s[1], c });
+  const minn = [], mi = (k, n, m, t, s, c) => minn.push({ k, n, m: m === 'rugbraud' || m.startsWith('l_') ? g.ICON[m] : mynd(m), t, x: s[0], z: s[1], c });
   if (me.saved > 0) mi('pysja', 'Fyrsta pysjan', 'pysja', 'Þú slepptir henni og hún flaug út á haf.', (me.minn || {}).pysja || S.pysja);
   if ((me.hellar || {}).paska > 1) mi('hellir', 'Páskahellir', 'hellir', 'Krítarteikningin á veggnum sagði hvar jörðin er heit.', S.hellir, 1);
   if (me.hraun || (me.rug || {}).upp) mi('rug', 'Brauð úr eldfjalli', 'rugbraud', 'Jörðin bakaði það og Amma Bobba fékk fyrstu sneiðina.', S.rug);
@@ -26,6 +26,7 @@ MINNI.efni = g => { const me = g.me, F = me.fyrst || {}, H = me.herbs || {}, P =
   if (me.lopa) mi('peysa', 'Peysan úr ullinni', 'kind', 'Kindin gaf ullina og Amma Bobba prjónaði.', S.peysa);
   if (ath.bat > 0) mi('athvarf', 'Athvarfið hennar Lóu', 'pysja', 'Fyrsta laskaða pysjan náði sér.', S.athvarf);
   if (me.skofla) mi('sylla', 'Leynisyllan', 'lundi', 'Gömul skófla beið þín hátt uppi í klettinum.', S.sylla);
+  HUNDUR.minningar(me, mi);
   return { pysjur, sjor, jurt, thari, sogur, minn, fjoldi: pysjur.length + sjor.length + allar.length + sogur.length + minn.length }; };
 
 let still = false; const saekjaStil = () => { if (still) return; still = true; const s = el('style'), ur = { latin: 'U+0-FF,U+2013-2026', 'latin-ext': 'U+100-2FF' }; s.textContent = ['latin', 'latin-ext'].map(d => `@font-face{font-family:Skraut;font-weight:600;font-display:swap;src:url(bok/dancing-script-${d}-600-normal.woff2) format("woff2");unicode-range:${ur[d]}}`).join('') + `@font-face{font-family:Delius;font-display:swap;src:url(bok/delius-latin-400-normal.woff2) format("woff2")}

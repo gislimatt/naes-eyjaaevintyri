@@ -56,6 +56,7 @@ const M = {
   'Nú er flóð og fjara. Á fjöru er miklu meira af sölvum að tína.': 'The tide now goes in and out. At low tide there is much more dulse to pick.', 'Fjörurnar eru orðnar miklu flottari.': 'The beaches look much better.',
   'Minningabókin er komin í valmyndina. Hún fyllist af því sem þú finnur.': 'The memory book is in the menu. It fills up with what you find.', 'Jurtir vaxa á miklu fleiri stöðum.': 'Herbs grow in many more places.', 'Gatið við höfnina er horfið.': 'The gap by the harbour is gone.',
   'Fjörur: inniheldur gögn frá Náttúrufræðistofnun (ÍslandsDEM v1.0, CC BY 4.0).': 'Beaches: contains data from the Natural Science Institute of Iceland (ÍslandsDEM v1.0, CC BY 4.0).',
+  'Hundur bíður nálægt NÆS. Farðu rólega að honum.': 'A dog is waiting near NÆS. Approach it slowly.', 'Hundurinn eltir þig um alla eyjuna. Þú velur nafnið á hann.': 'The dog follows you all over the island. You choose its name.',
   'Bíddu, hvað ertu með þarna? Eru þetta blóm? Handa mér?': 'Wait, what have you got there? Are those flowers? For me?',
   'Þú heyrðir það ekki frá mér, en Kata á ný blóm. Það vex allt hjá henni. Gróðurhúsið er sunnan við bæinn.': 'You did not hear it from me, but Kata has new flowers. Everything grows for her. The greenhouse is south of town.',
   'Kata talar við blómin sín og þau standa bein í baki á eftir. Ég er að hugsa um að senda hárið mitt til hennar.': 'Kata talks to her flowers and they stand up straight afterwards. I am thinking of sending my hair to her.',
@@ -504,6 +505,7 @@ const R = [
   [/^(.+): (\d+), stærst ([\d,]+) kg$/, (_, a, b, c) => `${t(a)}: ${b}, biggest ${c.replace(',', '.')} kg`], [/^(.+): (\d+) af (\d+)$/, (_, a, b, c) => `${t(a)}: ${b} of ${c}`], [/^(\d+) af (\d+)$/, (_, a, b) => `${a} of ${b}`], [/^(\d+) bjargað$/, (_, a) => `${a} rescued`],
   [/^Hæ (.+)! Pysjurnar eru að yfirgefa holurnar sínar\. .+$/, (_, a) => `Hi ${a}! The pufflings are leaving their burrows. They want to fly out to sea, but the lights in town confuse them.`], [/^Slepptu þeim við opið haf, aldrei í höfnin\S+ .+ Náðu (\d+)!$/, (_, a) => `Release them by the open sea, never in the harbour, because there can be oil in the water. The quad bike at NÆS will take you there. Collect until five o'clock and release before noon. Rescue ${a}!`],
   [/^(.+) · (\d+) s$/, (_, a, b) => `${t(a)} · ${b} s`], [/^([^\d:.!]+): (\d+)$/, (_, a, b) => `${t(a)}: ${b}`], [/^(\S+( \S+){0,2}) (\d+)$/, (_, a, b, c) => `${t(a)} ${c}`], [/^([^.!]+)! ([^.!]+)\.$/, (_, a, b) => M[a] && M[b] ? `${M[a]}! ${M[b]}.` : _] ];
+Object.assign(M, HUNDUR.enska); R.unshift(...HUNDUR.enskaR);
 const t = s => { if (M[s]) return M[s]; for (const [r, f] of R) { const m = s.match(r); if (m) return f(...m); } return s; };
 ENSKA.t = s => ENSKA.on ? t(s) : s; ENSKA.prufa = t;
 

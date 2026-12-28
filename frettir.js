@@ -5,6 +5,7 @@ const FRETTIR = {};
 const FJORUMYND = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect x="6" y="10" width="84" height="76" rx="16" fill="#9fd6e6"/><path d="M6 46l14-16 12 9 15-19 17 26z" fill="#6f8f63"/><path d="M6 46h84v24H6z" fill="#2f8fae"/><path d="M6 62c16-9 28 5 44-2s26-6 40-3v13a16 16 0 0 1-16 16H22A16 16 0 0 1 6 70z" fill="#fff"/><path d="M6 68c16-9 28 5 44-2s26-6 40-3v7a16 16 0 0 1-16 16H22A16 16 0 0 1 6 70z" fill="#5b5560"/></svg>');
 const LYKILL = 'eyjaaevintyrid-frettir';
 FRETTIR.L = [
+  [59, [['n', 'l_hundur', 'Hundur bíður nálægt NÆS. Farðu rólega að honum.'], ['n', 'l_hundur', 'Hundurinn eltir þig um alla eyjuna. Þú velur nafnið á hann.']]],
   [58, [['n', 'sol', 'Nú er flóð og fjara. Á fjöru er miklu meira af sölvum að tína.'], ['n', FJORUMYND, 'Fjörurnar eru orðnar miklu flottari.']]],
   [57, [['n', 'bok/pysja.webp', 'Minningabókin er komin í valmyndina. Hún fyllist af því sem þú finnur.'], ['n', 'rabarbari', 'Jurtir vaxa á miklu fleiri stöðum.'], ['l', 'thorskur', 'Gatið við höfnina er horfið.']]]
 ];

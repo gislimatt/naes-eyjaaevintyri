@@ -139,6 +139,16 @@ W.naer = (m, k) => { const f = m.onBeforeCompile, key = m.customProgramCacheKey.
 /* Malbikið er teiknað rétt ofan við landið. W.lyft segir hve mikið þarf að lyfta því sem stendur á því, svo skórnir sökkvi ekki í götuna */
 const GATAN = new Map(); W.NAER = { stettir: .003, gotur: .004, linur: .005, stigar: .0035 };
 W.lyft = (x, z, y) => { const L = GATAN.get(hk(floor(x / 10), floor(z / 10))); if (!L) return 0; let up = 0; for (const [ax, az, u, v, r, h] of L) { if (h <= up) continue; const t = max(0, min(1, ((x - ax) * u + (z - az) * v) / (u * u + v * v || 1))), d = hypot(x - ax - u * t, z - az - v * t); if (d < r) up = max(up, h * min(1, (r - d) / .15)); } if (!up) return 0; const k = harbour(x, z), g = max(terrain(x, z), k > -1 && k < 8 ? 3 : -9) + up - y; return g > 0 && g < .4 ? g : 0; };
+/* Vegagerð: aðalvegirnir upp á hraunið og yfir það fá jafna brekku. Áður fylgdu þeir úfnu hrauninu og 45 gráðu stalli við hafnarbakkann.
+   Hæðin eftir miðjum veginum er jöfnuð og landið undir honum lagað að henni, alveg flatt þvert yfir veginn */
+const vegagerd = () => { const near = (r, f) => r.some(([x, z]) => f(x, z)), adal = STREETS.filter(r => r.w > 3 && near(r, (x, z) => lavaMask(x, z) > .5 || x > 205 && z < -100)), hitt = STREETS.filter(r => !adal.includes(r) && near(r, (x, z) => adal.some(q => near(q, (a, b) => hypot(a - x, b - z) < 7) && x > 150)));
+  const N = [], at = (x, z) => { let i = N.findIndex(n => hypot(n.x - x, n.z - z) < 1.6); if (i < 0) i = N.push({ x, z, y: terrain(x, z), t: [] }) - 1; return i; }, S = [];
+  for (const r of [...adal, ...hitt]) { let fyrri = -1; for (let i = 0; i < r.length - 1; i++) { const [a, b] = r[i], [c, d] = r[i + 1], n = Math.ceil(hypot(c - a, d - b) / 2.5); for (let k = i ? 1 : 0; k <= n; k++) { const j = at(lerp(a, c, k / n), lerp(b, d, k / n)); if (fyrri >= 0 && j !== fyrri) { N[j].t.push(fyrri); N[fyrri].t.push(j); S.push([fyrri, j]); } fyrri = j; } } }
+  let Y = N.map(n => n.y); for (let q = 0; q < 260; q++) Y = Y.map((y, i) => { const t = N[i].t; if (t.length < 2) return y; let a = 0; for (const j of t) a += Y[j]; return lerp(y, a / t.length, .6); });
+  const G = new Map(); S.forEach(([a, b]) => { const A = N[a], B = N[b]; for (let i = floor((min(A.x, B.x) - 26) / 26); i <= floor((max(A.x, B.x) + 26) / 26); i++) for (let j = floor((min(A.z, B.z) - 26) / 26); j <= floor((max(A.z, B.z) + 26) / 26); j++) { const k = hk(i, j); G.has(k) ? G.get(k).push([a, b]) : G.set(k, [[a, b]]); } });
+  const jafna = (x, z, y) => { const L = G.get(hk(floor(x / 26), floor(z / 26))); if (!L) return y; let d0 = 1e9, s = 0, n = 0; for (const [a, b] of L) { const A = N[a], B = N[b], u = B.x - A.x, v = B.z - A.z, t = clamp(((x - A.x) * u + (z - A.z) * v) / (u * u + v * v)), d = hypot(x - A.x - u * t, z - A.z - v * t), w = 1 / (.4 + d * d) ** 2; d0 = min(d0, d); s += lerp(Y[a], Y[b], t) * w; n += w; } return d0 > 25 ? y : lerp(s / n, y, ss(10, 24, d0)); };
+  const net = p => { for (let j = 0; j <= p.nz; j++) for (let i = 0; i <= p.nx; i++) { const k = j * (p.nx + 1) + i; if (p.H[k] > 0) p.H[k] = jafna(p.x0 + i * p.c, p.z0 + j * p.c, p.H[k]); } }, geymt = fines.splice(0); net(patches[0]);
+  for (const p of geymt) if (p.c === 5) { net(p); for (let j = 0; j <= p.nz; j++) for (let i = 0; i <= p.nx; i++) if (!i || !j || i === p.nx || j === p.nz) p.H[j * (p.nx + 1) + i] = terrain(min(p.x0 + i * p.c, patches[0].x1 - .01), min(p.z0 + j * p.c, patches[0].z1 - .01)); } fines.push(...geymt); };
 const buildRoads = scene => { let P = [], N = [];
   /* Hver bútur er skorinn eftir þríhyrningum landsins svo vegurinn liggi alls staðar jafn hátt yfir því, líka í brekkum. Ljósið reiknast eftir landinu svo bútar sem skarast séu eins */
   const yfir = (x, z, h) => { const k = harbour(x, z); return max(terrain(x, z), k > -1 && k < 8 ? 3 : -9) + h; };
@@ -364,7 +374,7 @@ const buildStigar = scene => { const P = [], lamps = [], Y = '#ffc62e', O = '#e8
 
 W.build = scene => { W.scene = scene;
   for (const [k, v] of Object.entries({ deep: '#2b5f66', sand: '#6d6a62', lava: '#454040', lavaRed: '#7d4636', lava2: '#5b514b', moss: '#839049', red: '#a8553a', redDark: '#7a3527', redLight: '#c4754f', tuff: '#9a7f62', tuffDark: '#6f5b4a', grass: '#5f9a44', grassLight: '#77ab4f', grassDark: '#47803b', grassHigh: '#6c9f48' })) col[k] = C(v);
-  for (const e of EYJAR.list) mkPatch(e); buildCoast(); mkFine();
+  for (const e of EYJAR.list) mkPatch(e); buildCoast(); mkFine(); vegagerd();
   scene.fog = new THREE.Fog('#cfe9f2', 420, 2300); W.hemi = new THREE.HemisphereLight('#fff', '#8a9a78', .6); W.dir = new THREE.DirectionalLight('#fff', .7); scene.add(W.hemi, W.dir, W.dir.target);
   const c = W.dir.shadow.camera; W.dir.castShadow = true; W.dir.shadow.mapSize.set(1024, 1024); c.left = c.bottom = -48; c.right = c.top = 48; c.near = 1; c.far = 260; W.dir.shadow.bias = -.002; W.dir.shadow.normalBias = .4;
   buildTerrain(scene); buildRoads(scene); buildTown(scene); buildStigar(scene); buildSea(scene); buildSky(scene); };

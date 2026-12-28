@@ -65,7 +65,7 @@ const jingle = notes => notes.forEach((f, i) => tone(f, f * 1.01, .22, .12, 'tri
 const canvas = $('#c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 const TOUCH = matchMedia('(pointer: coarse)').matches; let ratio = 1;
 /* Myndgæði í þrepum: [mesti fjöldi punkta á skjánum, einföldun]. Símar eru með litla en mjög þétta skjái og fá þess vegna fleiri punkta á hverja einingu en spjaldtölvur */
-const THREP = [[TOUCH ? 1.55e6 : 4e6, 0], [1.5e6, 1], [1.15e6, 1], [1.05e6, 2], [.8e6, 2], [.55e6, 3]]; let threp = 0;
+const THREP = UTLIT.minnst > 1 ? [[1.55e6, 2], [1.15e6, 2], [.8e6, 2], [.55e6, 3]] : UTLIT.minnst ? [[1.55e6, 1], [1.15e6, 1], [1.05e6, 2], [.8e6, 2], [.55e6, 3]] : [[TOUCH ? 1.55e6 : 4e6, 0], [1.5e6, 1], [1.15e6, 1], [1.05e6, 2], [.8e6, 2], [.55e6, 3]]; let threp = 0;
 const skerpa = () => min(window.devicePixelRatio || 1, TOUCH ? 2 : 1.3, max(threp ? .6 : 1.15, Math.sqrt(THREP[threp][0] / max(1, innerWidth * innerHeight))));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(58, 1, .3, 9000);
@@ -619,7 +619,7 @@ const tryMove = (nx, nz) => { const p = pl.p, g = W.ground(nx, nz, p.y + .1), d 
 const input = () => { let x = joy.x, y = joy.y; if (keys.KeyA || keys.ArrowLeft) x -= 1; if (keys.KeyD || keys.ArrowRight) x += 1; if (keys.KeyW || keys.ArrowUp) y += 1; if (keys.KeyS || keys.ArrowDown) y -= 1; const l = hypot(x, y); return l > 1 ? [x / l, y / l, 1] : [x, y, l]; };
 const CLIMB = 5.5, ladderBy = r => W.STIGAR.find(s => hypot(s[0] - pl.p.x, s[1] - pl.p.z) < r);
 /* Næsta leið á land: gulur stigi eða fjara. Leitað er að þeirri næstu sem ekkert skyggir á */
-const landT = { t: 0, q: null, lengi: 0 }; const naestaLand = () => { const p = pl.p, L = []; for (const s of W.STIGAR) L.push([hypot(s[0] - p.x, s[1] - p.z), s[0], s[1], s]); for (let i = 0, F = W.FJARA; i < F.length; i += 4) { const x = F[i] - p.x, z = F[i + 1] - p.z; if (abs(x) + abs(z) < 130) L.push([hypot(x, z), F[i], F[i + 1], null, F[i] + F[i + 2], F[i + 1] + F[i + 3]]); } L.sort((a, b) => a[0] - b[0]); return L.slice(0, 14).find(([d, x, z]) => { for (let t = 1.5; t < d - 1; t += 1.5) if (W.ground(p.x + (x - p.x) * t / d, p.z + (z - p.z) * t / d) > -1) return false; return true; }) || L[0]; };
+const landT = { t: 0, q: null, lengi: 0 }; const naestaLand = () => { const p = pl.p, L = []; for (const s of W.STIGAR) L.push([hypot(s[0] - p.x, s[1] - p.z), s[0], s[1], s]); for (let i = 0, F = W.FJARA; i < F.length; i += 4) { const x = F[i] - p.x, z = F[i + 1] - p.z; if (abs(x) + abs(z) < 130) L.push([hypot(x, z), F[i], F[i + 1], null, F[i] + F[i + 2], F[i + 1] + F[i + 3]]); } L.sort((a, b) => a[0] - b[0]); return L.slice(0, 14).find(([d, x, z, s]) => { for (let t = 1.5; t < d - 1; t += 1.5) { const u = p.x + (x - p.x) * t / d, v = p.z + (z - p.z) * t / d, y = W.ground(u, v); if (y > -1) return !s && d - t < 16 && y < 1.6 && W.terrain(u, v) > -1; } return true; }) || L[0]; };
 /* Hvert örin vísar: að staðnum og svo upp stigann eða fjöruna þegar maður er alveg við */
 const landMark = () => { const q = landT.q; return q[0] > 3 && hypot(q[1] - pl.p.x, q[2] - pl.p.z) > 2 ? [q[1], q[2]] : q[3] ? [q[3][2], q[3][3]] : [q[4], q[5]]; };
 const updLand = dt => { if (!pl.swim && pl.on || pl.climb) { landT.q = null; landT.lengi = 0; return; } if (!pl.swim) return; landT.lengi += dt; if ((landT.t -= dt) < 0) { landT.t = .4; landT.q = naestaLand(); } };
@@ -1050,9 +1050,9 @@ const stilla = k => { threp = max(0, min(THREP.length - 1, k)); STIL.gaedi(THREP
 const hradi = { t: 0, n: 0, fra: null, thak: 0, stopp: 0 };
 const maelaHrada = raw => { if (raw < .25) hradi.stopp = 0; else if (++hradi.stopp < 4) return; hradi.t += raw; if (hradi.t > 0) hradi.n++; if (hradi.t < 1.5 || hradi.n < 8) return; const m = hradi.t / hradi.n, f = hradi.fra; hradi.t = hradi.n = 0; if (f && m < f.m * .88) hradi.fra = null; else if (f && (threp - f.k > 1 || threp >= THREP.length - 1)) { stilla(f.k); hradi.fra = null; hradi.thak = f.m * 1.25; hradi.t = -.4; return munaThrep(); }
   if (m < .0225 || m < hradi.thak || threp >= THREP.length - 1) { if (hradi.fra && m < .0225) { hradi.fra = null; munaThrep(); } return; } hradi.fra ||= { k: threp, m }; stilla(threp + 1); hradi.t = -.4; munaThrep(); };
-const munaThrep = () => { try { localStorage.setItem('eyjaaevintyrid-gaedi2', [hradi.fra ? hradi.fra.k : threp, Date.now(), hradi.thak].join(':')); } catch (e) { /* engin vistun */ } };
+const munaThrep = () => { try { localStorage.setItem('eyjaaevintyrid-gaedi3', [hradi.fra ? hradi.fra.k : threp, Date.now(), hradi.thak].join(':')); } catch (e) { /* engin vistun */ } };
 /* Tækið man þrepið í tvo daga, svo reynir það aftur við bestu mynd */
-const munaGaedi = () => { try { localStorage.removeItem('eyjaaevintyrid-gaedi'); const [k, t, h] = (localStorage.getItem('eyjaaevintyrid-gaedi2') || '').split(':').map(Number); if (Date.now() - t < 1728e5) { hradi.thak = h || 0; if (k > 0) stilla(k); } } catch (e) { /* engin vistun */ } };
+const munaGaedi = () => { try { localStorage.removeItem('eyjaaevintyrid-gaedi'); localStorage.removeItem('eyjaaevintyrid-gaedi2'); const [k, t, h] = (localStorage.getItem('eyjaaevintyrid-gaedi3') || '').split(':').map(Number); if (Date.now() - t < 1728e5) { hradi.thak = h || 0; if (k > 0) stilla(k); } } catch (e) { /* engin vistun */ } };
 let last = 0, frames = 0, paused = false;
 const loop = now => { requestAnimationFrame(loop); const raw = min((now - last) / 1000, .25); last = now; if (paused || document.hidden) return; const dt = min(raw, .1), n = max(1, Math.ceil(dt / .02)); for (let i = 0; i < n; i++) step(dt / n); draw(dt);
   if (++frames > 30) maelaHrada(raw); };

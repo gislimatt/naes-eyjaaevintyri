@@ -375,12 +375,13 @@ const buildStigar = scene => { const P = [], lamps = [], Y = '#ffc62e', O = '#e8
     for (const e of [-1, 1]) { P.push([cyl(.075, .075, 1.5, 7), Y, tx + sx * e * 1.25, top + .7, tz + sz * e * 1.25]); lamps.push([ico(.17, 1), '#fff', tx + sx * e * 1.25, top + 1.52, tz + sz * e * 1.25]); } }
   scene.add(mesh(P, false), new THREE.Mesh(merge(lamps), W.winMat)); };
 
+W.buildStigar = buildStigar; // strond.js smíðar stigana þegar ströndin er komin
 W.build = scene => { W.scene = scene;
   for (const [k, v] of Object.entries({ deep: '#2b5f66', sand: '#6d6a62', lava: '#454040', lavaRed: '#7d4636', lava2: '#5b514b', moss: '#839049', red: '#a8553a', redDark: '#7a3527', redLight: '#c4754f', tuff: '#9a7f62', tuffDark: '#6f5b4a', grass: '#5f9a44', grassLight: '#77ab4f', grassDark: '#47803b', grassHigh: '#6c9f48' })) col[k] = C(v);
   for (const e of EYJAR.list) mkPatch(e); buildCoast(); mkFine(); vegagerd();
   scene.fog = new THREE.Fog('#cfe9f2', 420, 2300); W.hemi = new THREE.HemisphereLight('#fff', '#8a9a78', .6); W.dir = new THREE.DirectionalLight('#fff', .7); scene.add(W.hemi, W.dir, W.dir.target);
   const c = W.dir.shadow.camera; W.dir.castShadow = true; W.dir.shadow.mapSize.set(1024, 1024); c.left = c.bottom = -48; c.right = c.top = 48; c.near = 1; c.far = 260; W.dir.shadow.bias = -.002; W.dir.shadow.normalBias = .4;
-  buildTerrain(scene); buildRoads(scene); buildTown(scene); buildStigar(scene); buildSea(scene); buildSky(scene); };
+  buildTerrain(scene); buildRoads(scene); buildTown(scene);  buildSea(scene); buildSky(scene); };
 
 /* ---------- Kort ---------- */
 W.MAP = { x0: -1240, z0: -660, size: 2800, px: 700 };

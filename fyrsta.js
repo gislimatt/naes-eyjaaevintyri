@@ -5,7 +5,7 @@ const FYRSTA = {};
 const T3 = THREE, { ball, spun, ring, mesh, shade } = PERS.tools, { kassi } = PERS.smidi, { PI, sin, cos } = Math;
 const jurt = k => m => ((m.herbs || {})[k] || 0) > 0, fiskur = k => m => ((m.fish || {})[k] || 0) > 0 || !!(m.fishBest || {})[k];
 const H = FYRSTA.H = {
-  hundasura: ['Hundasúrur', 'Græn og súr lauf sem krakkar hafa alltaf nartað í.', 'Kokkur nokkur gerir eitthvað gott úr þremur eins. Þá kemur fjör í fæturna.', jurt('hundasura')],
+  hundasura: ['Hundasúrur', 'Græn og súr lauf sem krakkar hafa alltaf nartað í.', 'Kokkur nokkur gerir eitthvað gott úr fimm eins. Þá kemur fjör í fæturna.', jurt('hundasura')],
   kerfill: ['Kerfill', 'Há jurt með fínleg blöð. Hún ilmar næstum eins og lakkrís.', 'Þau sem fara hljóðlega komast nær.', jurt('kerfill')],
   hvonn: ['Hvönn', 'Stór og kröftug planta sem vex á hrauninu og innan um hundasúrurnar.', 'Hún róar þau sem eru alltaf að flýta sér.', jurt('hvonn')],
   skessujurt: ['Skessujurt', 'Hávaxin jurt úr görðunum í bænum. Bragðið minnir á súpu.', 'Ekki eru allir hrifnir af lyktinni. Spurðu kött.', jurt('skessujurt')],

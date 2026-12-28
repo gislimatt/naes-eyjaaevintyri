@@ -50,6 +50,7 @@ const LOOK = PERS.LOOK = { // [heiti, valkostir, flipi]
   belt: ['Við beltið', ['Taska', 'Sprangband', 'Taska og band', 'Ekkert'], 3],
 };
 PERS.TABS = ['Andlit', 'Hár', 'Föt', 'Dót'];
+PERS.BOBBA_ST = [.88, .86, .88]; // Amma Bobba er lágvaxin, aðeins minni en hetjan, líka í byrjun kafla 1
 PERS.fix = l => { const old = l.eyes === undefined; if (l.size > 1) l.size = 1; for (const k in LOOK) if (!(l[k] >= 0 && l[k] < LOOK[k][1].length)) l[k] = 0; if (old) { l.size = 1; l.neckc = l.coat === 2 || l.coat === 5 ? 1 : 0; l.patc = l.coat === 5 ? 5 : 0; } return l; }; // eldri vistanir vantar nýju valkostina
 const BANG = { // toppurinn og hárið, eitt snið fyrir hverja greiðslu
   0: h => [[-.24, .24, .2, -.36, .3, .34, -.33, .08, .36], [-.08, .3, .24, -.2, .32, .44, -.17, .11, .41], [.06, .31, .24, .06, .36, .46, .0, .15, .42], [.17, .28, .22, .3, .34, .38, .22, .11, .38], [.26, .2, .14, .42, .22, .22, .37, -.0, .22], [-.27, .18, .1, -.45, .18, .14, -.38, -.06, .16],

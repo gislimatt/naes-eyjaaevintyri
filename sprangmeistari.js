@@ -4,10 +4,9 @@ const T3 = THREE, { ball, spun, ring, mesh, shade, mat } = PERS.tools, { kassi, 
 const SJOR = '#1fa79a', HAR = '#8f3516', BAND = '#e2cfa2', TEIP = '#f1ead8', ULL = '#f0ac22', BLAR = '#24324c';
 const ror = (P, r, n = 40, lokud = false) => new T3.TubeGeometry(new T3.CatmullRomCurve3(P.map(p => V(...p)), lokud), n, r, 6, lokud);
 const strigi = g => { const o = new T3.Mesh(g[0], g[1]); o.castShadow = o.receiveShadow = true; return o; };
-/* Merkið sem einhver rispaði í bergið fyrir löngu: einföld barnateikning af pysju */
-let MERKI = null; PERS.merkid = (h, litur = '#4a3020') => { MERKI ||= {}; if (!MERKI[litur]) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.strokeStyle = litur; x.fillStyle = litur; x.lineWidth = 13; x.lineCap = x.lineJoin = 'round'; const l = (...p) => { x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
-    x.beginPath(); x.ellipse(122, 152, 62, 72, .1, 0, 7); x.stroke(); x.beginPath(); x.ellipse(142, 66, 41, 38, 0, 0, 7); x.stroke(); l([181, 58], [222, 70], [180, 82]); x.beginPath(); x.arc(152, 58, 9, 0, 7); x.fill(); l([92, 124], [80, 160], [104, 184]); l([104, 224], [98, 246], [82, 246]); l([142, 222], [146, 246], [162, 246]); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; l([128 + cos(a) * 116, 128 + sin(a) * 116], [128 + cos(a) * 124, 128 + sin(a) * 124]); }
-    const t = new T3.CanvasTexture(c); t.anisotropy = 8; MERKI[litur] = new T3.MeshLambertMaterial({ map: t, transparent: true, polygonOffset: true, polygonOffsetFactor: -3 }); } return new T3.Mesh(new T3.PlaneGeometry(h, h), MERKI[litur]); };
+/* Merkið sem einhver rispaði í bergið fyrir löngu: sama pysjan og á kápu bókarinnar, í einum lit. Myndin er hvít á gegnsæju og litast hér */
+let MERKI = null; PERS.merkid = (h, litur = '#4a3020') => { MERKI ||= { t: new T3.TextureLoader().load('bok/merki.webp', t => { t.anisotropy = 8; }) };
+  MERKI[litur] ||= new T3.MeshLambertMaterial({ map: MERKI.t, color: litur, transparent: true, polygonOffset: true, polygonOffsetFactor: -3 }); return new T3.Mesh(new T3.PlaneGeometry(h, h), MERKI[litur]); };
 PERS.meistari = () => {
   const k = PERS.kid({ skin: 0, eyes: 3, face: 1, size: 1, style: 1, hair: HAR, hat: 0, hatc: 0, coat: BLAR, pat: 4, patc: '#40577c', legs: '#4a5262', boots: '#6e3f26', neck: 2, neckc: SJOR, back: 0, backc: 0, belt: 3, rond: 1, berar: 1, urlaus: 1 }, {}, []); k.box.visible = false; k.olar.visible = false;
   /* Unglingur: hærri, leggjalengri og með minna höfuð en hetjan */

@@ -1,4 +1,4 @@
-# NÆS eyjaævintýri
+# Sögur úr Eyjum: Hvíta pysjan
 
 Ævintýraleikur fyrir krakka sem gerist í Vestmannaeyjum. Hann keyrir í vafra, í tölvu, á iPad og í síma.
 

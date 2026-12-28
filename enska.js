@@ -81,6 +81,7 @@ const M = {
   'Hvít hús brenna ekki lengur út í sólinni.': 'White houses are no longer too bright in the sun.',
   'Sagan skilur þig ekki lengur eftir uppi á þaki.': 'The story no longer leaves you standing on a roof.',
   'Kortið er alveg nýtt. Það fyllist út þegar þú finnur nýja staði!': 'The map is brand new. It fills in as you find new places!',
+  'Sögur úr Eyjum': 'Tales from the Westman Islands', 'Hvíta pysjan': 'The White Puffling', 'Sögur úr Eyjum: Hvíta pysjan': 'Tales from the Westman Islands: The White Puffling', 'Leikurinn hefur fengið nýtt nafn: Sögur úr Eyjum: Hvíta pysjan. Leikirnir þínir eru allir á sínum stað.': 'The game has a new name: Tales from the Westman Islands: The White Puffling. All your saved games are still here.',
   'Kveikt á hljóði': 'Sound is on', 'Slökkt á hljóði': 'Sound is off',
   'Hljóðtakkinn virkar aftur. Hátalari með krossi þýðir að slökkt sé á hljóðinu.': 'The sound button works again. A speaker with a cross means the sound is off.',
   'Myndir af fiskum og jurtum og litla kortið hverfa ekki lengur í síma.': 'Pictures of fish and herbs and the small map no longer disappear on phones.',
@@ -546,7 +547,7 @@ const WAS = new WeakMap(), ATTR = ['placeholder', 'aria-label', 'alt'], SKIP = n
 const node = n => { if (n.nodeType === 3) { const s = n.nodeValue, k = s.trim(); if (!k || n.parentElement && SKIP(n.parentElement)) return; const e = t(k); if (e !== k) { WAS.set(n, s); n.nodeValue = s.replace(k, e); } } else if (n.nodeType === 1 && !SKIP(n)) { for (const a of ATTR) { const v = n.getAttribute(a); if (v) { const e = t(v); if (e !== v) { WAS.has(n) || WAS.set(n, {}); WAS.get(n)[a] = v; n.setAttribute(a, e); } } } n.childNodes.forEach(node); } };
 const back = n => { const w = WAS.get(n); if (w) { if (n.nodeType === 3) n.nodeValue = w; else for (const a in w) n.setAttribute(a, w[a]); WAS.delete(n); } n.childNodes.forEach(back); };
 const eye = new MutationObserver(L => { for (const m of L) { if (m.type === 'characterData') node(m.target); else m.addedNodes.forEach(node); } eye.takeRecords(); });
-ENSKA.set = on => { ENSKA.on = on; document.documentElement.lang = on ? 'en' : 'is'; try { localStorage.setItem('eyjaaevintyrid-tungumal', on ? 'en' : 'is'); } catch (e) { /* engin vistun */ } eye.disconnect(); if (on) { node(document.body); eye.observe(document.body, { childList: true, subtree: true, characterData: true }); } else back(document.body); document.querySelectorAll('.tunga').forEach(b => { b.textContent = on ? 'Íslenska' : 'English'; }); };
+ENSKA.set = on => { ENSKA.on = on; document.documentElement.lang = on ? 'en' : 'is'; document.title = on ? 'Tales from the Westman Islands: The White Puffling' : 'Sögur úr Eyjum: Hvíta pysjan'; try { localStorage.setItem('eyjaaevintyrid-tungumal', on ? 'en' : 'is'); } catch (e) { /* engin vistun */ } eye.disconnect(); if (on) { node(document.body); eye.observe(document.body, { childList: true, subtree: true, characterData: true }); } else back(document.body); document.querySelectorAll('.tunga').forEach(b => { b.textContent = on ? 'Íslenska' : 'English'; }); };
 document.querySelectorAll('.tunga').forEach(b => { b.onclick = () => ENSKA.set(!ENSKA.on); });
 let mine = ''; try { mine = localStorage.getItem('eyjaaevintyrid-tungumal'); } catch (e) { /* engin vistun */ } if (mine === 'en') ENSKA.set(true);
 }

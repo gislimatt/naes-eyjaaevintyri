@@ -387,6 +387,7 @@ W.build = scene => { W.scene = scene;
   buildTerrain(scene); buildRoads(scene); buildTown(scene);  buildSea(scene); buildSky(scene); };
 
 /* ---------- Kort ---------- */
+W.faceColor = faceColor; // litirnir á landinu, fyrir stóra kortið
 W.MAP = { x0: -1240, z0: -660, size: 2800, px: 700 };
 /* Úteyjarnar hver fyrir sig, fyrir stóra kortið: [x, z, mynd], fjórar einingar í punkti */
 W.eyjaMyndir = () => EYJAR.list.slice(1).map(e => { const w = Math.ceil(e.w * EYJAR.dx / 4) + 4, h = Math.ceil(e.h_ * EYJAR.dz / 4) + 4, x0 = e.x - 8, z0 = e.z - 8, c = document.createElement('canvas'), x = c.getContext('2d'), o = C(0); c.width = w; c.height = h; const im = x.createImageData(w, h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) kortPunktur(im.data, (j * w + i) * 4, x0 + i * 4 + 2, z0 + j * 4 + 2, o, 1); x.putImageData(im, 0, 0); return { n: e.n, x: x0, z: z0, w: w * 4, h: h * 4, c }; });

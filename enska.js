@@ -80,6 +80,7 @@ const M = {
   'Leikurinn er léttari fyrir síma í bænum, við höfnina og í dalnum.': 'The game runs lighter on phones in town, by the harbour and in the valley.',
   'Hvít hús brenna ekki lengur út í sólinni.': 'White houses are no longer too bright in the sun.',
   'Sagan skilur þig ekki lengur eftir uppi á þaki.': 'The story no longer leaves you standing on a roof.',
+  'Kortið er alveg nýtt. Það fyllist út þegar þú finnur nýja staði!': 'The map is brand new. It fills in as you find new places!',
   'Kveikt á hljóði': 'Sound is on', 'Slökkt á hljóði': 'Sound is off',
   'Hljóðtakkinn virkar aftur. Hátalari með krossi þýðir að slökkt sé á hljóðinu.': 'The sound button works again. A speaker with a cross means the sound is off.',
   'Myndir af fiskum og jurtum og litla kortið hverfa ekki lengur í síma.': 'Pictures of fish and herbs and the small map no longer disappear on phones.',
@@ -537,7 +538,7 @@ const R = [
   [/^(.+): (\d+), stærst ([\d,]+) kg$/, (_, a, b, c) => `${t(a)}: ${b}, biggest ${c.replace(',', '.')} kg`], [/^(.+): (\d+) af (\d+)$/, (_, a, b, c) => `${t(a)}: ${b} of ${c}`], [/^(\d+) af (\d+)$/, (_, a, b) => `${a} of ${b}`], [/^(\d+) bjargað$/, (_, a) => `${a} rescued`],
   [/^Hæ (.+)! Pysjurnar eru að yfirgefa holurnar sínar\. .+$/, (_, a) => `Hi ${a}! The pufflings are leaving their burrows. They want to fly out to sea, but the lights in town confuse them.`], [/^Slepptu þeim við opið haf, aldrei í höfnin\S+ .+ Náðu (\d+)!$/, (_, a) => `Release them by the open sea, never in the harbour, because there can be oil in the water. The quad bike at NÆS will take you there. Collect until five o'clock and release before noon. Rescue ${a}!`],
   [/^(.+) · (\d+) s$/, (_, a, b) => `${t(a)} · ${b} s`], [/^([^\d:.!]+): (\d+)$/, (_, a, b) => `${t(a)}: ${b}`], [/^(\S+( \S+){0,2}) (\d+)$/, (_, a, b, c) => `${t(a)} ${c}`], [/^([^.!]+)! ([^.!]+)\.$/, (_, a, b) => M[a] && M[b] ? `${M[a]}! ${M[b]}.` : _] ];
-Object.assign(M, HUNDUR.enska); R.unshift(...HUNDUR.enskaR); Object.assign(M, KAFLI.enska); R.unshift(...KAFLI.enskaR);
+Object.assign(M, EYJAKORT.enska); Object.assign(M, HUNDUR.enska); R.unshift(...HUNDUR.enskaR); Object.assign(M, KAFLI.enska); R.unshift(...KAFLI.enskaR);
 const t = s => { if (M[s]) return M[s]; for (const [r, f] of R) { const m = s.match(r); if (m) return f(...m); } return s; };
 ENSKA.t = s => ENSKA.on ? t(s) : s; ENSKA.prufa = t;
 

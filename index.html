@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>NÆS eyjaævintýri</title>
-<meta name="utgafa" content="69">
+<meta name="utgafa" content="70">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="Ævintýraleikur fyrir krakka í Vestmannaeyjum. Bjargaðu lundapysjum, dorgaðu, tíndu jurtir og eldaðu með Gísla Matt á NÆS.">
 <meta property="og:type" content="website"><meta property="og:title" content="NÆS eyjaævintýri"><meta property="og:description" content="Ævintýraleikur fyrir krakka í Vestmannaeyjum. Bjargaðu lundapysjum, dorgaðu, tíndu jurtir og eldaðu með Gísla Matt á NÆS."><meta property="og:url" content="https://gislimatt.github.io/naes-eyjaaevintyri/"><meta property="og:image" content="https://gislimatt.github.io/naes-eyjaaevintyri/deilimynd.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="is_IS"><meta name="twitter:card" content="summary_large_image">
@@ -168,7 +168,14 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
 .inv{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.inv span{background:var(--soft);border-radius:12px;padding:5px 12px;font-weight:700;font-size:16px}
 .ok{color:#2c7a18;font-weight:700}.no{color:#a33b12;font-weight:700}
 .naeslogo{display:block;width:150px;margin:0 auto 12px}.glas{display:inline-block;width:16px;height:20px;border-radius:3px 3px 7px 7px;border:2px solid #1d2126;margin-right:9px;vertical-align:-4px}
-#bigmap{width:100%;height:min(58vh,620px);display:block;border-radius:16px;touch-action:none;cursor:grab}.kort{position:relative;margin-bottom:12px}.korttakkar{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}.korttakkar button{min-width:46px;height:46px;border:0;border-radius:23px;padding:0 14px;background:#fff;color:var(--ink,#1d2126);font:800 17px/1 inherit;font-family:inherit;box-shadow:0 3px 0 #1d212633}@media(max-height:480px){#bigmap{height:62vh}}
+/* Stóra kortið */
+#panel.kortv{padding:calc(10px + var(--st)) calc(10px + var(--sr)) calc(10px + var(--sb)) calc(10px + var(--sl))}#panel.kortv .card{position:relative;width:min(980px,100%);height:100%;max-height:940px;padding:0;overflow:hidden;background:#fbf5e4;display:flex;flex-direction:column}
+.kortv header{position:static;height:0;margin:0!important}.kortv h2{position:absolute;left:22px;top:17px;font-size:27px;line-height:1;color:#17404f}.kortv #close{position:absolute;right:10px;top:9px;z-index:3;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;font-size:0;background:#e4482f;box-shadow:0 3px 0 #a92f1b}.kortv #close::before,.kortv #close::after{content:"";position:absolute;left:12px;top:22px;width:24px;height:4.5px;border-radius:3px;background:#fff;transform:rotate(45deg)}.kortv #close::after{transform:rotate(-45deg)}
+.kortv #pbody{flex:1;min-height:0;display:flex;flex-direction:column}.ktol{display:flex;justify-content:flex-end;gap:8px;padding:9px 72px 9px 12px}.ktol button{height:48px;min-width:48px;border-radius:24px;padding:0 17px;background:#fff;color:#17404f;font:800 17px/1 "Baloo 2",sans-serif;box-shadow:0 3px 0 #d9cfb2}.ktol button+button{padding:0;font-size:27px}.ktol button:active{transform:translateY(2px);box-shadow:0 1px 0 #d9cfb2}
+.kvidd{position:relative;flex:1;min-height:0;overflow:hidden}#bigmap{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}.kaptext{position:absolute;left:10px;right:10px;bottom:10px;width:fit-content;max-width:520px;margin:0 auto;background:#fffdf6;border-radius:18px;padding:9px 16px;box-shadow:0 6px 20px #17404f44;text-align:center;pointer-events:none}.kaptext[hidden]{display:none}.kaptext p{margin:0;font-size:17px;line-height:1.25;font-weight:500}.kaptext p:first-child:not(:last-child){font-weight:800}.kaptext .krit{display:block;width:min(340px,100%);margin:6px auto 2px;border-radius:12px}
+.ktakkar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:7px 8px 8px}.ktakkar button{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0 3px;border-radius:15px;background:none;color:#17404f;font:700 13px/1.15 "Baloo 2",sans-serif;min-width:0}.ktakkar canvas{width:46px;height:46px}.ktakkar button[aria-pressed=true]{background:#ffd873}
+@media(max-width:560px){.kortv h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ktol{justify-content:flex-start}}@media(min-width:700px) and (min-height:481px){.ktakkar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:10px 14px 12px}.ktakkar button{width:78px;font-size:15px}}
+@media(max-height:480px){.kortv #pbody{display:grid;grid-template-columns:minmax(0,1fr) 252px;grid-template-rows:auto minmax(0,1fr)}.kvidd{grid-column:1;grid-row:1/3}.ktol{grid-column:2;grid-row:1;padding:9px 66px 6px 8px;gap:6px}.ktol button{padding:0 9px;font-size:14px;height:44px;min-width:40px}.ktakkar{grid-column:2;grid-row:2;grid-template-columns:repeat(4,1fr);align-content:start;overflow-y:auto;touch-action:pan-y}.kortv h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style>
 <section class="over" id="naes" hidden><div class="card"><img class="mynd" alt="" hidden><b data-nafn>Gísli Matt</b><div class="txt"></div><div class="val"></div></div></section>
 <section id="hlutur" hidden><div class="card" role="dialog" aria-label="Nýr hlutur"><img alt=""><div><b>Nýtt!</b><h2></h2><p></p><p class="vis"></p></div><button class="btn">Áfram</button></div></section>
@@ -241,54 +248,55 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
 <section class="over" id="bok" hidden></section>
 <section class="over" id="panel" hidden><div class="card"><header><h2></h2><button class="btn alt" id="close">Loka</button></header><div id="pbody"></div></div></section>
 
-<script src="three.min.js?v=71"></script>
-<script src="eyjar.js?v=71"></script>
-<script src="fjara.js?v=71"></script>
-<script src="klettur.js?v=71"></script>
-<script src="fjoll.js?v=71"></script>
-<script src="baer.js?v=71"></script>
-<script src="skans.js?v=71"></script>
-<script src="kirkja.js?v=71"></script>
-<script src="stakko.js?v=71"></script>
-<script src="radhus.js?v=71"></script>
-<script src="safnahus.js?v=71"></script>
-<script src="lupinur.js?v=71"></script>
-<script src="dalur.js?v=71"></script>
-<script src="fillinn.js?v=71"></script>
-<script src="bryggjan.js?v=71"></script>
-<script src="hus.js?v=71"></script>
-<script src="naes.js?v=71"></script>
-<script src="batur.js?v=71"></script>
-<script src="world.js?v=71"></script>
-<script src="stil.js?v=71"></script>
-<script src="personur.js?v=71"></script>
-<script src="krakki.js?v=71"></script>
-<script src="hetja.js?v=71"></script>
-<script src="hestar.js?v=71"></script>
-<script src="rugbraud.js?v=71"></script>
-<script src="sjomadur.js?v=71"></script>
-<script src="gisli.js?v=71"></script><script src="sprangmeistari.js?v=71"></script><script src="pysjuvordur.js?v=71"></script><script src="blomakona.js?v=71"></script><script src="sjampo.js?v=71"></script>
-<script src="fyrsta.js?v=71"></script>
-<script src="midin.js?v=71"></script>
-<script src="tonlist.js?v=71"></script>
-<script src="dorg.js?v=71"></script>
-<script src="spranga.js?v=71"></script>
-<script src="flug.js?v=71"></script>
-<script src="bolti.js?v=71"></script>
-<script src="athvarf.js?v=71"></script>
-<script src="andlit.js?v=71"></script>
-<script src="hellir.js?v=71"></script>
-<script src="utlit.js?v=71"></script>
-<script src="smahlutir.js?v=71"></script>
-<script src="fjorur.js?v=71"></script>
-<script src="strond.js?v=71"></script>
-<script src="minningar.js?v=71"></script>
-<script src="frettir.js?v=71"></script>
-<script src="hundur.js?v=71"></script><script src="felagi.js?v=71"></script>
-<script src="myndir.js?v=71"></script>
-<script src="kafli1.js?v=71"></script>
-<script src="lettir.js?v=71"></script>
-<script src="game.js?v=71"></script>
-<script src="enska.js?v=71"></script>
+<script src="three.min.js?v=72"></script>
+<script src="eyjar.js?v=72"></script>
+<script src="fjara.js?v=72"></script>
+<script src="klettur.js?v=72"></script>
+<script src="fjoll.js?v=72"></script>
+<script src="baer.js?v=72"></script>
+<script src="skans.js?v=72"></script>
+<script src="kirkja.js?v=72"></script>
+<script src="stakko.js?v=72"></script>
+<script src="radhus.js?v=72"></script>
+<script src="safnahus.js?v=72"></script>
+<script src="lupinur.js?v=72"></script>
+<script src="dalur.js?v=72"></script>
+<script src="fillinn.js?v=72"></script>
+<script src="bryggjan.js?v=72"></script>
+<script src="hus.js?v=72"></script>
+<script src="naes.js?v=72"></script>
+<script src="batur.js?v=72"></script>
+<script src="world.js?v=72"></script>
+<script src="stil.js?v=72"></script>
+<script src="personur.js?v=72"></script>
+<script src="krakki.js?v=72"></script>
+<script src="hetja.js?v=72"></script>
+<script src="hestar.js?v=72"></script>
+<script src="rugbraud.js?v=72"></script>
+<script src="sjomadur.js?v=72"></script>
+<script src="gisli.js?v=72"></script><script src="sprangmeistari.js?v=72"></script><script src="pysjuvordur.js?v=72"></script><script src="blomakona.js?v=72"></script><script src="sjampo.js?v=72"></script>
+<script src="fyrsta.js?v=72"></script>
+<script src="midin.js?v=72"></script>
+<script src="tonlist.js?v=72"></script>
+<script src="dorg.js?v=72"></script>
+<script src="spranga.js?v=72"></script>
+<script src="flug.js?v=72"></script>
+<script src="bolti.js?v=72"></script>
+<script src="athvarf.js?v=72"></script>
+<script src="andlit.js?v=72"></script>
+<script src="hellir.js?v=72"></script>
+<script src="utlit.js?v=72"></script>
+<script src="smahlutir.js?v=72"></script>
+<script src="fjorur.js?v=72"></script>
+<script src="strond.js?v=72"></script>
+<script src="minningar.js?v=72"></script>
+<script src="frettir.js?v=72"></script>
+<script src="hundur.js?v=72"></script><script src="felagi.js?v=72"></script>
+<script src="myndir.js?v=72"></script>
+<script src="eyjakort.js?v=72"></script>
+<script src="kafli1.js?v=72"></script>
+<script src="lettir.js?v=72"></script>
+<script src="game.js?v=72"></script>
+<script src="enska.js?v=72"></script>
 </body>
 </html>

@@ -72,6 +72,8 @@ const M = {
   'Nýir leikir byrja rólegar: ör vísar á fyrstu pysjuna.': 'New games start more gently: an arrow points to the first puffling.',
   'Hásteinsvöllur, stúkan og Eldheimar eru aftur á sínum stað.': 'The Hásteinsvöllur pitch, the stand and Eldheimar are back in place.',
   'Kata blómakona er nú uppi í bæ, í bláu húsi með rauðu þaki.': 'Kata the flower lady is now up in town, in a blue house with a red roof.', 'Amma Bobba elskar söl. Spjallaðu við hana á daginn.': 'Grandma Bobba loves dulse. Have a chat with her during the day.',
+  '„Áfram“ lokar nú alltaf spjaldinu þegar þú færð nýjan hlut.': 'The Continue button now always closes the card when you get a new item.',
+  'Takkarnir í samtölunum sjást betur.': 'The buttons in conversations are easier to see.',
   'Kveikt á hljóði': 'Sound is on', 'Slökkt á hljóði': 'Sound is off',
   'Hljóðtakkinn virkar aftur. Hátalari með krossi þýðir að slökkt sé á hljóðinu.': 'The sound button works again. A speaker with a cross means the sound is off.',
   'Myndir af fiskum og jurtum og litla kortið hverfa ekki lengur í síma.': 'Pictures of fish and herbs and the small map no longer disappear on phones.',

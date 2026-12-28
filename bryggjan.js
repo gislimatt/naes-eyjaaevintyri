@@ -1,0 +1,17 @@
+/* Bryggjurnar: máluð steypa með fúgum, blettum og þarabrún við sjóinn í stað sléttrar hvítrar.
+   Formin og árekstrarnir eru óbreytt, bara efnið. strond.js kallar á BRYGGJAN.mala þegar allt er smíðað */
+{
+const BRYGGJAN = window.BRYGGJAN = {};
+const efni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors: true }); m.onBeforeCompile = s => { s.uniforms.camP = UTLIT.U.camP; s.vertexShader = 'varying vec3 vWp,vNw;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWp=(modelMatrix*vec4(position,1.)).xyz;vNw=mat3(modelMatrix)*normal;'); s.fragmentShader = 'varying vec3 vWp,vNw;uniform vec3 camP;\n' + UTLIT.NOISE + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+ {vec3 g=diffuseColor.rgb;float gult=smoothstep(.08,.2,g.r-g.b),nk=1.-smoothstep(25.,90.,distance(camP,vWp));float up=step(.5,vNw.y);vec2 p=mix(vec2(abs(vNw.x)>abs(vNw.z)?vWp.z:vWp.x,vWp.y),vWp.xz,up);
+  float a=vn(p*.13+3.),b=vn(p*.55),e=vn(p*2.7),f=vn(p*9.);vec3 c=mix(vec3(.385,.382,.370),vec3(.540,.528,.498),a*.45+b*.4+e*.15);c*=mix(1.,.94+.12*f,nk);
+  float bl=smoothstep(.62,.80,vn(p*.31+17.)*.7+e*.3);c=mix(c,vec3(.27,.27,.28),bl*.38*up);
+  vec2 k=abs(fract(p/vec2(4.6,4.6))-.5)*4.6;float fu=2.3-max(k.x,k.y),w=fwidth(fu);float l=1.-smoothstep(.015,.04+w,fu);c*=1.-.32*l*mix(1.,step(k.y,k.x),1.-up)*clamp(.12/max(w,.02),0.,1.);
+  float y=vWp.y+(vn(vec2(p.x*.9,2.))-.5)*.8;float hl=1.-up;c=mix(c,vec3(.150,.165,.115),hl*smoothstep(1.35,.45,y)*.85);c=mix(c,vec3(.360,.225,.130),hl*smoothstep(.70,.86,vn(vec2(p.x*1.5,p.y*.18)))*.55*smoothstep(.8,2.,y));
+  vec3 q=vec3(.620,.440,.085)*(.80+.30*e);q=mix(q,c,smoothstep(.60,.76,e*.5+f*.5)*.55*nk);diffuseColor.rgb=mix(c,q,gult);}`); }; m.customProgramCacheKey = () => 'bryggjan'; return m; };
+/* Gangstéttirnar: mýkri og hlýrri grár litur með blettum og fínum sprungum. Sama steypa um allan bæ */
+const stett = () => { const m = new THREE.MeshLambertMaterial({ side: 2, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); m.onBeforeCompile = s => { s.uniforms.camP = UTLIT.U.camP; s.vertexShader = 'varying vec3 vWp;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWp=(modelMatrix*vec4(position,1.)).xyz;'); s.fragmentShader = 'varying vec3 vWp;uniform vec3 camP;\n' + UTLIT.NOISE + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+ {vec2 p=vWp.xz;float nk=1.-smoothstep(12.,55.,distance(camP,vWp)),a=vn(p*.21+5.),b=vn(p*.9),e=vn(p*3.1),f=vn(p*11.);vec3 c=mix(vec3(.500,.490,.465),vec3(.630,.612,.570),a*.45+b*.35+e*.2);c*=mix(1.,.92+.16*f,nk);
+  c=mix(c,vec3(.36,.365,.33),smoothstep(.60,.80,vn(p*.43+31.)*.65+e*.35)*.30);float sp=abs(vn(p*.8+vec2(e*.25,9.))-.5);c*=1.-.28*nk*(1.-smoothstep(.006,.022,sp))*smoothstep(.45,.6,vn(p*.3+70.));diffuseColor.rgb=c;}`); }; m.customProgramCacheKey = () => 'stett'; return W.naer(m, W.NAER.stettir); };
+BRYGGJAN.mala = scene => { scene.traverse(o => { if (o.isMesh && o.name === 'stettir') o.material = stett(); }); const m = efni(), k = new THREE.Color('#a3a49f'); let n = 0; scene.traverse(o => { const c = o.isMesh && !o.isInstancedMesh && !o.name && o.geometry.attributes.color; if (!c || !c.count || !o.material.vertexColors) return; if (Math.abs(c.getX(0) - k.r) + Math.abs(c.getY(0) - k.g) + Math.abs(c.getZ(0) - k.b) > .01) return; o.material = m; n++; }); BRYGGJAN.fjoldi = n; };
+}

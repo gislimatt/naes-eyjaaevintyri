@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>NÆS eyjaævintýri</title>
-<meta name="utgafa" content="40">
+<meta name="utgafa" content="41">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="Ævintýraleikur fyrir krakka í Vestmannaeyjum. Bjargaðu lundapysjum, dorgaðu, tíndu jurtir og eldaðu með Gísla Matt á NÆS.">
 <meta property="og:type" content="website"><meta property="og:title" content="NÆS eyjaævintýri"><meta property="og:description" content="Ævintýraleikur fyrir krakka í Vestmannaeyjum. Bjargaðu lundapysjum, dorgaðu, tíndu jurtir og eldaðu með Gísla Matt á NÆS."><meta property="og:url" content="https://gislimatt.github.io/naes-eyjaaevintyri/"><meta property="og:image" content="https://gislimatt.github.io/naes-eyjaaevintyri/deilimynd.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="is_IS"><meta name="twitter:card" content="summary_large_image">
@@ -207,36 +207,58 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
 #dypt{position:absolute;right:calc(70px + var(--sr));bottom:calc(126px + var(--sb));width:46px;height:min(44vh,340px);border-radius:23px;background:linear-gradient(#7cc4d8,#1b5d8c 55%,#0c2440);border:4px solid #fff;box-shadow:0 5px 0 #1d212633;overflow:hidden}#dypt[hidden],#krokar[hidden]{display:none}#dypt i{position:absolute;left:0;right:0}#dypt .torfa{height:28%;background:repeating-linear-gradient(115deg,#ffd873 0 7px,#ffd873aa 7px 14px);border-radius:12px}#dypt .lin{left:50%;width:3px;margin-left:-1.5px;top:0;background:#fff}#dypt .krokur{height:16px;margin-top:-8px;left:11px;right:11px;border-radius:9px;background:#e8372c;border:3px solid #fff}#dypt.inni .krokur{background:#7ed957}
 #krokar{position:absolute;right:calc(128px + var(--sr));bottom:calc(132px + var(--sb));display:grid;gap:5px}#krokar img{width:42px;height:42px;opacity:.28;filter:grayscale(1)}#krokar img.a{opacity:1;filter:none}
 .sjor #jump,.sjor #act,.sjor #place,.sjor.veidir #joy{display:none!important}@media (max-width:700px) and (orientation:portrait){#tur p{top:calc(150px + var(--st,0px));left:calc(14px + var(--sl));transform:none;max-width:calc(100vw - 140px);font-size:16px}}@media (max-height:480px){#tur p{top:12px;left:calc(50% + 32px);max-width:min(330px,40vw);font-size:15px}#dypt{right:calc(190px + var(--sr));bottom:calc(22px + var(--sb));height:58vh}#krokar{right:calc(246px + var(--sr));bottom:calc(26px + var(--sb));gap:2px}#krokar img{width:36px;height:36px}#tur .btn{min-height:62px}}
+/* Það sem Hafdís hefur opnað */
+.gjof{box-shadow:0 0 0 3px #fff,0 0 0 6px #ffc83d}.tx.gjof{box-shadow:inset 0 0 0 3px #ffc83d}
+/* Valmyndin */
+#valm{justify-content:flex-end;align-items:stretch;background:linear-gradient(90deg,#10283000,#10283055 60%)}#valm>h2{position:absolute;left:0;width:calc(100% - min(640px,58vw));top:calc(20px + var(--st));text-align:center;color:#fff;font-size:28px;text-shadow:0 2px 8px #0009;pointer-events:none}
+#valm .spj{width:min(640px,58vw);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;pointer-events:none}#valm .spj>*{pointer-events:auto}#valm .top{display:flex;gap:9px;align-items:center;justify-self:stretch;pointer-events:none}#valm .top>*{pointer-events:auto}#valm .hr.gir{margin-left:auto}
+#valm button{font-family:inherit;cursor:pointer;border:0;color:inherit}#valm .fl{display:flex;align-items:center;gap:8px;height:56px;padding:0 20px 0 14px;border-radius:19px;background:#16343fcc;color:#fff;font-weight:800;font-size:20px}#valm svg{width:30px;height:30px;flex:none}#valm .fl[aria-pressed=true]{background:#fbf5e8;color:var(--ink)}#valm .fl[aria-pressed=true] svg{color:var(--beak)}
+#valm .hr{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;padding:0;background:#16343fcc;color:#fff}#valm .hr[aria-pressed=true]{background:#fbf5e8;color:var(--beak2)}#valm .hr.loka{background:var(--beak);color:#1d1006}#valm .hr i{position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#e8372c;border:3px solid #fff}
+#valm .bl{background:#fbf5e8;border-radius:26px;padding:14px 18px 18px;overflow-y:auto;touch-action:pan-y;box-shadow:0 10px 34px #0a2c3a55}#valm h3{margin:12px 0 8px;font-size:18px;font-weight:800;color:var(--sea);line-height:1.1}#valm h3:first-child{margin-top:2px}#valm .tomt{font-size:20px}
+.reitir{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px}.reitur{position:relative;aspect-ratio:1;border-radius:19px;background:#fff;box-shadow:inset 0 0 0 2px #efe5cf;display:grid;place-items:center;padding:0;min-width:0}.reitur img{width:80%;height:80%;object-fit:contain}.reitur i{position:absolute;right:6px;bottom:4px;font:800 17px/1.2 inherit;font-family:inherit;font-style:normal;background:#fffd;border-radius:8px;padding:0 5px}.reitur[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--sea)}.reitur.a{background:#fff3dd;box-shadow:inset 0 0 0 4px var(--beak)}.reitur.a[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--beak),0 0 0 3px var(--sea)}
+.reitur.a:after{content:"";position:absolute;right:-5px;top:-5px;width:26px;height:26px;border-radius:50%;background:var(--beak) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>') center/20px;box-shadow:0 0 0 3px #fbf5e8}
+#valm .nb{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:10px 16px;box-shadow:0 10px 34px #0a2c3a55}#valm .nb[hidden]{display:none}#valm .nb>img{width:70px;height:70px;object-fit:contain;flex:none}#valm .nb>div{flex:1;min-width:0;font-size:17px;line-height:1.25}#valm .nb b{display:block;font-size:21px;font-weight:800;line-height:1.15}#valm .nb .btn{font-size:18px;min-height:50px;padding:6px 18px;flex:none}
+.folk{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:13px}.folk button{padding:0;background:none;border-radius:22px;display:block}.folk button[aria-pressed=true]{outline:5px solid var(--beak);outline-offset:-1px}
+.andlit{position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:1;background:var(--c) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="26" viewBox="0 0 64 26" fill="none" stroke="white" stroke-opacity=".22" stroke-width="3"><path d="M0 18c11 0 11-11 21-11s10 11 21 11 11-11 22-11"/></svg>');box-shadow:0 3px 8px #0003}.andlit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.andlit:after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 4px #fff}.andlit>span{position:absolute;left:4px;right:4px;bottom:4px;background:#fffffff2;text-align:center;font-weight:800;font-size:17px;line-height:1.5;border-radius:0 0 18px 18px}
+.still{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:12px}.still button{background:#fff;border-radius:20px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:inset 0 0 0 2px #efe5cf}#valm .still svg{width:40px;height:40px;color:var(--sea);margin-bottom:4px}.still b{font-size:18px;font-weight:800;line-height:1.15}.still small{font-size:15px;color:#3c5058;line-height:1.2}#valm .bl>small{display:block;font-size:13px;color:#4f6a72;margin-top:4px}
+/* Andlit í samtölum */
+#talk .card.med{display:grid;grid-template-columns:150px minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:0 18px;width:min(760px,100%);padding:16px 20px 18px 16px}#talk .med .andlit{grid-row:1/4}#talk .med>*:not(.andlit){grid-column:2/4}#talk .med .btn{grid-column:3;float:none;justify-self:end}
+#naes .card.med{position:relative;padding-left:182px;min-height:178px;width:min(860px,100%)}#naes .med>.andlit{position:absolute;left:16px;top:14px;width:150px}
+@media(max-width:700px) and (orientation:portrait){#valm{align-items:flex-end;background:none}#valm .fl:nth-child(3) span{display:none}#valm .fl,#valm .hr{flex:none}#valm .fl:nth-child(3){padding:0 10px}#valm>h2{width:100%;left:0;top:calc(12px + var(--st));font-size:24px}#valm .spj{width:100%;height:62%;gap:8px}#valm .fl{height:50px;padding:0 14px 0 10px;font-size:18px;gap:6px}#valm .hr{width:50px;height:50px}#valm .bl{padding:12px 14px 14px;border-radius:22px}.reitir{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:9px}.folk{grid-template-columns:repeat(3,1fr);gap:10px}.andlit>span{font-size:14px}#valm .nb{padding:9px 12px;gap:10px;border-radius:19px}#valm .nb>img{width:54px;height:54px}#valm .nb>div{font-size:15px}#valm .nb b{font-size:19px}#valm .nb .btn{font-size:16px;padding:5px 13px;min-height:46px}.still{grid-template-columns:repeat(2,1fr);gap:9px}
+#talk .card.med{grid-template-columns:92px minmax(0,1fr) auto;gap:0 13px;padding:13px 15px 15px 13px}#talk .med p{font-size:19px}#naes .card.med{padding-left:20px;min-height:0}#naes .med>.andlit{position:static;float:left;width:88px;margin:0 13px 6px -6px}#naes .med .txt{min-height:66px}#naes .med .val{clear:both}}
+@media(max-height:480px){#valm .spj{gap:7px}#valm .fl,#valm .hr{height:46px}#valm .hr{width:46px}#valm .fl{font-size:17px;padding:0 13px 0 9px}#valm .bl{padding:10px 14px;border-radius:20px}.folk{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:9px}.andlit>span{font-size:13px}.reitir{grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}#valm .nb{padding:6px 12px;border-radius:18px}#valm .nb>img{width:44px;height:44px}#valm .nb>div{font-size:14px;line-height:1.15}#valm .nb b{font-size:17px}#valm .nb .btn{min-height:42px;font-size:16px;padding:3px 13px}#talk .card.med{grid-template-columns:104px minmax(0,1fr) auto}#naes .card.med{padding-left:14px;min-height:0}#naes .med>.andlit{position:static;float:left;width:74px;margin:0 12px 6px 0}#naes .med .val{clear:both}}
 </style>
 <section id="viti" hidden><div class="stada"></div><div class="texti" role="status"></div><p class="hvad" hidden></p><button class="haetta">Hætta</button><button class="btn" hidden>Skjóta!</button><div class="lok" hidden><h2></h2><p></p><div><button>Aftur</button><button>Hætta</button></div></div></section>
 <section id="flug" hidden><div class="midja"><div class="tala" role="status"></div><div class="stj"></div></div><div class="efst"><h2></h2><p></p></div><button class="haetta">Hætta</button><button class="btn">Kasta!</button></section>
+<section class="over" id="valm" hidden><h2 data-nafn></h2><div class="spj"><div class="top"></div><div class="bl"></div><div class="nb" hidden></div></div></section>
 <section class="over" id="panel" hidden><div class="card"><header><h2></h2><button class="btn alt" id="close">Loka</button></header><div id="pbody"></div></div></section>
 
-<script src="three.min.js?v=41"></script>
-<script src="eyjar.js?v=41"></script>
-<script src="klettur.js?v=41"></script>
-<script src="baer.js?v=41"></script>
-<script src="hus.js?v=41"></script>
-<script src="naes.js?v=41"></script>
-<script src="batur.js?v=41"></script>
-<script src="world.js?v=41"></script>
-<script src="stil.js?v=41"></script>
-<script src="personur.js?v=41"></script>
-<script src="krakki.js?v=41"></script>
-<script src="hetja.js?v=41"></script>
-<script src="hestar.js?v=41"></script>
-<script src="rugbraud.js?v=41"></script>
-<script src="sjomadur.js?v=41"></script>
-<script src="gisli.js?v=41"></script><script src="sprangmeistari.js?v=41"></script><script src="pysjuvordur.js?v=41"></script><script src="blomakona.js?v=41"></script><script src="sjampo.js?v=41"></script>
-<script src="fyrsta.js?v=41"></script>
-<script src="midin.js?v=41"></script>
-<script src="tonlist.js?v=41"></script>
-<script src="dorg.js?v=41"></script>
-<script src="spranga.js?v=41"></script>
-<script src="flug.js?v=41"></script>
-<script src="bolti.js?v=41"></script>
-<script src="athvarf.js?v=41"></script>
-<script src="game.js?v=41"></script>
-<script src="enska.js?v=41"></script>
+<script src="three.min.js?v=42"></script>
+<script src="eyjar.js?v=42"></script>
+<script src="klettur.js?v=42"></script>
+<script src="baer.js?v=42"></script>
+<script src="hus.js?v=42"></script>
+<script src="naes.js?v=42"></script>
+<script src="batur.js?v=42"></script>
+<script src="world.js?v=42"></script>
+<script src="stil.js?v=42"></script>
+<script src="personur.js?v=42"></script>
+<script src="krakki.js?v=42"></script>
+<script src="hetja.js?v=42"></script>
+<script src="hestar.js?v=42"></script>
+<script src="rugbraud.js?v=42"></script>
+<script src="sjomadur.js?v=42"></script>
+<script src="gisli.js?v=42"></script><script src="sprangmeistari.js?v=42"></script><script src="pysjuvordur.js?v=42"></script><script src="blomakona.js?v=42"></script><script src="sjampo.js?v=42"></script>
+<script src="fyrsta.js?v=42"></script>
+<script src="midin.js?v=42"></script>
+<script src="tonlist.js?v=42"></script>
+<script src="dorg.js?v=42"></script>
+<script src="spranga.js?v=42"></script>
+<script src="flug.js?v=42"></script>
+<script src="bolti.js?v=42"></script>
+<script src="athvarf.js?v=42"></script>
+<script src="andlit.js?v=42"></script>
+<script src="game.js?v=42"></script>
+<script src="enska.js?v=42"></script>
 </body>
 </html>

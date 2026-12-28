@@ -63,5 +63,7 @@ const q4 = new T3.Vector4(), pl = new T3.Plane(), q3 = new T3.Vector4(), nn = V(
   spM.uniforms.m.value.copy(vc.projectionMatrix).multiply(vc.matrixWorldInverse);
   pl.setFromNormalAndCoplanarPoint(nn.set(0, 0, -1), V(0, 0, z - .01)).applyMatrix4(vc.matrixWorldInverse); q4.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const e = vc.projectionMatrix.elements; q3.set((Math.sign(q4.x) + e[8]) / e[0], (Math.sign(q4.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); q4.multiplyScalar(2 / q4.dot(q3)); e[2] = q4.x; e[6] = q4.y; e[10] = q4.z + 1; e[14] = q4.w;
   sm.visible = false; const a = R.shadowMap.autoUpdate, r0 = R.getRenderTarget(); R.shadowMap.autoUpdate = false; R.setRenderTarget(rt); R.clear(); R.render(scene, vc); R.setRenderTarget(r0); R.shadowMap.autoUpdate = a; sm.visible = true; };
+/* Blómin sem Hafdís hefur fengið standa á borðinu milli speglanna */
+const pottar = []; SJAMPO.blom = n => { if (!rum) return; ['m', 's', 'a', 'v'].forEach((k, i) => { if (i < n && !pottar[i]) { const g = pottar[i] = PERS.blomapottur(k); g.position.set([-1.68, -.22, 1.25, -3.05][i], .92, SP - .24); g.scale.multiplyScalar(.62); rum.add(g); } if (pottar[i]) pottar[i].visible = i < n; }); };
 SJAMPO.rum = () => rum; SJAMPO.haf = () => haf;
 }

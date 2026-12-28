@@ -7,6 +7,8 @@ const { sin, cos, min, max, hypot, floor, PI } = Math, V = (a, b, c) => new THRE
 /* Teiknuð birta: ljósið fellur í tveimur skýrum tónum í stað þess að dofna jafnt, og hetjan fær ljósrönd frá sólinni */
 { const K = THREE.ShaderChunk; K.lights_lambert_pars_fragment = K.lights_lambert_pars_fragment.replace('float dotNL = saturate( dot( geometry.normal, directLight.direction ) );', 'float nl0 = dot( geometry.normal, directLight.direction ); float dotNL = .80*smoothstep(-.12,.62,nl0)+.20*saturate(nl0);');
   K.lights_toon_pars_fragment = K.lights_toon_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', 'reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );\n\tfloat rimS = smoothstep(.55,.92,1.-abs(dot(geometry.normal,geometry.viewDir)))*smoothstep(-.35,.25,dot(geometry.normal,directLight.direction)); reflectedLight.directDiffuse += directLight.color*(material.diffuseColor*.55+.16)*rimS*.62+material.diffuseColor*directLight.color*.10;'); }
+/* Björtustu fletirnir (hvítir veggir og tankar í sól) dofna mjúkt í stað þess að brenna út, svo bárujárnið sjáist */
+{ const L = THREE.ShaderLib.lambert; L.fragmentShader = L.fragmentShader.replace('#include <output_fragment>', '{ float hb = max( outgoingLight.r, max( outgoingLight.g, outgoingLight.b ) ); if ( hb > .70 ) outgoingLight *= ( .70 + .26 * ( 1. - exp( ( .70 - hb ) / .42 ) ) ) / hb; }\n\t#include <output_fragment>'); }
 /* Hvert þrep: gras (strá á fermetra næst, hversu langt), skuggakort, brúnamýking, skuggar í krókum */
 const GAEDI = [
   { stra: 44, toppur: 3, langt: 84, skuggi: 2048, msaa: 4, ao: 8 },

@@ -3,7 +3,7 @@
 {
 const { sin, cos, min, max, hypot, floor, PI, abs } = Math, V = (a, b, c) => new THREE.Vector3(a, b, c), C = h => new THREE.Color(h);
 /* bill: hversu nálægt nákvæmi bíllinn er; r: hversu langt grjótið sést; hlut: hve mikið af því */
-const GAEDI = [{ bill: 55, r: 88, hlut: 1 }, { bill: 34, r: 60, hlut: .8 }, { bill: 22, r: 42, hlut: .55 }, { bill: 14, r: 28, hlut: .35 }];
+const GAEDI = [{ bill: 55, sest: 900, r: 88, hlut: 1 }, { bill: 34, sest: 600, r: 60, hlut: .8 }, { bill: 22, sest: 330, r: 42, hlut: .55 }, { bill: 14, sest: 260, r: 28, hlut: .35 }];
 let gd = 0, scene, bilar = [], grjot = [], sx = 1e9, sz = 1e9;
 const hsh = (a, b) => { const v = sin(a * 127.1 + b * 311.7) * 43758.5453; return v - floor(v); };
 
@@ -69,7 +69,7 @@ const bilEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors: 
 const BIL = []; const bilaUppsetning = () => { const gamli = scene.children.find(o => o.isInstancedMesh && o.instanceMatrix.count === W.CARS.length && o.instanceColor && o.castShadow); if (!gamli) return; gamli.visible = false; const e = bilEfni(), n = W.CARS.length;
   for (let i = 0; i < n; i++) { const m = new THREE.Matrix4(); gamli.getMatrixAt(i, m); const t = [0, 1, 2, 3, 4, 0, 2, 1][floor(hsh(i, 3.3) * 8)], L = LITIR[t]; if (hsh(i, 8.8) > .5) m.multiply(new THREE.Matrix4().makeRotationY(PI)); BIL.push({ m, t, lit: C(L[floor(hsh(i, 5.1) * L.length)]), x: W.CARS[i][0], z: W.CARS[i][1] }); }
   bilar = GERDIR.map((G, t) => { const k = max(1, BIL.filter(b => b.t === t).length); return [1, 0].map(fin => { const o = new THREE.InstancedMesh(smidaBil(G, fin), e, k); o.setColorAt(0, C('#fff')); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; scene.add(o); return o; }); }); };
-const radaBilum = (x, z) => { const N = bilar.map(() => [0, 0]); for (const b of BIL) { const d = hypot(b.x - x, b.z - z); if (d > 900) continue; const f = d < GAEDI[gd].bill ? 0 : 1, o = bilar[b.t][f], i = N[b.t][f]++; o.setMatrixAt(i, b.m); o.setColorAt(i, b.lit); } bilar.forEach((p, t) => p.forEach((o, f) => { o.count = N[t][f]; o.visible = !!o.count; o.instanceMatrix.needsUpdate = o.instanceColor.needsUpdate = true; })); };
+const radaBilum = (x, z) => { const N = bilar.map(() => [0, 0]); for (const b of BIL) { const d = hypot(b.x - x, b.z - z); if (d > GAEDI[gd].sest) continue; const f = d < GAEDI[gd].bill ? 0 : 1, o = bilar[b.t][f], i = N[b.t][f]++; o.setMatrixAt(i, b.m); o.setColorAt(i, b.lit); } bilar.forEach((p, t) => p.forEach((o, f) => { o.count = N[t][f]; o.visible = !!o.count; o.instanceMatrix.needsUpdate = o.instanceColor.needsUpdate = true; })); };
 
 /* ---------- Grjót: höggnir steinar með ljósum brúnum og mosa, í hrauni, fjörum og undir klettum ---------- */
 const steinn = (nr, d) => { const g = new THREE.IcosahedronGeometry(1, d).toNonIndexed(), p = Array.from(g.attributes.position.array), v = V(), F = []; for (let i = 0; i < 11; i++) { const a = hsh(nr, i) * 6.283, y = hsh(nr + 3, i) * 1.7 - .7, r = Math.sqrt(max(0, 1 - y * y)); F.push([V(cos(a) * r, y, sin(a) * r).normalize(), .56 + .30 * hsh(nr + 7, i)]); }

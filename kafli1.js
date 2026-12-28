@@ -113,13 +113,13 @@ const skref = s => { const K = k1(); K.s = s; K.t = 0; K.h1 = K.h2 = 0; const S 
 /* Klukkan færð áfram á meðan skjárinn er dökkur, svo enginn þurfi að bíða */
 const kyrr = f => { const m = G.me, g = () => { if (G.me !== m) return; if (G.mode !== 'play') return setTimeout(g, 250); f(); }; g(); }; // bíður þar til spjald, samtal eða valmynd er lokað
 const faera = (t, stad, f) => G.mode === 'sleep' ? faeraNu(t, stad, f) : kyrr(() => faeraNu(t, stad, f));
-const faeraNu = (t, stad, f) => { G.pl.speed = 0; const g = () => { if (!G.dimma(() => { G.time = t; if (stad) { G.pl.p.set(stad[0], W.ground(stad[0], stad[1]) + .05, stad[1]); G.pl.vy = 0; G.pl.on = true; G.pl.swim = false; G.pl.climb = null; G.pl.a = stad[2] || 0; G.view.yaw = G.pl.a + PI; } G.setMode('play'); if (f) f(); G.moveCam(0, true); G.hud(); G.save(); })) setTimeout(g, 200); }; G.setMode('sleep'); g(); };
+const faeraNu = (t, stad, f) => { G.pl.speed = 0; const g = () => { if (!G.dimma(() => { G.time = t; if (stad) { G.pl.p.set(stad[0], W.ground(stad[0], stad[1], W.terrain(stad[0], stad[1]) + 1.2) + .05, stad[1]); G.pl.vy = 0; G.pl.on = true; G.pl.swim = false; G.pl.climb = null; G.pl.a = stad[2] || 0; G.view.yaw = G.pl.a + PI; } G.setMode('play'); if (f) f(); G.moveCam(0, true); G.hud(); G.save(); })) setTimeout(g, 200); }; G.setMode('sleep'); g(); };
 const tala = (l, end, hver) => { const o = { [GISLI]: 'gisli', [LOA]: 'loa', [KEPPI]: 'keppi' }[hver], q = o && F[o] && F[o].on ? F[o] : null; G.pl.speed = 0; if (q && hypot(q.x - G.pl.p.x, q.z - G.pl.p.z) < 12) G.pl.a = atan2(q.x - G.pl.p.x, q.z - G.pl.p.z); G.talk(l, end, hver); };
 const byr = (n, r = 3) => F[n] && F[n].on && hypot(F[n].x - G.pl.p.x, F[n].z - G.pl.p.z) < r;
 const hja = (q, r) => hypot(q.x - G.pl.p.x, q.z - G.pl.p.z) < r;
 const naestaPysja = () => { let b = null, bd = 1e9; for (const c of G.chicks) { const d = hypot(c.p.x - G.pl.p.x, c.p.z - G.pl.p.z); if (d < bd) { bd = d; b = c; } } return b ? { x: b.p.x, z: b.p.z } : null; };
 const naestaJurt = k => { let b = null, bd = 1e9; for (const h of G.herbs) { if (k && h.k !== k) continue; const d = hypot(h.x - G.pl.p.x, h.z - G.pl.p.z); if (d < bd) { bd = d; b = h; } } return b; };
-const DYR = { x: -85.6, z: -101.5 }, UTI = [-83.2, -98.6, PI]; // fyrir utan NÆS
+const DYR = { x: -85.6, z: -101.5 }, UTI = [-84.4, -104.2, 0]; // á götunni fyrir utan NÆS, snýr að húsinu
 const gisliVidDyr = () => folk('gisli', -83.2, -101.7, 2.5);
 const gisliVidGard = () => folk('gisli', EID().x + 3.4, EID().z + .4, PI);
 const setjaPysju = (r0, r1, q) => { const c = G.addChick(false, false, q || G.nalaegt(r0, r1) || G.nalaegt(20, 120) || undefined); c.saga = 1; return c; };

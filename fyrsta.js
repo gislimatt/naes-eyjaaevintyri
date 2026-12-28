@@ -38,7 +38,8 @@ const H = FYRSTA.H = {
   blom_s: ['Silfurblöð', 'Loðin blöð sem virðast vera úr silfri.', 'Þau njóta sín best við glugga.', m => !!m.kata && m.kata.n >= 2],
   blom_a: ['Maríustakkur', 'Regndropar sitja á blöðunum eins og perlur.', 'Það er pláss á fleiri borðum.', m => !!m.kata && m.kata.n >= 3],
   blom_v: ['Stóri blómapotturinn', 'Sá stærsti sem Kata hefur gert.', 'Hann þarf stóran sal.', m => !!m.kata && m.kata.n >= 4],
-  h_karfa: ['Blómakarfan', 'Hún er bundin aftan á fjórhjólið þitt.', 'Aktu um bæinn. Það er tekið eftir þér!', m => !!m.kata && !!m.kata.k] };
+  h_karfa: ['Blómakarfan', 'Hún er bundin aftan á fjórhjólið þitt.', 'Aktu um bæinn. Það er tekið eftir þér!', m => !!m.kata && !!m.kata.k],
+  h_teppi: ['Teppið frá Ömmu Bobbu', 'Hún heklaði það í öllum litum eyjunnar.', 'Geymdu það vel. Einn daginn finnur það sinn stað.', m => !!m.teppi] };
 
 /* Hlutirnir sem áttu ekkert eigið módel, teiknaðir eins og hetjan er með þá */
 const K = (r, c, x, y, z, rx, ry, rz, a, b, d) => [kassi(r), c, x, y, z, rx, ry, rz, a, b, d];
@@ -55,7 +56,8 @@ const M = FYRSTA.M = {
   h_hraun: () => { const D = '#2a2628', O = ['#ff7a1e', '#ffb03a'], N = [K(.42, D, 0, -.04, 0, 0, 0, 0, .215, .255, .12), [ring(.10, .034, 26), shade(D, .10), 0, .215, 0, PI / 2 + .12, 0, 0, 1.1, .9, 1], K(.4, shade(D, .08), 0, -.275, 0, 0, 0, 0, .205, .035, .122)]; for (const s of [-1, 1]) N.push(K(.6, shade(D, .03), s * .285, -.02, 0, 0, 0, s * .42, .072, .235, .085), K(.5, shade(D, .10), s * .372, -.215, 0, 0, 0, s * .42, .066, .035, .08)); for (let i = 0; i < 9; i++) { const x = -.176 + i * .044; N.push([ball(.019, 8), O[i % 2], x, .085 + (i % 2) * .035, .118], [ball(.013, 8), O[(i + 1) % 2], x, .03 + (i % 2) * .02, .121]); } return mesh(N); },
   h_buxur: () => { const O = '#f2701d', B = '#2456a0', N = [K(.4, O, 0, .02, 0, 0, 0, 0, .185, .115, .10), K(.4, O, 0, .20, .045, -.06, 0, 0, .125, .105, .035), K(.4, B, 0, .175, .085, -.06, 0, 0, .06, .045, .012)]; for (const s of [-1, 1]) N.push(K(.45, shade(O, -.04), s * .098, -.215, 0, 0, 0, s * .05, .088, .20, .092), K(.3, B, s * .108, -.385, 0, 0, 0, s * .05, .090, .030, .096), [spun([[.018, 0], [.018, .30]], 8), B, s * .10, .28, .04, -.75, 0, s * -.12], [ball(.024, 10), '#f6d26a', s * .10, .275, .085]); return mesh(N); },
   h_skofla: () => { const g = new T3.Group(), s = PERS.skofla(); s.rotation.z = PI / 2 - .18; g.add(s); return g; },
-  h_karfa: () => PERS.blomakarfa() };
+  h_karfa: () => PERS.blomakarfa(),
+  h_teppi: () => PERS.teppi() };
 FYRSTA.NY = Object.keys(M);
 
 /* Geislar á bak við hlutinn */

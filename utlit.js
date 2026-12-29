@@ -215,7 +215,7 @@ const smidaSjo = () => { sea.material = new THREE.ShaderMaterial({ uniforms: U, 
 const smidaEftir = () => { qcam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; const vs = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', mk = (f, un, de) => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: f, uniforms: un, defines: de || {}, depthTest: false, depthWrite: false });
   M.bright = mk('varying vec2 u;uniform sampler2D t;uniform vec2 px;uniform float th;void main(){vec3 s=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(float(i-(i/2)*2)-.5,float(i/2)-.5)*2.;s+=texture2D(t,u+o*px).rgb;}s*=.25;float l=max(s.r,max(s.g,s.b));gl_FragColor=vec4(s*smoothstep(th,1.1,l),1.);}', { t: { value: null }, px: { value: new THREE.Vector2() }, th: { value: .8 } });
   M.blur = mk('varying vec2 u;uniform sampler2D t;uniform vec2 dir;void main(){vec3 s=texture2D(t,u).rgb*.20;for(int i=1;i<6;i++){float f=float(i);float w=exp(-f*f/12.)*.185;s+=(texture2D(t,u+dir*f).rgb+texture2D(t,u-dir*f).rgb)*w;}gl_FragColor=vec4(s,1.);}', { t: { value: null }, dir: { value: new THREE.Vector2() } });
-  M.loka = mk(`varying vec2 u;uniform sampler2D t,b,dep;uniform vec2 px;uniform float night,near,far,T,uti,berg;uniform vec3 hus[4];uniform mat4 ivp;uniform vec3 cp,fogC,sunDir,sunCol,low,mid;${NOISE}
+  M.loka = mk(`varying vec2 u;uniform sampler2D t,b,dep;uniform vec2 px;uniform float night,near,far,T,uti,berg,taer;uniform vec3 hus[4];uniform mat4 ivp;uniform vec3 cp,fogC,sunDir,sunCol,low,mid;${NOISE}
  float Z(vec2 q){float z=texture2D(dep,q).r*2.-1.;return 2.*near*far/(far+near-z*(far-near));}
  #if MALA>0
  vec3 mala(vec2 q,vec3 c0){
@@ -238,6 +238,7 @@ vec3 best=c0;float mv=1e9;for(int k=0;k<4;k++){vec2 s=vec2(k==0||k==2?-1.:1.,k<2
    // mistur: blátt næst, bjartara og hlýrra við sjóndeildarhring, þykkara niðri við sjó
    // veiðihúsin í úteyjunum: mistrið deyfir þau minna, svo þau sjáist frá Heimaey
    float hs=0.;if(D>200.)for(int i=0;i<4;i++){vec3 q=P-hus[i];hs=max(hs,smoothstep(190.,70.,dot(q,q)));}hs=1.-hs*.80*smoothstep(.12,.02,(c.g-max(c.r,c.b))/(c.g+.02));
+   D*=taer; /* tært loft: víðu skotin yfir eyjuna (UTLIT.taer) sjá lengra en leikurinn sjálfur */
    float hy=max(0.,cp.y*.5+P.y*.5);float m=1.-exp(-max(0.,D-45.)/760.*exp(-hy*.0050));vec3 fc=mix(fogC,mix(low,mid,.42),smoothstep(700.,3800.,D));fc=mix(fc,sunCol,pow(sg,5.)*.34*(1.-night));
    c=mix(c,fc,hs*m*mix(.88,1.,smoothstep(1500.,4500.,D)));
    vec3 sk=mix(mix(mix(low,mid,.45),fogC,.30),vec3(1.),.12);sk=mix(sk,sunCol,pow(sg,4.)*.18);sk=mix(sk,vec3(.30,.36,.52),night);
@@ -249,7 +250,7 @@ vec3 best=c0;float mv=1e9;for(int k=0;k<4;k++){vec2 s=vec2(k==0||k==2?-1.:1.,k<2
  c=max(c,0.);c=(c*(1.+c*.16))/(1.+c*.24)*1.13;float l=dot(c,vec3(.3,.59,.11));c+=(vec3(-.006,.002,.022)*(1.-smoothstep(0.,.42,l))+vec3(.018,.009,-.014)*smoothstep(.42,.95,l))*(1.-night);{float gg=smoothstep(.02,.22,c.g-max(c.b,c.r*.92));c=mix(c,vec3(dot(c,vec3(.3,.59,.11)))*vec3(1.03,1.04,.86),gg*.42*smoothstep(.40,.85,l)*(1.-night));}c=mix(c,c*.90+vec3(.092,.090,.078),(1.-night)*.75*(uti>.5?1.:.35));
  // inni: jafn bjart og áður, svo stofan, salurinn og hellirinn haldi birtunni sinni
  if(uti<.5){c=clamp(c,0.,1.);float li=dot(c,vec3(.3,.59,.11));c=mix(c,1.-pow(1.-c,vec3(1.55)),smoothstep(.06,.26,li));}
- vec2 w=u-.5;c*=1.-dot(w,w)*mix(.16,.7,night);vec2 g=u/px;c*=.985+.03*(vn(g*.55)*.5+vn(g*.17)*.5);c+=(h21(g)-.5)*.008;gl_FragColor=vec4(c,1.);}`, { t: { value: null }, b: { value: null }, dep: { value: null }, px: { value: new THREE.Vector2() }, night: U.night, T: U.T, uti: { value: 1 }, berg: { value: 0 }, hus: { value: UTHUS.stadir }, fogC: U.fogC, sunDir: U.sunDir, sunCol: U.sunCol, low: U.low, mid: U.mid, ivp: { value: new THREE.Matrix4() }, cp: { value: V() }, near: { value: .3 }, far: { value: 9000 } }, { AO: GAEDI[gd].ao, MALA: gd < 2 ? 2 - gd : 0 }); };
+ vec2 w=u-.5;c*=1.-dot(w,w)*mix(.16,.7,night);vec2 g=u/px;c*=.985+.03*(vn(g*.55)*.5+vn(g*.17)*.5);c+=(h21(g)-.5)*.008;gl_FragColor=vec4(c,1.);}`, { t: { value: null }, b: { value: null }, dep: { value: null }, px: { value: new THREE.Vector2() }, night: U.night, T: U.T, uti: { value: 1 }, berg: { value: 0 }, taer: { value: 1 }, hus: { value: UTHUS.stadir }, fogC: U.fogC, sunDir: U.sunDir, sunCol: U.sunCol, low: U.low, mid: U.mid, ivp: { value: new THREE.Matrix4() }, cp: { value: V() }, near: { value: .3 }, far: { value: 9000 } }, { AO: GAEDI[gd].ao, MALA: gd < 2 ? 2 - gd : 0 }); };
 const fletir = () => { R.getDrawingBufferSize(size); if (rt && rt.width === size.x && rt.height === size.y) return; for (const r of [rt, rtA, rtB]) r && r.dispose(); rt = new THREE.WebGLRenderTarget(size.x, size.y, { samples: GAEDI[gd].msaa, depthTexture: new THREE.DepthTexture(size.x, size.y, THREE.UnsignedIntType) }); const a = floor(size.x / 4), b = floor(size.y / 4); rtA = new THREE.WebGLRenderTarget(a, b); rtB = new THREE.WebGLRenderTarget(a, b); };
 const pass = (m, to) => { quad.material = m; R.setRenderTarget(to); R.render(quad, qcam); };
 
@@ -272,9 +273,10 @@ STIL.light = (p, a, t, power) => { G.light(p, a, t, power); const n = U.night.va
 /* Símar og spjaldtölvur byrja aldrei í þyngstu stillingu; svo léttir leikurinn sjálfur eftir hraða eins og áður (THREP í game.js) */
 const SNERTI = matchMedia('(pointer: coarse)').matches; UTLIT.minnst = !SNERTI ? 0 : min(screen.width, screen.height) < 600 ? 2 : 1;
 /* Inni í húsum og hellum: engir skýjaskuggar eða mistur (herbergin eru hátt yfir eyjunni) */
-const inni = () => cam.position.y > 300 || document.body.classList.contains('inni');
+const inni = () => cam.position.y > 300 && UTLIT.taer === 1 || document.body.classList.contains('inni');
 STIL.berg = v => { G.berg(v); M.loka.uniforms.berg.value = v; };
-STIL.render = t => { M.loka.uniforms.uti.value = inni() ? 0 : 1; rammi++; U.T.value = t; U.camP.value.setFromMatrixPosition(cam.matrixWorld); fletir(); malaHiminn(); R.shadowMap.autoUpdate = !gd || (rammi & 1) === 0; R.setRenderTarget(rt); R.render(scene, cam); UTLIT.info = { kall: R.info.render.calls, thri: R.info.render.triangles }; R.shadowMap.autoUpdate = true;
+UTLIT.taer = 1;
+STIL.render = t => { M.loka.uniforms.taer.value = UTLIT.taer; M.loka.uniforms.uti.value = inni() ? 0 : 1; rammi++; U.T.value = t; U.camP.value.setFromMatrixPosition(cam.matrixWorld); fletir(); malaHiminn(); R.shadowMap.autoUpdate = !gd || (rammi & 1) === 0; R.setRenderTarget(rt); R.render(scene, cam); UTLIT.info = { kall: R.info.render.calls, thri: R.info.render.triangles }; R.shadowMap.autoUpdate = true;
   M.bright.uniforms.t.value = rt.texture; M.bright.uniforms.px.value.set(1 / size.x, 1 / size.y); M.bright.uniforms.th.value = .84 - .24 * U.night.value; pass(M.bright, rtA); for (let i = 0; i < (gd > 1 ? 1 : 2); i++) { const s = 1 + i * 1.6; M.blur.uniforms.t.value = rtA.texture; M.blur.uniforms.dir.value.set(s / rtA.width, 0); pass(M.blur, rtB); M.blur.uniforms.t.value = rtB.texture; M.blur.uniforms.dir.value.set(0, s / rtA.height); pass(M.blur, rtA); }
   const f = M.loka.uniforms; f.t.value = rt.texture; f.b.value = rtA.texture; f.dep.value = rt.depthTexture; f.px.value.set(1 / size.x, 1 / size.y); f.ivp.value.copy(cam.matrixWorld).multiply(cam.projectionMatrixInverse); f.cp.value.setFromMatrixPosition(cam.matrixWorld); f.near.value = cam.near; f.far.value = cam.far; pass(M.loka, null); };
 }

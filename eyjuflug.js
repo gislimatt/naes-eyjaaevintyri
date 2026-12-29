@@ -18,9 +18,12 @@ const lundar = (F, R) => hopur(g => { g.k = R.map(([d, h, a]) => { const o = PER
 /* Jurtirnar eru þær sömu og í leiknum, bara utan söfnunarlistans */
 const jurtir = (F, R) => hopur(g => { g.k = R.map(([d, h, s, k = 'hvonn']) => { const [x, z] = F.at(d, h), n = G.herbs.length; G.addHerb(k, x, z); const o = G.herbs.splice(n, 1)[0].g; o.scale.setScalar(s); g.add(o); o.q0 = o.quaternion.clone(); return o; }); const v = new T3.Quaternion(), as = new T3.Vector3(.51, 0, -.86).normalize(); g.upd = t => g.k.forEach((o, n) => { v.setFromAxisAngle(as, -.05 - sin(t * 1.5 + o.position.x * .8 + n * .4) * .05); o.quaternion.copy(o.q0).premultiply(v); }); });
 
+/* Öll eyjan úr suðvestri, hátt uppi en með himni og skýjum. Loftið er tærara hér (taer) svo hún sjáist öll */
+const TAERT = .17, forsyn = () => { const u = upp(); return { p: u ? [-330, 430, 2250] : [-300, 420, 2300], q: [40, u ? 70 : 120, 0], p2: u ? [-360, 385, 1960] : [-340, 370, 1980], q2: [40, u ? 75 : 115, -40], vidd: 60 }; };
 /* Skotin: [hálfir taktar, tími dags, miðja, p, q, p2, q2, vidd, hópur]. Í uppréttum síma er myndin mjó, þá er staðið aðeins fjær */
 const SKOT = {
-  eyjan: () => { const u = upp(); return { n: 3, timi: [.60, .64], midja: [-20, 300], p: [30, u ? 2900 : 3500, 741], q: [30, 0, 740], p2: [30, u ? 2350 : 2950, u ? 760 : 760], q2: [30, 0, u ? 740 : 735], nafn: 1 }; },
+  /* Sama sýn og forsíðan (FORSYN), svo forsíðan og flugið séu eitt og sama atriðið */
+  eyjan: () => ({ n: 3, timi: [.66, .665], midja: [-20, 300], ...forsyn(), nafn: 1, taer: TAERT }),
   klettur: () => ({ n: 2, timi: [.66, .67], midja: [60, -250], p: [22, 46, -50], q: [150, 56, -400], p2: [40, 38, -98], q2: [155, 60, -400] }),
   jurtir: () => { const p = L(-335, 1722, 1.0), q = [-324, 54, 1800], F = fra(p, q); return { n: 2, timi: [.70, .705], midja: [-335, 1732], p, q, p2: [p[0], p[1] + .5, p[2]], q2: [q[0], q[1] + .4, q[2]], hopur: () => jurtir(F, upp() ? [[2.3, -.52, 1.0], [2.5, .62, 1.1], [3.5, -1.0, 1.15], [3.3, .98, .95], [4.7, -1.05, 1.0], [5.2, 1.25, 1.1], [7.4, -1.6, 1.0], [8, 1.7, 1.0]] : [[2.3, -1.15, 1.05], [2.4, 1.2, 1.1], [2.9, -2.1, 1.15], [3.0, 2.2, 1.05], [3.9, -1.5, 1.0], [4.2, 1.65, 1.1], [5.2, -3.3, 1.1], [5.3, 3.4, 1.0], [6.4, -1.9, 1.0], [6.9, 2.1, 1.1], [8.4, -3.6, 1.0], [8.8, 3.6, 1.0]]) }; },
   sjorinn: () => ({ n: 2, timi: [.73, .735], midja: [-160, 1440], p: [-172, 5.5, 1392], q: [-190, 2, 1600], p2: [-176, 4.2, 1400], q2: [-192, 3, 1600] }),
@@ -35,19 +38,19 @@ const ROD = ['eyjan', 'klettur', 'jurtir', 'sjorinn', 'hraunid', 'kindur', 'hest
 const geyma = () => { try { const c = $c(), b = S.blad, k = min(1, 1100 / max(c.width, c.height)); b.width = c.width * k | 0; b.height = c.height * k | 0; STIL.render(G.clock); b.getContext('2d').drawImage(c, 0, 0, b.width, b.height); b.style.opacity = 1; } catch (e) { b0(); } };
 const $c = () => document.querySelector('#c'), b0 = () => { if (S) S.blad.style.opacity = 0; };
 const byggja = () => { const k = document.querySelector('#kmynd'), b = document.createElement('canvas'), n = document.createElement('div'); b.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0'; b.width = b.height = 1; n.style.cssText = 'position:absolute;left:5%;right:5%;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-weight:900;line-height:1;letter-spacing:-.02em;text-shadow:0 .04em .5em #06202fcc,0 .03em .08em #06202f99;opacity:0;font-size:clamp(46px,10vw,104px)'; n.innerHTML = '<small style="display:block;font-size:.42em;letter-spacing:0;margin-bottom:.18em">Sögur úr Eyjum</small>Hvíta pysjan'; k.classList.add('flug'); k.prepend(b); k.append(n); S = { g: [], blad: b, nafn: n }; };
-const rifa = () => { if (!S) return; for (const g of S.g) { G.scene.remove(g); g.traverse(o => { if (o.isMesh && !o.userData.sameign) { /* netin geta verið sameiginleg með leiknum, þau eru látin vera */ } }); } S.blad.width = S.blad.height = 1; S.blad.remove(); S.nafn.remove(); document.querySelector('#kmynd').classList.remove('flug'); S = null; };
+const rifa = () => { KAFLI.taer = 1; if (!S) return; for (const g of S.g) { G.scene.remove(g); g.traverse(o => { if (o.isMesh && !o.userData.sameign) { /* netin geta verið sameiginleg með leiknum, þau eru látin vera */ } }); } S.blad.width = S.blad.height = 1; S.blad.remove(); S.nafn.remove(); document.querySelector('#kmynd').classList.remove('flug'); S = null; };
 
 const skot = (s, fyrst) => { const T = s.n * TAKTUR; return { T, beint: 1, jafnt: 1, midja: s.midja, timi: s.timi[0], p: s.p, q: s.q, p2: s.p2, q2: s.q2, ...(s.vidd ? { vidd: s.vidd } : {}),
   inn: () => { if (s.hopur) s.h = s.hopur(); if (S && !fyrst) S.blad.style.opacity = 1; },
-  upd: (t, dt) => { if (!S) return; KAFLI.timi = lerp(s.timi[0], s.timi[1], clamp(t / T)); S.blad.style.opacity = fyrst ? 0 : 1 - mjuk(t / LYSA); if (s.nafn) S.nafn.style.opacity = mjuk((t - 1.0) / 1.0) * (1 - mjuk((t - T + 1.5) / 1.1)); if (s.h) s.h.upd(t, dt); },
+  upd: (t, dt) => { if (!S) return; KAFLI.taer = s.taer || 1; KAFLI.timi = lerp(s.timi[0], s.timi[1], clamp(t / T)); S.blad.style.opacity = fyrst ? 0 : 1 - mjuk(t / LYSA); if (s.nafn) S.nafn.style.opacity = mjuk((t - 1.0) / 1.0) * (1 - mjuk((t - T + 1.5) / 1.1)); if (s.h) s.h.upd(t, dt); },
   ut: () => { if (!S) return; geyma(); S.nafn.style.opacity = 0; if (s.h) s.h.visible = false; } }; };
 
 /* Lokaskotið: yfir höfnina og bæinn, niður götuna og beint inn í fyrsta skotið á bekknum */
 const lending = (o, n) => { const T = n * TAKTUR, b = o.p, d = [b[0] - o.q[0], b[2] - o.q[2]], l = hypot(...d), u = [d[0] / l, d[1] / l], st = (d, h, y) => [b[0] + u[0] * d + u[1] * h, y, b[2] + u[1] * d - u[0] * h], /* d út á götu, h til hægri: yfir grasið og hornið, fram hjá tönkunum */ P = [st(66, 34, 40), st(30, 30, 27), st(9, 5, b[1] + 5), b], Q = [[o.q[0], 9, o.q[2]], [o.q[0], 5, o.q[2]], o.q, o.q], bez = (A, k) => A[0].map((_, i) => { const m = 1 - k; return m * m * m * A[0][i] + 3 * m * m * k * A[1][i] + 3 * m * k * k * A[2][i] + k * k * k * A[3][i]; });
-  const m = { T, beint: 1, jafnt: 1, midja: o.midja, timi: .925, vidd: 78, p: P[0], q: Q[0], inn: () => { if (o.inn) o.inn(); }, upd: (t, dt) => { if (!S) return; const k = clamp(t / T), e = 1 - (1 - k) ** 1.9; m.p = bez(P, e); m.q = bez(Q, e); m.vidd = lerp(78, o.vidd || 58, mjuk(k)); KAFLI.timi = lerp(.925, o.timi ?? .965, k); S.blad.style.opacity = 1 - mjuk(t / LYSA); if (o.upd) o.upd(0, dt); } }; return m; };
+  const m = { T, beint: 1, jafnt: 1, midja: o.midja, timi: .925, vidd: 78, p: P[0], q: Q[0], inn: () => { if (o.inn) o.inn(); }, upd: (t, dt) => { if (!S) return; KAFLI.taer = 1; const k = clamp(t / T), e = 1 - (1 - k) ** 1.9; m.p = bez(P, e); m.q = bez(Q, e); m.vidd = lerp(78, o.vidd || 58, mjuk(k)); KAFLI.timi = lerp(.925, o.timi ?? .965, k); S.blad.style.opacity = 1 - mjuk(t / LYSA); if (o.upd) o.upd(0, dt); } }; return m; };
 
 KAFLI.flug = (g, fyrsta, end, stutt = false) => { G = g; rifa(); byggja(); KAFLI.flugid = true; const R = stutt ? ['eyjan'] : ROD, M = R.map((k, i) => skot(SKOT[k](), !i)); M.push(lending(fyrsta, stutt ? 4 : 5)); TONLIST.flug.byrja(M.reduce((a, m) => a + m.T, 0));
   /* Myndin eltir lagið þegar það heyrist, svo skiptingarnar lendi á takti líka í hægum síma */
   return { M, rodd: nu => TONLIST.flug.nu(nu), end: () => { KAFLI.flugid = false; TONLIST.flug.haetta(); rifa(); end(); } }; };
-KAFLI.flugSkot = SKOT;
+KAFLI.flugSkot = SKOT; KAFLI.forsyn = forsyn; KAFLI.TAERT = TAERT;
 }

@@ -11,7 +11,7 @@ let scene, bird, flock = [], hinar = [], fan, arrow, streaks, sector = 0; const 
 const paint = (color, opacity) => new T3.MeshBasicMaterial({ color, transparent: true, opacity, side: T3.DoubleSide, depthWrite: false, depthTest: false, fog: false });
 FLUG.init = s => { scene = s;
   bird = PERS.chick(); bird.g.rotation.order = 'YXZ';
-  for (let i = 0; i < 5; i++) { const b = PERS.chick(), beak = new T3.Mesh(new T3.ConeGeometry(.075, .2, 8), new T3.MeshBasicMaterial({ color: '#ff7a1a' })); beak.rotation.x = PI / 2; beak.position.set(0, -.02, .27); b.h.add(beak); b.g.rotation.order = 'YXZ'; b.g.visible = false; scene.add(b.g); flock.push(b); }
+  for (let i = 0; i < 5; i++) { const b = PERS.chick('lundi'); b.g.rotation.order = 'YXZ'; b.g.visible = false; scene.add(b.g); flock.push(b); }
   for (let i = 0; i < 5; i++) { const b = PERS.chick(); b.g.rotation.order = 'YXZ'; b.g.visible = false; scene.add(b.g); hinar.push(b); } // „Sleppa öllum“: hinar pysjurnar í kassanum
   fan = new T3.Mesh(new T3.BufferGeometry(), paint('#7ed957', .62)); fan.rotation.x = -PI / 2; fan.renderOrder = 8;
   const w = new T3.Group(); w.add(fan); fan.userData.turn = w;

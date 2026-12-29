@@ -22,7 +22,7 @@ MINNI.efni = g => { const me = g.me, F = me.fyrst || {}, H = me.herbs || {}, P =
   if (me.saved > 0) mi('pysja', 'Fyrsta pysjan', 'pysja', 'Þú slepptir henni og hún flaug út á haf.', (me.minn || {}).pysja || S.pysja);
   if ((me.hellar || {}).paska > 1) mi('hellir', 'Páskahellir', 'hellir', 'Krítarteikningin á veggnum sagði hvar jörðin er heit.', S.hellir, 1);
   if (me.hraun || (me.rug || {}).upp) mi('rug', 'Brauð úr eldfjalli', 'rugbraud', 'Jörðin bakaði það og Amma Bobba fékk fyrstu sneiðina. Ýttu til að sjá uppskriftina.', S.rug);
-  if (me.mork > 0) mi('bolti', 'Á Hásteinsvelli', 'bolti', `Mörk: ${me.mork}${g.VITI ? `. Unnar vítakeppnir: ${g.VITI}` : ''}`, S.bolti);
+  if (me.mork > 0) mi('bolti', 'Á æfingavellinum', 'bolti', `Mörk: ${me.mork}${g.VITI ? `. Unnar vítakeppnir: ${g.VITI}` : ''}`, S.bolti);
   if (tur.n > 0) mi('tur', 'Á sjó með Auðunni', 'thorskur', 'Þið funduð fuglinn og fiskurinn var þar.', S.tur);
   if (Object.keys(me.hestar || {}).length) mi('hestur', 'Hesturinn minn', 'hestur', 'Hann fékk brauð og þið urðuð vinir.', S.hestur);
   if (me.lopa) mi('peysa', 'Peysan úr ullinni', 'kind', 'Kindin gaf ullina og Amma Bobba prjónaði.', S.peysa);

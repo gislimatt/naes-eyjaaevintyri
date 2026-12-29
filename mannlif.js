@@ -317,7 +317,7 @@ const drawBil = b => { b.o.visible = b.virkur; if (!b.virkur) return; be.set(0, 
 
 /* ---------- Tengingar við leikinn ---------- */
 const VIRKT = new Set(['play', 'talk', 'hlutur', 'throw', 'fish']);
-MANNLIF.init = L => { G = L; smidaNet(); finnaBletti(); smidaLjos(); smidaSlaedu(); };
+MANNLIF.init = L => { G = MANNLIF.L = L; smidaNet(); finnaBletti(); smidaLjos(); smidaSlaedu(); };
 /* Bílarnir eru sóttir í smahlutir.js þegar allt er byggt */
 const saekjaBila = () => { for (let i = 0; i < 2; i++) { const o = new T3.InstancedMesh(UTLIT.bill.net(0, true), UTLIT.bill.efni(), 1); o.setColorAt(0, new T3.Color('#fff')); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.visible = false; G.scene.add(o); BILAR.push({ o, virkur: false }); } };
 MANNLIF.upd = dt => { if (!MANNLIF.a || !G.me || !['play', 'talk'].includes(G.mode)) return; if (!BILAR.length) saekjaBila(); gd = max(UTLIT.minnst, G.gaedi()); bidsmid -= dt; const t = G.time; if (tidSidast !== null && abs(t - tidSidast) > .02) { faela(); for (const b of BILAR) { b.virkur = false; b.o.visible = false; } fyrstu = 3; } tidSidast = t; if (tal && G.mode === 'play') { tal.snua = 1.5; tal = null; }
@@ -335,5 +335,5 @@ MANNLIF.draw = dt => { forsmida(dt); const a = !!G.me && VIRKT.has(G.mode) && MA
 /* Spjalla við þann sem er næstur, ef ekkert annað er að gera */
 const naestur = MANNLIF.naestur = () => { const P = G.pl.p; if (!MANNLIF.a || G.pl.ride || G.pl.hest || G.pl.swim || G.pl.climb) return null; let b = null, bd = 2.7; for (const a of M) { const d = hypot(a.x - P.x, a.z - P.z); if (d < bd && abs(a.y - P.y) < 1.8 && a.st !== 'na') { bd = d; b = a; } } return b; };
 MANNLIF.adgerd = () => { const b = naestur(); return b && ['Spjalla', () => spjalla(b)]; };
-Object.assign(MANNLIF, { a: 1, FOLK, SMIDI, TOL, NET, greitt, faerir, hlidar, osynilegt, spjalla, faela, nyr, smida, burt, nyrBill, updBil, lifandi, BLETTIR, stadur, nott, set fyrstu(v) { fyrstu = v; }, set spawnT(v) { spawnT = v; } });
+Object.assign(MANNLIF, { a: 1, fot: { fullordin, skalmar, jakki }, FOLK, SMIDI, TOL, NET, greitt, faerir, hlidar, osynilegt, spjalla, faela, nyr, smida, burt, nyrBill, updBil, lifandi, BLETTIR, stadur, nott, set fyrstu(v) { fyrstu = v; }, set spawnT(v) { spawnT = v; } });
 }

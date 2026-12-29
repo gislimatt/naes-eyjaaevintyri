@@ -709,7 +709,7 @@ const cats = [];
 const KISA = .52; // kettirnir eru minni en hundurinn (Gísli 28.12.)
 const addCat = i => { const [x, z] = landing(false), c = { ...PERS.cat(i), i, p: new THREE.Vector3(x, W.terrain(x, z), z), a: 0, state: 'walk', t: 0, step: 0, goal: null }; c.g.scale.setScalar(KISA); scene.add(c.g); cats.push(c); if (!isNight() && KISUBAEN()[i]) leggjast(c); };
 /* Á daginn liggja tvær kisur og sofa: önnur á gyllta bekknum við NÆS, hin við dyrnar á Sjampó. Þá má klappa þeim */
-const KISUBAEN = () => { const a = KAFLI.C(.62, .47, .02), e = KAFLI.C(1.62, .47, .02), h = atan2(e[0] - a[0], e[2] - a[2]), x = HURD.x + 1.25, z = HURD.z - .95; return [[...a, h], [x, W.terrain(x, z) + W.lyft(x, z, W.terrain(x, z)), z, PI / 2]]; };
+const KISUBAEN = () => { const a = KAFLI.C(.12, .47, .02), e = KAFLI.C(1.12, .47, .02), h = atan2(e[0] - a[0], e[2] - a[2]), x = HURD.x + 1.25, z = HURD.z - .95; return [[...a, h], [x, W.terrain(x, z) + W.lyft(x, z, W.terrain(x, z)), z, PI / 2]]; };
 const leggjast = c => { const [x, y, z, a] = KISUBAEN()[c.i]; c.p.set(x, y, z); c.a = a; c.state = 'hvild'; c.t = 0; c.goal = null; };
 const kisaSest = (x, z) => KALL.sest(x, z) && hypot(x - pl.p.x, z - pl.p.z) < 90;
 const dropCats = () => { for (const c of cats) { scene.remove(c.g); c.g.traverse(o => o.geometry && o.geometry.dispose()); } cats.length = 0; };
@@ -805,7 +805,7 @@ const movePlayer = dt => { if (mode === 'tur') return updTur(dt); if (mode === '
 const goHome = () => { afBaki(true); pl.climb = null; pl.p.set(HOME.x, W.ground(HOME.x, HOME.z) + .1, HOME.z); pl.vy = 0; pl.on = true; pl.swim = false; pl.a = HOME.a; view.yaw = HOME.a + PI; pl.ride = false; if (atv.g) parkHome(); }; // á móti NÆS svo húsið sé það fyrsta sem sést
 
 /* ---------- Fjórhjólið ---------- */
-const atv = { g: null, x: 0, y: 0, z: 0, a: 0, v: 0, vy: 0, on: true, steer: 0, spin: 0, puff: 0 }, PARK = { x: -90.2, z: -103.9, a: 1.42 }; // við dyrnar á NÆS;
+const atv = { g: null, x: 0, y: 0, z: 0, a: 0, v: 0, vy: 0, on: true, steer: 0, spin: 0, puff: 0 }, PARK = { x: -91.7, z: -104.8, a: 1.42 }; // við dyrnar á NÆS;
 const ROADSET = new Set(), rk = (x, z) => Math.round(x / 3) * 4096 + Math.round(z / 3);
 for (const r of W.ROADS) for (let i = 0; i < r.length - 1; i++) { const [a, b] = r[i], [c, d] = r[i + 1], l = hypot(c - a, d - b); for (let t = 0; t <= l; t += 1.5) for (const [u, v] of [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]]) ROADSET.add(rk(a + (c - a) * t / l + u, b + (d - b) * t / l + v)); }
 const parkAt = (x, z, a) => { atv.x = x; atv.z = z; atv.a = a; atv.v = atv.vy = 0; atv.on = true; atv.y = W.ground(x, z); };
@@ -880,7 +880,7 @@ const setjaAndlit = (s, n) => { const c = $(s), g = c.querySelector(':scope > .a
 /* „Hafa allan texta ekki of langan“ (Gísli): langur texti skiptist á síður við punkt, mest tvær stuttar setningar á hverri. Þýðingin er sótt fyrst svo enskan skiptist eins */
 const sidur = (s, mest = 78) => { s = ENSKA.t(s); if (s.length <= mest) return [s]; const S = s.match(/[^.!?…]+[.!?…]+["“”]?\s*|[^.!?…]+$/g) || [s], U = []; for (const q of S) { const n = U.length - 1; if (n >= 0 && (U[n] + q).trim().length <= mest) U[n] += q; else if (n >= 0 && /\d\.\s*$/.test(U[n]) && !/^[A-ZÁÐÉÍÓÚÝÞÆÖ]/.test(q)) U[n] += q; else U.push(q); } return U.map(q => q.trim()).filter(Boolean); };
 let talkHver = ''; const talk = (lines, end, hver = 'Pysjuvaktin') => { mode = 'talk'; talkHver = hver; $('#talk b').textContent = hver; setjaAndlit('#talk .card', hver); talkQ = lines.flatMap(l => Array.isArray(l) ? sidur(l[1]).map(q => [l[0], q, ...l.slice(2)]) : l ? sidur(l) : []); talkEnd = end; show('#talk'); nextTalk(); };
-const nextTalk = () => { const l = talkQ.shift(); if (!l) { show('#talk', false); mode = 'play'; if (talkEnd) talkEnd(); if (mode === 'play' && talkHver !== 'Pysjuvaktin' && latT < .3) lat('veifa'); return; } if (Array.isArray(l)) { $('#talk b').textContent = l[0]; setjaAndlit('#talk .card', l[0]); $('#talk p').textContent = l[1]; talkHver = l[2] || talkHver; if (l[3]) lat(l[3]); return; } if ($('#talk b').textContent !== talkHver) { $('#talk b').textContent = talkHver; setjaAndlit('#talk .card', talkHver); } $('#talk p').textContent = l; };
+const nextTalk = () => { const l = talkQ.shift(); KRIT.lina(typeof l === 'string' ? l : null); if (!l) { show('#talk', false); mode = 'play'; if (talkEnd) talkEnd(); if (mode === 'play' && talkHver !== 'Pysjuvaktin' && latT < .3) lat('veifa'); return; } if (Array.isArray(l)) { $('#talk b').textContent = l[0]; setjaAndlit('#talk .card', l[0]); $('#talk p').textContent = l[1]; talkHver = l[2] || talkHver; if (l[3]) lat(l[3]); return; } if ($('#talk b').textContent !== talkHver) { $('#talk b').textContent = talkHver; setjaAndlit('#talk .card', talkHver); } $('#talk p').textContent = l; };
 $('#talk .btn').onclick = () => nextTalk(); $('#hlutur .btn').onclick = () => lokaHlut();
 
 /* ---------- Fyrsta sinn: hetjan heldur nýjum hlut á lofti, með mynd, skýringu og óljósri vísbendingu ----------

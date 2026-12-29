@@ -49,9 +49,11 @@ const DAGUR = [
 const ca = C(0), cb = C(0), litir = t => { let i = 0; while (i < DAGUR.length - 2 && t > DAGUR[i + 1][0]) i++; const [a, A] = DAGUR[i], [b, B] = DAGUR[i + 1]; let k = max(0, min(1, (t - a) / (b - a))); k = k * k * (3 - 2 * k); const o = {}; for (const n in A) o[n] = typeof A[n] === 'number' ? A[n] + (B[n] - A[n]) * k : ca.set(A[n]).lerp(cb.set(B[n]), k).clone(); return o; };
 
 /* ---------- Jörðin ---------- */
-const jordEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors: true }); m.onBeforeCompile = s => { Object.assign(s.uniforms, { T: U.T, gmap: U.gmap, camP: U.camP, langt: UTLIT.langt, hlo: U.low, hmi: U.mid, fjv: U.fjv, letta: U.letta });
+UTLIT.kofi = { value: new THREE.Vector4(0, 0, 0, 999) };
+const jordEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors: true }); m.onBeforeCompile = s => { Object.assign(s.uniforms, { T: U.T, gmap: U.gmap, camP: U.camP, langt: UTLIT.langt, hlo: U.low, hmi: U.mid, fjv: U.fjv, letta: U.letta, kofi: UTLIT.kofi });
   s.vertexShader = 'varying vec3 vW,vN2;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;vN2=normal;');
-  s.fragmentShader = 'varying vec3 vW,vN2;uniform float T,langt;uniform vec3 camP,hlo,hmi;uniform float fjv;float flodl(vec2 p){return fjv*1.25*smoothstep(215.,125.,length(p-vec2(0.,1535.)));}uniform sampler2D gmap;\n' + NOISE + LAND + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  s.fragmentShader = 'varying vec3 vW,vN2;uniform vec4 kofi;uniform float T,langt;uniform vec3 camP,hlo,hmi;uniform float fjv;float flodl(vec2 p){return fjv*1.25*smoothstep(215.,125.,length(p-vec2(0.,1535.)));}uniform sampler2D gmap;\n' + NOISE + LAND + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+ {vec2 kq=vW.xz-kofi.xy;vec2 kr=abs(vec2(kq.x*cos(kofi.z)-kq.y*sin(kofi.z),kq.x*sin(kofi.z)+kq.y*cos(kofi.z)));if(kr.x<3.78&&kr.y<2.38&&vW.y>kofi.w)discard;} // brekkan gengur ekki inn í lundakofann
  {vec3 c=diffuseColor.rgb;vec3 N=normalize(vN2);float up=N.y,dn=length(camP-vW);float nk=1.-smoothstep(30.,140.,dn),mk=1.-smoothstep(160.,900.,dn);
  float green=smoothstep(.02,.12,c.g-c.r),redd=smoothstep(.14,.30,c.r-c.g);
  float mid=vn(vW.xz*.33),fine=vn(vW.xz*2.7)*.6+vn(vW.xz*7.1)*.4;

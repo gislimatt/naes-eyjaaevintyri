@@ -1219,6 +1219,13 @@ let umEnd = null; const openUm = (end, fyrst) => { umEnd = end; const b = $('#um
   else b.append(el('p', '', 'Leikur fyrir krakka sem gerist á Heimaey í Vestmannaeyjum. Hér má fara hvert sem er.'), el('h3', '', 'Svona er stýrt'), el('p', '', touch ? 'Vinstri þumall labbar, laust til að læðast. Dragðu hægra megin til að horfa.' : 'Örvar eða WASD: labba. Shift: læðast. Bilslá: hoppa. E: gera það sem stendur á appelsínugula takkanum. Tveir fingur á snertifletinum, Z og X eða músin: horfa í kringum þig.'), el('h3', '', 'Fyrir foreldra'), el('p', '', 'Einn sólarhringur er tólf mínútur og leikurinn vistast sjálfur. Hér er ekkert spjall og ekkert til sölu.')); show('#um'); $('#um .card').scrollTop = 0; };
 $('#um .btn').onclick = () => { show('#um', false); try { localStorage.setItem('eyjaaevintyrid-um', '1'); } catch (e) { /* engin vistun */ } if (umEnd) umEnd(); umEnd = null; synaNytt(); };
 $('#umtakki').onclick = () => openUm();
+{ // Android: Chrome og Samsung bjóða uppsetningu; takkinn fer beint í alvöru app, ekki flýtileið
+  let bod = null; const t = $('#setjaupp');
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); bod = e; t.hidden = false; });
+  addEventListener('appinstalled', () => { bod = null; t.hidden = true; });
+  if (/Android/.test(navigator.userAgent) && $('link[rel=manifest]') && !matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches) t.hidden = false; // annars létta síðan: leikurinn sjálfur getur verið of þungur fyrir Chrome á meðan
+  t.onclick = () => { if (!bod) { location.href = 'app.html'; return; } const b = bod; bod = null; t.hidden = true; b.prompt(); };
+}
 /* „Nýtt í leiknum“ (frettir.js): einu sinni eftir hverja útgáfu þegar haldið er áfram með leik, aldrei í fyrsta leiknum. Líka í stillingunum */
 const synaFrettir = (L = FRETTIR.stutt(FRETTIR.L)) => { if (mode !== 'play' || !L.length) return; mode = 'panel'; letGo(); FRETTIR.teikna($('#frettir .efni'), L, ICON); FRETTIR.merkja(); show('#frettir'); $('#frettir .efni').scrollTop = 0; };
 const lokaFrettum = () => { if ($('#frettir').hidden) return; show('#frettir', false); mode = 'play'; }; $('#frettir .btn').onclick = lokaFrettum;

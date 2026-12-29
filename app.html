@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="is"><head><meta charset="utf-8"><title>Hvíta pysjan: setja upp</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="leikur.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="ikon/lundi-android-192.png"><meta name="theme-color" content="#0f6f8f"><meta name="robots" content="noindex">
+<style>body{margin:0;min-height:100vh;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;background:#f9f4e8;color:#1d2126;font:500 20px/1.35 system-ui,sans-serif}img{width:150px;height:150px;border-radius:34px}h1{font-size:32px;line-height:1.1;margin:0}p{margin:0;max-width:440px}button,a{font:800 22px system-ui,sans-serif;color:#1d1006;background:#ff6b1a;border:0;border-radius:16px;padding:16px 30px;text-decoration:none;box-shadow:0 5px 0 #c9470a}a{font-size:18px;padding:12px 24px;background:#dcebf0;box-shadow:0 5px 0 #aac3cc}[hidden]{display:none}</style></head>
+<body><img src="ikon/lundi-android-192.png" alt=""><h1>Hvíta pysjan</h1><p id="t">Augnablik…</p><button id="b" hidden>Setja upp</button><a href="./">Opna leikinn</a>
+<script>
+const t = document.getElementById('t'), b = document.getElementById('b'), app = matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches; let e0 = null, buid = false;
+if (app || /iPhone|iPad/.test(navigator.userAgent)) location.replace('./');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('thjonn.js').catch(() => {});
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); e0 = e; b.hidden = false; t.textContent = 'Settu leikinn upp eins og hvert annað app.'; });
+addEventListener('appinstalled', () => { buid = true; b.hidden = true; t.textContent = 'Komið! Opnaðu leikinn á heimaskjánum.'; });
+b.onclick = () => { const e = e0; e0 = null; b.hidden = true; t.textContent = 'Bíddu aðeins, íkonið kemur á heimaskjáinn.'; e.prompt(); e.userChoice.then(v => { if (v.outcome !== 'accepted' && !buid) t.textContent = 'Hætt við. Opnaðu síðuna aftur til að reyna.'; }); };
+setTimeout(() => { if (!e0 && !buid) t.textContent = 'Ýttu á ⋮ efst í Chrome, svo á „Install and create shortcut“ og veldu „Install“.'; }, 6000);
+</script></body></html>

@@ -1,0 +1,3 @@
+addEventListener('install', () => skipWaiting());
+addEventListener('activate', e => e.waitUntil(clients.claim()));
+addEventListener('fetch', e => { if (e.request.mode === 'navigate') e.respondWith(fetch(e.request).catch(() => new Response('<!DOCTYPE html><html lang="is"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Hvíta pysjan</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;text-align:center;background:#f9f4e8;font:700 22px sans-serif;color:#1d2126"><p>Leikurinn þarf nettengingu.</p><button style="font:inherit;padding:12px 24px;border:0;border-radius:16px;background:#ff6b1a" onclick="location.reload()">Reyna aftur</button>', { headers: { 'content-type': 'text/html; charset=utf-8' } }))); });

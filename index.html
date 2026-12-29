@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sögur úr Eyjum: Hvíta pysjan</title>
-<meta name="utgafa" content="100">
+<meta name="utgafa" content="101">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="Ævintýraleikur fyrir krakka í Vestmannaeyjum. Bjargaðu lundapysjum, dorgaðu, tíndu jurtir og eldaðu með Gísla Matt á NÆS.">
 <meta property="og:type" content="website"><meta property="og:title" content="Sögur úr Eyjum: Hvíta pysjan"><meta property="og:description" content="Ævintýraleikur fyrir krakka í Vestmannaeyjum. Bjargaðu lundapysjum, dorgaðu, tíndu jurtir og eldaðu með Gísla Matt á NÆS."><meta property="og:url" content="https://gislimatt.github.io/naes-eyjaaevintyri/"><meta property="og:image" content="https://gislimatt.github.io/naes-eyjaaevintyri/deilimynd.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="is_IS"><meta name="twitter:card" content="summary_large_image">
@@ -58,6 +58,7 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
     <button class="ham" id="hamSaga"><img src="bok/ikon79.webp" alt=""><span><i>Sagan</i><b>Ævintýri í Vestmannaeyjum</b><small>Leystu ráðgátuna um hvítu pysjuna. Kafli 1 er tilbúinn.</small></span></button>
     <button class="ham" id="hamEyjar"><img src="bok/i_atv.webp" alt=""><span><i>Frjáls leikur</i><b>Leika í Eyjum</b><small>Engin saga, bara eyjan. Gerðu það sem þú vilt.</small></span></button>
   </div>
+  <button class="btn alt" id="setjaupp" hidden>Setja upp sem app</button>
   <div id="slotsv" hidden><div id="slots" hidden></div><p id="hamTexti"></p><button class="btn alt" id="hamBak">Til baka</button><button id="radaLeikjum" hidden>Vistaðir leikir</button></div>
   <div id="leikir" hidden><p id="leikjaord" role="status"></p><div id="leikjalisti"></div><button class="btn alt" id="leikirBak">Til baka</button></div>
 </section>
@@ -66,6 +67,7 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
 .ham{background:#f9f4e8;border-radius:24px;padding:14px;min-height:132px;display:flex;align-items:center;gap:14px;text-align:left;box-shadow:0 6px 0 #1d212633}.ham img{width:104px;height:104px;flex:none;object-fit:contain;border-radius:16px;mix-blend-mode:multiply}.ham span{display:grid;justify-items:start;gap:5px;min-width:0}.ham i{font-style:normal;font-size:14px;font-weight:800;line-height:1;color:#fff;background:#1f7f9e;border-radius:9px;padding:4px 10px 5px}.ham b{font-size:23px;line-height:1.08}.ham small{font-size:16px;line-height:1.25;color:#46545a}.ham:active{transform:translateY(3px)}
 #hamEyjar i{background:var(--beak);color:#1d1006}
 @media(max-width:560px){#hamir{grid-template-columns:1fr}.ham{min-height:124px}}@media(max-width:400px){.ham{padding:12px;gap:11px}.ham img{width:78px;height:78px}.ham b{font-size:min(21px,5.9vw)}.ham small{font-size:15px}}@media(max-height:480px){#title h1{font-size:min(48px,7vw)}.ham{min-height:84px;padding:9px;gap:10px}.ham img{width:70px;height:70px}.ham b{font-size:18px}.ham small{font-size:14px}.ham i{font-size:12px}#title{overflow-y:auto}}
+#setjaupp{min-height:46px;font-size:17px;padding:4px 22px;margin-top:12px}#hamir[hidden]~#setjaupp{display:none}
 #umtakki{position:absolute;left:calc(14px + var(--sl));top:calc(14px + var(--st));min-height:46px;font-size:17px;padding:4px 18px}
 @media(max-width:700px){#title h1{margin-top:62px}}
 #frettir{align-items:center;justify-content:center;z-index:30;background:#0f6f8f66}#frettir .card{width:min(560px,100%);max-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0;overflow:hidden}#frettir h2{padding:18px 22px 8px}#frettir .efni{overflow-y:auto;touch-action:pan-y;padding:0 22px 6px}#frettir .btn{margin:12px 22px 20px}.frettir{grid-template-columns:1fr}.umlisti.frettir>div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 14px;align-items:center;padding:7px 0}.umlisti.frettir>div>img{width:62px;height:62px}.frettir p{margin:0;font-size:19px;line-height:1.25;font-weight:500}.frettir img{object-fit:contain}.frettir img[src^=bok]{mix-blend-mode:multiply}.umlisti.frettir b{display:inline-block;font-size:15px;color:#fff;background:#1f7f9e;border-radius:9px;padding:2px 9px 3px;margin-bottom:4px}.umlisti.frettir b.l{background:#4c7a35}@media(max-height:480px){#frettir h2{padding-top:12px;font-size:23px}#frettir .btn{margin:8px 22px 14px;min-height:48px;padding:5px}}
@@ -253,74 +255,75 @@ body:has(#talk:not([hidden])) :is(#toast,#place){visibility:hidden}#place{left:0
 <section class="over" id="bok" hidden></section>
 <section class="over" id="panel" hidden><div class="card"><header><h2></h2><button class="btn alt" id="close">Loka</button></header><div id="pbody"></div></div></section>
 
-<script src="three.min.js?v=102"></script>
-<script src="eyjar.js?v=102"></script>
-<script src="fjara.js?v=102"></script>
-<script src="klettur.js?v=102"></script>
-<script src="fjoll.js?v=102"></script>
-<script src="uteyjar.js?v=102"></script>
-<script src="baer.js?v=102"></script>
-<script src="skans.js?v=102"></script>
-<script src="kirkja.js?v=102"></script>
-<script src="stakko.js?v=102"></script>
-<script src="radhus.js?v=102"></script>
-<script src="safnahus.js?v=102"></script>
-<script src="lupinur.js?v=102"></script>
-<script src="dalur.js?v=102"></script>
-<script src="fillinn.js?v=102"></script>
-<script src="bryggjan.js?v=102"></script>
-<script src="hus.js?v=102"></script>
-<script src="naes.js?v=102"></script>
-<script src="naeshus.js?v=102"></script>
-<script src="batur.js?v=102"></script>
-<script src="world.js?v=102"></script>
-<script src="stil.js?v=102"></script>
-<script src="personur.js?v=102"></script>
-<script src="pysja.js?v=102"></script>
-<script src="krakki.js?v=102"></script>
-<script src="hetja.js?v=102"></script>
-<script src="hestar.js?v=102"></script>
-<script src="rugbraud.js?v=102"></script>
-<script src="sjomadur.js?v=102"></script>
-<script src="gisli.js?v=102"></script><script src="sprangmeistari.js?v=102"></script><script src="pysjuvordur.js?v=102"></script><script src="blomakona.js?v=102"></script><script src="sjampo.js?v=102"></script>
-<script src="fyrsta.js?v=102"></script>
-<script src="midin.js?v=102"></script>
-<script src="tonlist.js?v=102"></script>
-<script src="dorg.js?v=102"></script>
-<script src="spranga.js?v=102"></script>
-<script src="flug.js?v=102"></script>
-<script src="bolti.js?v=102"></script>
-<script src="athvarf.js?v=102"></script>
-<script src="andlit.js?v=102"></script>
-<script src="hellir.js?v=102"></script>
-<script src="utlit.js?v=102"></script>
-<script src="smahlutir.js?v=102"></script>
-<script src="fjorur.js?v=102"></script>
-<script src="strond.js?v=102"></script>
-<script src="minningar.js?v=102"></script>
-<script src="frettir.js?v=102"></script>
-<script src="hundur.js?v=102"></script><script src="felagi.js?v=102"></script>
-<script src="mannlif.js?v=102"></script>
-<script src="fotbolti.js?v=102"></script>
-<script src="myndir.js?v=102"></script>
-<script src="eyjakort.js?v=102"></script>
-<script src="litlakort.js?v=102"></script>
-<script src="tjald.js?v=102"></script>
-<script src="tjaldur.js?v=102"></script>
-<script src="lundar.js?v=102"></script>
-<script src="krit.js?v=102"></script>
-<script src="lundakofi.js?v=102"></script>
-<script src="sild.js?v=102"></script>
-<script src="opnun1.js?v=102"></script>
-<script src="eyjuflug.js?v=102"></script>
-<script src="kafli1.js?v=102"></script>
-<script src="lokin1.js?v=102"></script>
-<script src="karid.js?v=102"></script>
-<script src="atvik.js?v=102"></script>
-<script src="lettir.js?v=102"></script>
-<script src="kall.js?v=102"></script>
-<script src="skjar.js?v=102"></script>
-<script src="game.js?v=102"></script>
-<script src="enska.js?v=102"></script>
+<script src="three.min.js?v=103"></script>
+<script src="eyjar.js?v=103"></script>
+<script src="fjara.js?v=103"></script>
+<script src="klettur.js?v=103"></script>
+<script src="fjoll.js?v=103"></script>
+<script src="uteyjar.js?v=103"></script>
+<script src="baer.js?v=103"></script>
+<script src="skans.js?v=103"></script>
+<script src="kirkja.js?v=103"></script>
+<script src="stakko.js?v=103"></script>
+<script src="radhus.js?v=103"></script>
+<script src="safnahus.js?v=103"></script>
+<script src="lupinur.js?v=103"></script>
+<script src="dalur.js?v=103"></script>
+<script src="fillinn.js?v=103"></script>
+<script src="bryggjan.js?v=103"></script>
+<script src="hus.js?v=103"></script>
+<script src="naes.js?v=103"></script>
+<script src="naeshus.js?v=103"></script>
+<script src="batur.js?v=103"></script>
+<script src="world.js?v=103"></script>
+<script src="stil.js?v=103"></script>
+<script src="personur.js?v=103"></script>
+<script src="pysja.js?v=103"></script>
+<script src="krakki.js?v=103"></script>
+<script src="hetja.js?v=103"></script>
+<script src="hestar.js?v=103"></script>
+<script src="rugbraud.js?v=103"></script>
+<script src="sjomadur.js?v=103"></script>
+<script src="gisli.js?v=103"></script><script src="sprangmeistari.js?v=103"></script><script src="pysjuvordur.js?v=103"></script><script src="blomakona.js?v=103"></script><script src="sjampo.js?v=103"></script>
+<script src="fyrsta.js?v=103"></script>
+<script src="midin.js?v=103"></script>
+<script src="tonlist.js?v=103"></script>
+<script src="dorg.js?v=103"></script>
+<script src="spranga.js?v=103"></script>
+<script src="flug.js?v=103"></script>
+<script src="bolti.js?v=103"></script>
+<script src="athvarf.js?v=103"></script>
+<script src="andlit.js?v=103"></script>
+<script src="hellir.js?v=103"></script>
+<script src="utlit.js?v=103"></script>
+<script src="smahlutir.js?v=103"></script>
+<script src="fjorur.js?v=103"></script>
+<script src="strond.js?v=103"></script>
+<script src="minningar.js?v=103"></script>
+<script src="frettir.js?v=103"></script>
+<script src="hundur.js?v=103"></script><script src="felagi.js?v=103"></script>
+<script src="mannlif.js?v=103"></script>
+<script src="fotbolti.js?v=103"></script>
+<script src="myndir.js?v=103"></script>
+<script src="eyjakort.js?v=103"></script>
+<script src="litlakort.js?v=103"></script>
+<script src="tjald.js?v=103"></script>
+<script src="tjaldur.js?v=103"></script>
+<script src="lundar.js?v=103"></script>
+<script src="krit.js?v=103"></script>
+<script src="lundakofi.js?v=103"></script>
+<script src="sild.js?v=103"></script>
+<script src="opnun1.js?v=103"></script>
+<script src="eyjuflug.js?v=103"></script>
+<script src="kafli1.js?v=103"></script>
+<script src="lokin1.js?v=103"></script>
+<script src="karid.js?v=103"></script>
+<script src="atvik.js?v=103"></script>
+<script src="lettir.js?v=103"></script>
+<script src="kall.js?v=103"></script>
+<script src="skjar.js?v=103"></script>
+<script src="game.js?v=103"></script>
+<script src="enska.js?v=103"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('thjonn.js').catch(() => {});</script>
 </body>
 </html>

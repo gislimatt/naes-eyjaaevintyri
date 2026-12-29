@@ -375,5 +375,5 @@ const naestur = MANNLIF.naestur = () => { const P = G.pl.p; if (!MANNLIF.a || G.
 MANNLIF.adgerd = () => { const b = naestur(); return b && ['Spjalla', () => spjalla(b)]; };
 /* Fólkið sem hetjan rekst á: gangandi víkja um hálft skref, hin standa kyrr */
 MANNLIF.likamar = (L, p) => { for (const a of M) if (abs(a.y - p.y) < 1.3 && hypot(a.x - p.x, a.z - p.z) < 4) L.push([a.x, a.z, .30, fastur(a) ? null : (x, z) => { if (greitt(a.x + x, a.z + z)) { a.x += x; a.z += z; return 1; } }]); if (typeof KAFLI !== 'undefined') for (const n in KAFLI.F) { const o = KAFLI.F[n]; if (o.on && hypot(o.x - p.x, o.z - p.z) < 4) L.push([o.x, o.z, .30, null]); } };
-Object.assign(MANNLIF, { a: 1, fyrirBil, vidStaur, fot: { fullordin, skalmar, jakki }, FOLK, SMIDI, TOL, NET, greitt, faerir, hlidar, osynilegt, spjalla, faela, nyr, smida, burt, nyrBill, updBil, lifandi, BLETTIR, stadur, nott, set fyrstu(v) { fyrstu = v; }, set spawnT(v) { spawnT = v; } });
+Object.assign(MANNLIF, { a: 1, fyrirBil, vidStaur, fot: { fullordin, skalmar, jakki }, FOLK, SMIDI, TOL, NET, greitt, faerir, hlidar, osynilegt, spjalla, faela, nyr, smida, smidast, burt, nyrBill, updBil, lifandi, BLETTIR, stadur, nott, set fyrstu(v) { fyrstu = v; }, set spawnT(v) { spawnT = v; } });
 }

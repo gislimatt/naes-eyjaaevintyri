@@ -11,14 +11,15 @@ let G = null; const init0 = KAFLI.init; KAFLI.init = g => { G = g; init0(g); };
 /* ---------- Leiðin: alvöru götur, ofan úr byggðinni og niður á bryggju ---------- */
 const PUNKTAR = [[-98.9, 129], [-102, 111.8], [-112.3, 54.5], [-111.6, 46], [-109.2, 34.8], [-96.8, 12.9], [-88.1, -1.4], [-60.8, -47.3], [-44.5, -75.1], [-39.8, -82.6], [-37.8, -88.3], [-35.7, -105.5], [-34.0, -127], [-36.2, -141], [-40.2, -152], [-42.4, -160.2]];
 const REK = .85, HALF = .95; // hve langt út fyrir götuna má fara og hálf breidd karsins með bili
-let L = null; const leid = () => { if (L) return L; let P = []; const rada = (A, b) => { const R = [A[0].slice()]; let e = b, k = 1, p = A[0]; while (k < A.length) { const q = A[k], d = hypot(q[0] - p[0], q[1] - p[1]); if (d < e) { e -= d; p = q; k++; } else { p = [p[0] + (q[0] - p[0]) * e / d, p[1] + (q[1] - p[1]) * e / d]; R.push(p.slice()); e = b; } } return R; };
+let L = null; const leid = () => { if (!L) for (const _ of leidast()); return L; };
+function* leidast() { let P = []; const rada = (A, b) => { const R = [A[0].slice()]; let e = b, k = 1, p = A[0]; while (k < A.length) { const q = A[k], d = hypot(q[0] - p[0], q[1] - p[1]); if (d < e) { e -= d; p = q; k++; } else { p = [p[0] + (q[0] - p[0]) * e / d, p[1] + (q[1] - p[1]) * e / d]; R.push(p.slice()); e = b; } } return R; };
   P = rada(PUNKTAR, 1); for (let n = 0; n < 34; n++) P = P.map((p, i) => i && i < P.length - 1 ? [(P[i - 1][0] + p[0] * 2 + P[i + 1][0]) / 4, (P[i - 1][1] + p[1] * 2 + P[i + 1][1]) / 4] : p); P = rada(P, 1);
   const n = P.length, D = P.map((_, i) => { const a = P[max(0, i - 1)], b = P[min(n - 1, i + 1)], l = hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; });
   const autt = (x, z) => { const g = W.terrain(x, z); if (W.near(x, z).some(s => s.top > max(g, 2.7) + .45 && W.inside(s, x, z, HALF))) return false; if (W.ground(x, z) < 1.5) return false; for (const c of W.CARS) if (hypot(c[0] - x, c[1] - z) < 1.55 + HALF) return false; for (const l of W.LAMPS) if (hypot(l[0] - x, l[1] - z) < .15 + HALF) return false; return true; };
-  const vegg = s => P.map((p, i) => { let u = 0; while (u < 1.8 + REK && autt(p[0] - D[i][1] * s * (u + .1), p[1] + D[i][0] * s * (u + .1))) u += .1; return u; });
+  const vegg = function* (s) { const U = []; for (let i = 0; i < n; i++) { const p = P[i]; let u = 0; while (u < 1.8 + REK && autt(p[0] - D[i][1] * s * (u + .1), p[1] + D[i][0] * s * (u + .1))) u += .1; U.push(u); if (i % 8 === 7) yield; } return U; };
   /* Þrengingar byrja mjúklega, svo karið þurfi aldrei að rykkjast til hliðar */
   const slett = A => { const B = A.slice(); for (let k = 1; k < n; k++) B[k] = min(B[k], B[k - 1] + .16); for (let k = n - 2; k >= 0; k--) B[k] = min(B[k], B[k + 1] + .16); return B; };
-  const h = slett(vegg(1)), v = slett(vegg(-1)); let e = n - 1; const land = i => [-.8, 0, .8].every(u => W.ground(P[i][0] - D[i][1] * u, P[i][1] + D[i][0] * u, 6) > 2); while (e > n - 30 && !land(e)) e--; return L = { P, D, h, v, n, brun: e }; };
+  const h = slett(yield* vegg(1)), v = slett(yield* vegg(-1)); let e = n - 1; const land = i => [-.8, 0, .8].every(u => W.ground(P[i][0] - D[i][1] * u, P[i][1] + D[i][0] * u, 6) > 2); while (e > n - 30 && !land(e)) e--; L = { P, D, h, v, n, brun: e }; }
 const a_leid = (s, u = 0) => { const R = leid(), q = clamp(s, 0, R.n - 1.001), i = floor(q), f = q - i, A = R.P[i], B = R.P[i + 1], C = R.D[i], E = R.D[i + 1], dx = lerp(C[0], E[0], f), dz = lerp(C[1], E[1], f), l = hypot(dx, dz) || 1; return { x: lerp(A[0], B[0], f) - dz / l * u, z: lerp(A[1], B[1], f) + dx / l * u, dx: dx / l, dz: dz / l, h: lerp(R.h[i], R.h[i + 1], f), v: lerp(R.v[i], R.v[i + 1], f) }; };
 const jord = (x, z) => { const y = W.ground(x, z, max(0, W.terrain(x, z)) + 3.2); return y + W.lyft(x, z, y); };
 
@@ -132,7 +133,9 @@ const lokid = () => { if (!S) return; const q = S; S = null; hljodAf(); const de
 /* Krókarnir: leikurinn er í sömu stillingu og í myndskeiði á meðan (mode 'mynd'), en karið ræður sjálft */
 const upd0 = KAFLI.upd; KAFLI.upd = dt => { upd0(dt); if (S) { upd(dt); if (S) { const k = S.kar.position; G.pl.p.set(k.x, S.y, k.z); G.pl.a = atan2(a_leid(S.s).dx, a_leid(S.s).dz); G.pl.speed = 0; } } };
 const shoot0 = KAFLI.shoot; KAFLI.shoot = dt => { if (!S) return shoot0(dt); stada(dt); skot(dt); };
-const esc0 = KAFLI.ESC; KAFLI.ESC = () => S ? lokid() : esc0(); KAFLI.karid.st = () => S; /* Undirbúið á undan, eitt í einu, svo ferðin byrji án hiks */ KAFLI.karid.hita = i => { if (i === 0) leid(); else { const q = [...new Set(ATRIDI.map(a => a[0]))].filter(q => MANNLIF.FOLK.some(v => v.id === q))[i - 1]; if (q) manneskja(q); } }; KAFLI.karid.leid = leid; KAFLI.karid.stadur = a_leid; KAFLI.karid.bremsa = () => bremsa();
+const esc0 = KAFLI.ESC; KAFLI.ESC = () => S ? lokid() : esc0(); KAFLI.karid.st = () => S; /* Undirbúið á undan, einn lítill áfangi í hverju kalli, svo ferðin byrji án hiks. Satt þegar allt er tilbúið */
+let bidur = null; KAFLI.karid.undirbua = () => { if (!L) { bidur ||= leidast(); if (bidur.next().done) bidur = null; return false; } const v = MANNLIF.FOLK.find(v => ATRIDI.some(a => a[0] === v.id) && !MANNLIF.SMIDI.has(v)); if (!v) return true; if (!bidur || bidur.v !== v) { bidur = MANNLIF.smidast(v); bidur.v = v; } const r = bidur.next(); if (r.done) { MANNLIF.SMIDI.set(v, r.value); bidur = null; } return false; };
+KAFLI.karid.leid = leid; KAFLI.karid.stadur = a_leid; KAFLI.karid.bremsa = () => bremsa();
 
 /* ---------- Hvalurinn: hnúfubakur sem stekkur rétt fyrir utan Eiðið ----------
    Skrokkurinn er sveigður eftir hryggnum í hverjum ramma. Droparnir eru ein teikning, engin raunveruleg ljós */

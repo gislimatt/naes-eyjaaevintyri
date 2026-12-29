@@ -16,6 +16,8 @@ const GAEDI = [
   { stra: 15, toppur: 2, langt: 42, skuggi: 1024, msaa: 4, ao: 0 },
   { stra: 9, toppur: 2, langt: 30, skuggi: 1024, msaa: 2, ao: 0 },
 ];
+/* Allra hægustu tækin (t.d. ódýrar spjaldtölvur): einfölduð jörð, sjór og birta, engir varpaðir skuggar. Sett með UTLIT.lett úr game.js */
+const LETT_G = { stra: 7, toppur: 2, langt: 24, msaa: 0, ao: 0 }, LETT_HIM = [1024, 256, 16]; let LETT = false; const GQ = () => LETT ? LETT_G : GAEDI[gd];
 let gd = 0, scene, cam, R, U, sky, sea, gomul, blom, size = new THREE.Vector2(), rt, rtA, rtB, quad, qcam, M = {};
 const VINDUR = V(.86, 0, .51); // vindáttin, úr vestri og aðeins að norðan
 const NOISE = `
@@ -120,13 +122,34 @@ const jordEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors:
  diffuseColor.rgb=o;}`).replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
 {vec3 wn=vec3(vn(vW.xz*.21+vW.y*.17)-.5,0.,vn(vW.zx*.21+vW.y*.13+7.)-.5)+.45*vec3(vn(vW.xz*.9+vW.y*.5)-.5,0.,vn(vW.zx*.9+vW.y*.4+3.)-.5);normal=normalize(normal+(viewMatrix*vec4(wn,0.)).xyz*mix(.20,.50,smoothstep(.10,.02,vColor.g-vColor.r)*smoothstep(220.,40.,length(camP-vW)))*(1.-.6*smoothstep(600.,2500.,length(camP-vW))));}`); }; m.customProgramCacheKey = () => 'nyjord'; return m; };
 
+/* Létt jörð: sömu litir í breiðum dráttum, um 8 suðföll á punkt í stað nokkurra hundraða. gat: brekkan klippt burt inni í lundakofanum */
+const jordLett = gat => { const m = new THREE.MeshLambertMaterial({ vertexColors: true }); m.onBeforeCompile = s => { Object.assign(s.uniforms, { gmap: U.gmap, camP: U.camP, langt: UTLIT.langt, kofi: UTLIT.kofi });
+  s.vertexShader = 'varying vec3 vW,vN2;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;vN2=normal;');
+  s.fragmentShader = 'varying vec3 vW,vN2;uniform vec4 kofi;uniform float langt;uniform vec3 camP;uniform sampler2D gmap;\nfloat h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+ ${gat ? '{vec2 kq=vW.xz-kofi.xy;vec2 kr=abs(vec2(kq.x*cos(kofi.z)-kq.y*sin(kofi.z),kq.x*sin(kofi.z)+kq.y*cos(kofi.z)));if(kr.x<3.78&&kr.y<2.38&&vW.y>kofi.w)discard;}' : ''}
+ {vec3 c=diffuseColor.rgb;vec3 N=normalize(vN2);float up=N.y,dn=length(camP-vW),nk=1.-smoothstep(30.,140.,dn);
+ float green=smoothstep(.02,.12,c.g-c.r),redd=smoothstep(.14,.30,c.r-c.g);
+ float a=vn(vW.xz*.013+3.),b=vn(vW.xz*.036),k=vn(vW.xz*.17),fine=vn(vW.xz*2.9);
+ vec3 gr=mix(vec3(.270,.415,.165),vec3(.455,.560,.200),smoothstep(.18,.82,b*.75+k*.25));gr=mix(gr,vec3(.640,.630,.250),smoothstep(.46,.80,a*.55+b*.45)*.72);gr=mix(gr,vec3(.200,.350,.175),smoothstep(.46,.14,a*.7+k*.3)*.45);gr=mix(gr,vec3(.445,.520,.205),.22);
+ gr*=.94+.16*mix(.5,fine,nk);gr=mix(gr,vec3(.330,.450,.170),(1.-smoothstep(4.,22.,dn))*.5);gr*=mix(.93,1.08,smoothstep(langt*.35,langt*.95,dn));gr=mix(gr,vec3(.255,.370,.160),smoothstep(.93,.70,up)*.55);
+ vec3 o;float rock=1.-smoothstep(.61,.70,up+(k-.5)*.14);vec3 ld=c*mix(.70,1.18,smoothstep(.25,.70,k*.6+b*.4))*(.88+.24*mix(.5,fine,nk));
+ ld=mix(ld,vec3(.430,.445,.268),smoothstep(.46,.66,a*.5+k*.5+(up-.9)*.4)*.6*(1.-redd)*(1.-green)*smoothstep(3.,5.,vW.y));ld=mix(ld,vec3(.400,.210,.160)*(.85+.3*k),redd*.88);
+ o=mix(ld,gr,green);
+ if(rock>.01){float hx=mix(vW.x,vW.z+31.7,step(abs(N.z),abs(N.x))),s1=vn(vec2(hx*.16+a*3.,vW.y*.022)),s2=vn(vec2(hx*.55,vW.y*.06+hx*.23+4.)),q=s1*.62+s2*.38;
+  vec3 rk=mix(vec3(.345,.315,.325),vec3(.500,.440,.385),smoothstep(.24,.52,q));rk=mix(rk,vec3(.630,.565,.480),smoothstep(.44,.72,q));rk=mix(rk,rk*vec3(1.12,.97,.82),smoothstep(.45,.78,a)*.7);
+  if(vW.z>1900.)rk=mix(rk,rk*vec3(.50,.50,.54),smoothstep(-1010.,-985.,vW.x)*smoothstep(-745.,-770.,vW.x));
+  rk=mix(rk,vec3(.27,.34,.16),smoothstep(.40,.62,up+(s2-.5)*.4)*.5*green);o=mix(o,rk,rock*(1.-redd*.85));}
+ float fj=smoothstep(2.9,1.7,vW.y+(k-.5)*1.1);o=mix(o,mix(vec3(.105,.100,.112),vec3(.185,.172,.172),fine),fj);o*=1.-.45*fj*smoothstep(1.2,.5,vW.y);
+ {vec2 gu=(vW.xz-vec2(-640.,-390.))/vec2(940.,880.);if(gu.x>0.&&gu.x<1.&&gu.y>0.&&gu.y<1.&&up>.8){vec4 gm=texture2D(gmap,gu);float ed=(fine-.5)*.4;float a1=smoothstep(.42,.58,gm.r+ed*gm.r*1.6),a2=smoothstep(.4,.6,gm.g+ed*gm.g*1.6);o=mix(o,vec3(.47,.43,.37)*(.76+.3*fine),a2);o=mix(o,vec3(.30,.305,.32)*(.90+.2*fine),a1);}}
+ diffuseColor.rgb=o;}`); }; m.customProgramCacheKey = () => 'jordlett' + (gat ? 1 : 0); return m; };
+
 /* ---------- Grasið: reitir með stráum sem eru til í minni og teiknaðir eftir fjarlægð ---------- */
 const REITUR = 8, reitir = new Map(), slod = Array.from({ length: 6 }, () => new THREE.Vector4(0, -99, 0, 0)); UTLIT.langt = { value: 84 };
 const hsh = (a, b) => { const v = sin(a * 127.1 + b * 311.7) * 43758.5453; return v - floor(v); };
 let straN, straF, grasEfni; const hopur = new THREE.Group();
 /* Strá: breitt neðst, mjótt efst. n: hversu margir liðir, m: hversu mörg strá saman í toppi */
 const stra = (n, m = 1) => { const P = [], I = []; for (let k = 0; k < m; k++) { const o = P.length / 3; for (let i = 0; i < n; i++) { const h = i / n, w = (1 - h * h * .85) * .5; P.push(-w, h, k, w, h, k); } P.push(0, 1, k); for (let i = 0; i < n - 1; i++) { const a = o + i * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } I.push(o + n * 2 - 2, o + n * 2 - 1, o + n * 2); } return [new THREE.Float32BufferAttribute(P, 3), I]; };
-const smidaStra = () => { straN = stra(3, GAEDI[gd].toppur); straF = stra(1); };
+const smidaStra = () => { straN = stra(LETT ? 2 : 3, GQ().toppur); straF = stra(1); };
 const smidaEfni = () => { const m = new THREE.MeshLambertMaterial({ side: 2 }); m.onBeforeCompile = s => { Object.assign(s.uniforms, { T: U.T, camP: U.camP, sunDir: U.sunDir, sunCol: U.sunCol, slod: { value: slod }, langt: UTLIT.langt, night: U.night });
   s.vertexShader = 'attribute vec4 rot;attribute vec4 gerd;uniform float T,langt;uniform vec3 camP,sunDir;uniform vec4 slod[6];varying vec3 gC;varying float gB;\n' + NOISE + LAND + s.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 objectNormal=normalize(normalize(vec3(gerd.x,1.,gerd.y))+(vec3(vn(rot.xz*.21+rot.y*.17)-.5,0.,vn(rot.zx*.21+rot.y*.13+7.)-.5))*.20);').replace('#include <begin_vertex>', `
  float r=fract(gerd.z+position.z*.381);vec2 hl=position.z*.115*vec2(cos(gerd.z*40.+position.z*2.4),sin(gerd.z*40.+position.z*2.4));vec2 q=rot.xz+hl;float h=position.y,D=length(camP-rot.xyz);float ut=1.-smoothstep(langt*.62,langt,D+r*langt*.16);
@@ -145,14 +168,14 @@ const vex = (x, z) => { const h = (a, b) => STIL.grasOK(a, b); if (h(x, z)) retu
   if (typeof SPRANG !== 'undefined') { const u = (x - SPRANG.at.x + .4) / 6.6, v = (z - SPRANG.at.z + 1.5) / 11, l = hypot(u, v); if (l < 1.3 && l < 1.03 + .16 * W.vnoise(u / l * 1.6 + 5, v / l * 1.6)) return 0; if (l < 1.9) return .62; }
   if (W.lavaMask(x, z) > .6) return 0;
   for (const [a, b] of [[2.5, 0], [-2.5, 0], [0, 2.5], [0, -2.5]]) if (h(x + a, z + b)) return .62; return 0; };
-const smidaReit = (I, J) => { const n = GAEDI[gd].stra * REITUR * REITUR, rot = [], ge = []; let lo = 1e9, hi = -1e9; const ok = new Map(), leyft = (x, z) => { const k = floor(x * 2) * 99733 + floor(z * 2); let v = ok.get(k); if (v === undefined) ok.set(k, v = vex(floor(x * 2) / 2 + .25, floor(z * 2) / 2 + .25)); return v; };
+const smidaReit = (I, J) => { const n = GQ().stra * REITUR * REITUR, rot = [], ge = []; let lo = 1e9, hi = -1e9; const ok = new Map(), leyft = (x, z) => { const k = floor(x * 2) * 99733 + floor(z * 2); let v = ok.get(k); if (v === undefined) ok.set(k, v = vex(floor(x * 2) / 2 + .25, floor(z * 2) / 2 + .25)); return v; };
   for (let i = 0; i < n; i++) { const a = hsh(I * 71 + i * 1.37, J * 13 + i * .71), b = hsh(J * 53 + i * 2.11, I * 29 + i * .37), x = (I + a) * REITUR, z = (J + b) * REITUR; const vx = leyft(x, z); if (!vx || (vx < 0 && i % 5 > 1)) continue; const y = W.terrain(x, z); if (y < lo) lo = y; if (y > hi) hi = y; rot.push(x, y, z, vx); const e = 1.2; ge.push((W.terrain(x - e, z) - W.terrain(x + e, z)) / (2 * e), (W.terrain(x, z - e) - W.terrain(x, z + e)) / (2 * e), hsh(i, I + J * 3.3), hsh(i + 5.5, J - I * 1.7)); }
   if (!rot.length) return { n: 0 }; const mk = ([p, ix]) => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', p); g.setIndex(ix); g.setAttribute('rot', ra); g.setAttribute('gerd', ga); g.boundingSphere = bs; return g; };
   const ra = new THREE.InstancedBufferAttribute(new Float32Array(rot), 4), ga = new THREE.InstancedBufferAttribute(new Float32Array(ge), 4), bs = new THREE.Sphere(V((I + .5) * REITUR, (lo + hi) / 2, (J + .5) * REITUR), hypot(REITUR * .72, (hi - lo) / 2) + 1.2);
   const o = { n: rot.length / 4, N: new THREE.Mesh(mk(straN), grasEfni), F: new THREE.Mesh(mk(straF), grasEfni) }; for (const m of [o.N, o.F]) { m.matrixAutoUpdate = false; m.visible = false; m.receiveShadow = true; hopur.add(m); } return o; };
 const henda = o => { if (o.n) { hopur.remove(o.N, o.F); o.N.geometry.dispose(); o.F.geometry.dispose(); } };
 let bid = []; const hreinsa = () => { for (const o of reitir.values()) henda(o); reitir.clear(); };
-UTLIT.gras = (cx, cz, allt) => { const q = GAEDI[gd], r = q.langt, k = Math.ceil(r / REITUR), I0 = floor(cx / REITUR), J0 = floor(cz / REITUR); bid.length = 0;
+UTLIT.gras = (cx, cz, allt) => { const q = GQ(), r = q.langt, k = Math.ceil(r / REITUR), I0 = floor(cx / REITUR), J0 = floor(cz / REITUR); bid.length = 0;
   for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) { const I = I0 + i, J = J0 + j, d = max(0, hypot((I + .5) * REITUR - cx, (J + .5) * REITUR - cz) - REITUR * .7); if (d > r) continue; const key = I * 65536 + J, o = reitir.get(key); if (!o) { bid.push([d, I, J, key]); continue; } if (!o.n) continue; const nr = d < 11; o.N.visible = nr; o.F.visible = !nr; o.sed = rammi; const hl = 1 / (1 + max(0, d - 6) * .075); (nr ? o.N : o.F).geometry.instanceCount = Math.ceil(o.n * hl); }
   for (const [key, o] of reitir) if (o.n && o.sed !== rammi) { o.N.visible = o.F.visible = false; if (rammi - o.sed > 900) { henda(o); reitir.delete(key); } }
   if (bid.length) { bid.sort((a, b) => a[0] - b[0]); const t = performance.now(); for (const [, I, J, key] of bid) { const o = smidaReit(I, J); o.sed = rammi; reitir.set(key, o); if (!allt && performance.now() - t > 3) break; } if (allt) UTLIT.gras(cx, cz); } };
@@ -193,9 +216,9 @@ const smidaHimin = () => { himM = new THREE.ShaderMaterial({ depthTest: false, d
  float nk=min(.78,(na.r+na.g+na.b)*.62)*(1.-H.a);c=H.rgb*(1.-nk)+(c+na)*(1.-H.a);if(disc>0.)c=mix(c,sunCol*.92+.08,smoothstep(.99885,.9991,s)*(1.-H.a*.75));
  gl_FragColor=vec4(c,1.);}` }); };
 UTLIT.him = { value: null };
-const himinnStaerd = () => { const [w, h] = HIM[gd]; if (himRT) himRT.dispose(); himRT = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false }); himRT.texture.wrapS = THREE.RepeatWrapping; himRT.texture.generateMipmaps = false; UTLIT.him.value = himRT.texture; himS = -1; };
+const himinnStaerd = () => { const [w, h] = (LETT ? LETT_HIM : HIM[gd]); if (himRT) himRT.dispose(); himRT = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false }); himRT.texture.wrapS = THREE.RepeatWrapping; himRT.texture.generateMipmaps = false; UTLIT.him.value = himRT.texture; himS = -1; };
 /* Hoppi birtan til (nýr dagur, svefn) er allt málað í einu */
-const malaHiminn = () => { const [w, h, n] = HIM[gd], b = U.sunDir.value, l = b.x * 3 + b.y * 5 + U.top.value.r * 2 + U.low.value.g * 2 + U.night.value * 3; const allt = himS < 0 || Math.abs(l - himL) > .06; himL = l; quad.material = himM; const ac = R.autoClear; R.autoClear = false; himRT.scissorTest = true; if (allt) { himRT.scissor.set(0, 0, w, h); himS = 0; } else { himS = (himS + 1) % n; himRT.scissor.set(himS * w / n, 0, w / n, h); } R.setRenderTarget(himRT); R.render(quad, qcam); R.autoClear = ac; };
+const malaHiminn = () => { const [w, h, n] = (LETT ? LETT_HIM : HIM[gd]), b = U.sunDir.value, l = b.x * 3 + b.y * 5 + U.top.value.r * 2 + U.low.value.g * 2 + U.night.value * 3; const allt = himS < 0 || Math.abs(l - himL) > .06; himL = l; quad.material = himM; const ac = R.autoClear; R.autoClear = false; himRT.scissorTest = true; if (allt) { himRT.scissor.set(0, 0, w, h); himS = 0; } else { himS = (himS + 1) % n; himRT.scissor.set(himS * w / n, 0, w / n, h); } R.setRenderTarget(himRT); R.render(quad, qcam); R.autoClear = ac; };
 
 /* ---------- Sjórinn ---------- */
 const smidaSjo = () => { sea.material = new THREE.ShaderMaterial({ uniforms: U, vertexShader: 'varying vec3 w;uniform float fjv;float flodl(vec2 p){return fjv*1.25*smoothstep(215.,125.,length(p-vec2(0.,1535.)));}void main(){vec4 p=modelMatrix*vec4(position,1.);p.y-=flodl(p.xz);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}', fragmentShader: `varying vec3 w;uniform float fjv;float flodl(vec2 p){return fjv*1.25*smoothstep(215.,125.,length(p-vec2(0.,1535.)));}uniform vec3 seaDeep,seaShal,foam,sunDir,sunCol,low,mid,top;uniform float T,glint,night;uniform sampler2D hmap;${NOISE}
@@ -212,6 +235,18 @@ const smidaSjo = () => { sea.material = new THREE.ShaderMaterial({ uniforms: U, 
  float oro=(vn(w.xz*.11)-.5)*1.6+(vn(w.xz*.42+T*.12)-.5)*.55;float fas=sh*7.5+oro-T*.42;float lina=fract(fas);float brot=smoothstep(.62,.96,lina)*smoothstep(1.,.975,lina);float net=vn(w.xz*1.35+vec2(T*.16,-T*.1))*.6+vn(w.xz*3.3-T*.22)*.4;
  float fst=smoothstep(.30,.62,sh);float f=brot*fst*smoothstep(.30,.56,net+.18*sh);float sl0=sh+.05*sin(T*.9+oro*2.)+(net-.5)*.16;float slef=smoothstep(.80,.93,sl0);float blund=slef>.01&&d<mix(170.,60.,letta)?bluna(w.xz+vec2(T*.05,-T*.04),.55):.4;c=mix(c,mix(seaShal,vec3(.80,.90,.86),.55),slef*.55);f=max(f*.85,slef*max(blund*.85,smoothstep(.52,.62,net)*.75));f=max(f,smoothstep(.955,.985,sl0)*.30);f=max(f,fst*smoothstep(.60,.70,net)*lina*.38);f*=1.-.9*vz*fjv;
  f*=1.-.45*smoothstep(900.,2600.,d);c=mix(c,foam*mix(1.,.55,night),clamp(f,0.,.94));gl_FragColor=vec4(c,1.);}` }); };
+
+/* Léttur sjór: sömu litir, tvær öldur og einföld froða við land */
+const sjorLett = () => new THREE.ShaderMaterial({ uniforms: U, vertexShader: sea.material.vertexShader, fragmentShader: `varying vec3 w;uniform float fjv;uniform vec3 seaDeep,seaShal,foam,sunDir,sunCol,low,mid,top;uniform float T,glint,night;uniform sampler2D hmap;
+ float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+ float flodl(vec2 p){return fjv*1.25*smoothstep(215.,125.,length(p-vec2(0.,1535.)));}
+ void main(){vec3 v=cameraPosition-w;float d=length(v);v/=d;vec2 q=vec2(dot(w.xz,vec2(.86,.51)),dot(w.xz,vec2(-.51,.86)));float a1=vn(vec2(q.x*.105-T*.34,q.y*.034)),a2=vn(vec2(q.x*.34-T*.6,q.y*.15)),a=a1*1.5+a2*.8,fl=1./(1.+d*.010+d*d*.00006);
+ vec3 n=normalize(vec3((a1-.5)*.30*fl+(a2-.5)*.34*fl,1.,(a2-a1)*.24*fl));vec2 uv=(w.xz-vec2(-1240.,-660.))/2800.;float y=uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.?-7.:texture2D(hmap,uv).r*9.-7.+flodl(w.xz);float sh=smoothstep(-6.6,-.3,y);
+ float fr=.02+.98*pow(1.-max(dot(n,v),0.),5.);vec3 r=reflect(-v,n);float ry=max(r.y,0.);vec3 sk=mix(mix(mix(low,mid,.55),mid,smoothstep(0.,.18,ry)),top,smoothstep(.10,.6,ry));
+ vec3 c=mix(seaDeep,seaShal,sh*.92)*(.92+.16*a1);c=mix(c,seaShal*1.06,clamp((a-1.05)*.55,0.,.45));c*=1.-.20*smoothstep(1.0,.55,a)*(1.-smoothstep(300.,1600.,d));c=mix(c,sk,clamp(fr*.72,0.,.62));float g=max(dot(r,sunDir),0.);c+=sunCol*pow(g,24.)*.12*glint;
+ float f=0.;if(sh>.3){float net=vn(w.xz*1.35+vec2(T*.16,-T*.1)),li=fract(sh*7.5+(a2-.5)*1.4-T*.42);f=smoothstep(.62,.96,li)*smoothstep(1.,.975,li)*smoothstep(.30,.62,sh)*smoothstep(.25,.55,net+.18*sh)*.85;float sl=smoothstep(.90,.99,sh+.03*sin(T*.9)+(net-.5)*.10);c=mix(c,mix(seaShal,vec3(.80,.90,.86)*mix(1.,.45,night),.5),sl*.5);f=max(f,sl*(.25+.55*smoothstep(.45,.65,net)));}
+ c=mix(c,foam*mix(1.,.55,night),clamp(f,0.,.9));gl_FragColor=vec4(c,1.);}` });
 
 /* ---------- Myndin sett saman: mistur, skýjaskuggar, bjarmi og litir ---------- */
 const smidaEftir = () => { qcam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; const vs = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', mk = (f, un, de) => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: f, uniforms: un, defines: de || {}, depthTest: false, depthWrite: false });
@@ -234,6 +269,9 @@ vec3 best=c0;float mv=1e9;for(int k=0;k<4;k++){vec2 s=vec2(k==0||k==2?-1.:1.,k<2
   #if AO>0
   float z=Z(u);if(z<120.){float ao=0.,ra=clamp(34./z,2.,20.),sn=h21(floor(u/px))*6.283;for(int i=0;i<AO;i++){float f=(float(i)+.5)/float(AO);float an=f*15.7+sn;float q=z-Z(u+vec2(cos(an),sin(an))*sqrt(f)*ra*px*1.5);float vd=.10+z*.014;ao+=smoothstep(vd,vd*7.,q)*(1.-smoothstep(1.6+z*.01,5.+z*.02,q));}c*=1.-vec3(.22,.20,.14)*ao/float(AO)*(1.-smoothstep(50.,120.,z));}
   #endif
+  #ifdef LETT
+  if(uti>.5){D*=taer;float hy=max(0.,cp.y*.5+P.y*.5);float m=1.-exp(-max(0.,D-45.)/760.*exp(-hy*.0050));vec3 fc=mix(fogC,mix(low,mid,.42),smoothstep(700.,3800.,D));fc=mix(fc,sunCol,pow(sg,5.)*.34*(1.-night));c=mix(c,fc,m*mix(.88,1.,smoothstep(1500.,4500.,D)));vec3 sk=mix(mix(mix(low,mid,.45),fogC,.30),vec3(1.),.12);c=mix(c,sk,smoothstep(700.,2600.,D)*.93*(1.-night));}
+  #else
   if(uti>.5){
    // skuggar skýjanna líða yfir land og sjó
    vec2 k=(P.xz-sunDir.xz/max(sunDir.y,.25)*P.y)*.0042-vec2(.86,.51)*T*.020;float sky=smoothstep(.40,.78,fbm(k+vn(k*2.1)*.2));c*=mix(vec3(1.),vec3(.70,.79,.86),sky*.70*(1.-night)*smoothstep(.10,.22,sunDir.y));
@@ -246,24 +284,32 @@ vec3 best=c0;float mv=1e9;for(int k=0;k<4;k++){vec2 s=vec2(k==0||k==2?-1.:1.,k<2
    vec3 sk=mix(mix(mix(low,mid,.45),fogC,.30),vec3(1.),.12);sk=mix(sk,sunCol,pow(sg,4.)*.18);sk=mix(sk,vec3(.30,.36,.52),night);
    if(D>110.&&P.y<130.){vec2 pv=P.xz*.0060-vec2(.86,.51)*T*.010;float n1=fbm(pv+vec2(0.,P.y*.010)),n2=fbm(pv*2.3+vec2(P.y*.030,T*.008)+5.);float nn=n1*.62+n2*.38;float fj=smoothstep(110.,430.,D);float lag=smoothstep(30.,3.,P.y+(n2-.45)*34.)*smoothstep(.30,.60,nn);float bel=exp(-pow((P.y-46.-(n1-.45)*90.)/17.,2.))*smoothstep(.30,.56,n2);c=mix(c,sk,clamp(lag*.85+bel*.86,0.,.92)*fj*hs);}
    c=mix(c,sk,smoothstep(700.,2600.,D)*.93*hs*(1.-night));
-  }}
+  }
+  #endif
+  }
+ #ifndef LETT
  {vec3 bj=texture2D(b,u).rgb;c+=bj*mix(.26,.70,night);}
+ #endif
  // mjúk filmukúrfa, hlý ljós og bláir skuggar
  c=max(c,0.);c=(c*(1.+c*.16))/(1.+c*.24)*1.13;float l=dot(c,vec3(.3,.59,.11));c+=(vec3(-.006,.002,.022)*(1.-smoothstep(0.,.42,l))+vec3(.018,.009,-.014)*smoothstep(.42,.95,l))*(1.-night);{float gg=smoothstep(.02,.22,c.g-max(c.b,c.r*.92));c=mix(c,vec3(dot(c,vec3(.3,.59,.11)))*vec3(1.03,1.04,.86),gg*.42*smoothstep(.40,.85,l)*(1.-night));}c=mix(c,c*.90+vec3(.092,.090,.078),(1.-night)*.75*(uti>.5?1.:.35));
  // inni: jafn bjart og áður, svo stofan, salurinn og hellirinn haldi birtunni sinni
  if(uti<.5){c=clamp(c,0.,1.);float li=dot(c,vec3(.3,.59,.11));c=mix(c,1.-pow(1.-c,vec3(1.55)),smoothstep(.06,.26,li));}
- vec2 w=u-.5;c*=1.-dot(w,w)*mix(.16,.7,night);vec2 g=u/px;c*=.985+.03*(vn(g*.55)*.5+vn(g*.17)*.5);c+=(h21(g)-.5)*.008;gl_FragColor=vec4(c,1.);}`, { t: { value: null }, b: { value: null }, dep: { value: null }, px: { value: new THREE.Vector2() }, night: U.night, T: U.T, uti: { value: 1 }, berg: { value: 0 }, taer: { value: 1 }, hus: { value: UTHUS.stadir }, fogC: U.fogC, sunDir: U.sunDir, sunCol: U.sunCol, low: U.low, mid: U.mid, ivp: { value: new THREE.Matrix4() }, cp: { value: V() }, near: { value: .3 }, far: { value: 9000 } }, { AO: GAEDI[gd].ao, MALA: gd < 2 ? 2 - gd : 0 }); };
-const fletir = () => { R.getDrawingBufferSize(size); if (rt && rt.width === size.x && rt.height === size.y) return; for (const r of [rt, rtA, rtB]) r && r.dispose(); rt = new THREE.WebGLRenderTarget(size.x, size.y, { samples: GAEDI[gd].msaa, depthTexture: new THREE.DepthTexture(size.x, size.y, THREE.UnsignedIntType) }); const a = floor(size.x / 4), b = floor(size.y / 4); rtA = new THREE.WebGLRenderTarget(a, b); rtB = new THREE.WebGLRenderTarget(a, b); };
+ vec2 w=u-.5;c*=1.-dot(w,w)*mix(.16,.7,night);
+ #ifndef LETT
+ vec2 g=u/px;c*=.985+.03*(vn(g*.55)*.5+vn(g*.17)*.5);c+=(h21(g)-.5)*.008;
+ #endif
+ gl_FragColor=vec4(c,1.);}`, { t: { value: null }, b: { value: null }, dep: { value: null }, px: { value: new THREE.Vector2() }, night: U.night, T: U.T, uti: { value: 1 }, berg: { value: 0 }, taer: { value: 1 }, hus: { value: UTHUS.stadir }, fogC: U.fogC, sunDir: U.sunDir, sunCol: U.sunCol, low: U.low, mid: U.mid, ivp: { value: new THREE.Matrix4() }, cp: { value: V() }, near: { value: .3 }, far: { value: 9000 } }, { AO: GAEDI[gd].ao, MALA: gd < 2 ? 2 - gd : 0 }); };
+const fletir = () => { R.getDrawingBufferSize(size); if (rt && rt.width === size.x && rt.height === size.y) return; for (const r of [rt, rtA, rtB]) r && r.dispose(); rt = new THREE.WebGLRenderTarget(size.x, size.y, { samples: GQ().msaa, depthTexture: new THREE.DepthTexture(size.x, size.y, THREE.UnsignedIntType) }); const a = floor(size.x / 4), b = floor(size.y / 4); rtA = new THREE.WebGLRenderTarget(a, b); rtB = new THREE.WebGLRenderTarget(a, b); };
 const pass = (m, to) => { quad.material = m; R.setRenderTarget(to); R.render(quad, qcam); };
 
 /* ---------- Tengt við leikinn ---------- */
 let rammi = 0, hetja = V(0, 0, 0), sT = 0, fyrst = true; const G = { init: STIL.init, light: STIL.light, plant: STIL.plant, gaedi: STIL.gaedi, nygras: STIL.nygras, berg: STIL.berg };
 STIL.init = L => { ({ scene, cam, renderer: R } = L); G.init(L);
   for (const o of scene.children) { if (o.material && o.material.uniforms && o.material.uniforms.seaDeep) { if (o.material.side === 1) sky = o; else sea = o; } } UTLIT.U = U = sky.material.uniforms; U.fjv = { value: 0 }; U.letta = { value: 0 };
-  const jord = jordEfni(); scene.traverse(o => { if (o.userData.land) o.material = jord; });
+  jord = jordEfni(); scene.traverse(o => { if (o.userData.land) o.material = jord; });
   gomul = scene.children.find(o => o.isInstancedMesh && o.instanceMatrix.count === 19000); gomul.visible = false;
   smidaStra(); grasEfni = smidaEfni(); scene.add(hopur); smidaHimin(); smidaSjo(); smidaEftir(); smidaBlom(); mykjaHus(); sky.renderOrder = 5; sea.renderOrder = 4; scene.traverse(o => { if (o.userData.land) o.renderOrder = 3; }); };
-STIL.gaedi = n => { G.gaedi(n); gd = max(0, min(3, n)); UTLIT.langt.value = GAEDI[gd].langt; if (UTLIT.U && UTLIT.U.letta) UTLIT.U.letta.value = gd > 1 ? 1 : 0; hreinsa(); smidaStra(); fyrst = true; if (himRT) himinnStaerd(); if (rt) { rt.dispose(); rt = null; } if (M.loka) { M.loka.defines.AO = GAEDI[gd].ao; M.loka.defines.MALA = gd < 2 ? 2 - gd : 0; M.loka.needsUpdate = true; } };
+STIL.gaedi = n => { G.gaedi(n); gd = max(0, min(3, n)); UTLIT.langt.value = GQ().langt; if (UTLIT.U && UTLIT.U.letta) UTLIT.U.letta.value = gd > 1 ? 1 : 0; hreinsa(); smidaStra(); fyrst = true; if (himRT) himinnStaerd(); if (rt) { rt.dispose(); rt = null; } if (M.loka) { M.loka.defines.AO = GQ().ao; M.loka.defines.MALA = gd < 2 ? 2 - gd : 0; M.loka.needsUpdate = true; } };
 STIL.nygras = () => { G.nygras(); hreinsa(); };
 /* Gamla fallið sér áfram um blómin, en stráin koma héðan */
 STIL.plant = (x, z) => { G.plant(x, z); const langt = hypot(x - hetja.x, z - hetja.z) > 30; hetja.set(x, 0, z); UTLIT.gras(x, z, fyrst || langt); fyrst = false; };
@@ -272,13 +318,24 @@ UTLIT.sjonet = () => { const A = []; for (let i = -30; i <= 30; i++) A.push(i * 
 STIL.light = (p, a, t, power) => { G.light(p, a, t, power); const n = U.night.value; { const l = 1 - max(0, min(1, (U.sunDir.value.y - .12) / .38)); W.dir.shadow.normalBias = .07 + .40 * l; W.dir.shadow.bias = -.0012 - .0022 * l; } if (n < .84) { const q = litir(t), k = 1 - max(0, (n - .1) / .74) ** 1.5; for (const [u, v] of [['top', 'top'], ['mid', 'mid'], ['low', 'low'], ['cloud', 'cloud'], ['cloudDark', 'dark'], ['seaDeep', 'deep'], ['seaShal', 'shal'], ['fogC', 'fog'], ['sunCol', 'sol']]) U[u].value.lerp(q[v], k); W.dir.color.lerp(q.sol, k); W.dir.intensity += (q.solI - W.dir.intensity) * k; W.hemi.color.lerp(q.hemi, k); W.hemi.groundColor.lerp(q.jord, k); W.hemi.intensity += (q.hemiI - W.hemi.intensity) * k; }
   /* slóðin í grasinu: þar sem hetjan stendur og þar sem hún var rétt áðan */
   slod[0].set(p.x, p.y, p.z, 1); const T = U.T.value; if (T - sT > .16 || T < sT) { sT = T; if (hypot(p.x - slod[1].x, p.z - slod[1].z) > .35) for (let i = 5; i > 1; i--) slod[i].copy(slod[i - 1]), slod[i].w *= .8; if (hypot(p.x - slod[1].x, p.z - slod[1].z) > .35) slod[1].set(p.x, p.y, p.z, .85); else for (let i = 1; i < 6; i++) slod[i].w *= .93; } };
+/* Skiptir á milli venjulegs útlits og þess léttasta. Annað breytist ekki hjá þeim tækjum sem ráða við leikinn */
+let jord, jordir = null, jordL, sjorV, sjorL, faer = null, faerN = 0; let SKUGGI = null;
+UTLIT.lett = v => { v = !!v; if (v === LETT || !scene) return; LETT = v; if (!jordir) { jordir = []; scene.traverse(o => { if (o.isMesh && o.material === jord) jordir.push(o); }); jordL = [jordLett(false), jordLett(true)]; sjorV = sea.material; sjorL = sjorLett(); SKUGGI = new THREE.Mesh(new THREE.CircleGeometry(.42, 14).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x0b1a16, transparent: true, opacity: .30, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); SKUGGI.visible = false; SKUGGI.name = 'hetjuskuggi'; scene.add(SKUGGI); }
+  const e = v ? jordL[0] : jord; for (const o of jordir) o.material = e; sea.material = v ? sjorL : sjorV; W.dir.castShadow = !v; if (v) M.loka.defines.LETT = 1; else { delete M.loka.defines.LETT; synaAllt(); SKUGGI.visible = false; } };
+Object.defineProperty(UTLIT, 'lettur_hamur', { get: () => LETT });
+/* Það sem er langt í burtu er ekki teiknað í léttasta hamnum. Aldrei í víðum skotum eða af fjöllum, þar á allt að sjást */
+const synaAllt = () => { if (faer) for (const o of faer) o[0].layers.enable(0); };
+const falaFjar = () => { if (rammi % 12) return; if (!faer || (faerN += 1) > 60) { synaAllt(); faerN = 0; faer = []; scene.updateMatrixWorld(); scene.traverse(o => { if (!o.isMesh || o === sky || o === sea || o === SKUGGI || o.userData.land || !o.frustumCulled || !(o.layers.mask & 1) || jordir.includes(o) || o.parent === hopur) return; const g = o.geometry; if (o.isInstancedMesh && !(o.parent && o.parent.isInstancedMesh)) return; if (!g.boundingSphere) g.computeBoundingSphere(); faer.push([o, g.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis()]); }); }
+  const c = cam.position, haer = c.y - (W.ground ? max(0, W.terrain(c.x, c.z)) : 0), allt = UTLIT.taer < 1 || c.y > 70 || haer > 40; for (const [o, r] of faer) { const g = o.geometry.boundingSphere; if (!g) continue; midja.copy(g.center).applyMatrix4(o.matrixWorld); if (allt || midja.distanceTo(c) - r < (r < 4 ? 110 : r < 14 ? 190 : 330)) o.layers.enable(0); else o.layers.disable(0); } };
+const midja = V(); let gatN = false;
+const lettRammi = () => { falaFjar(); const h = hetja, y = W.ground(h.x, h.z), gat = UTLIT.kofi.value.w < 900 && hypot(cam.position.x - UTLIT.kofi.value.x, cam.position.z - UTLIT.kofi.value.y) < 90; if (gat !== gatN || jordir[0].material !== jordL[gat ? 1 : 0]) { gatN = gat; for (const o of jordir) o.material = jordL[gat ? 1 : 0]; } SKUGGI.visible = !inni() && !!UTLIT.hetjuP && Math.abs(UTLIT.hetjuP.y - y) < 3 && UTLIT.syndHetja !== false; if (SKUGGI.visible) SKUGGI.position.set(UTLIT.hetjuP.x, W.ground(UTLIT.hetjuP.x, UTLIT.hetjuP.z) + .03, UTLIT.hetjuP.z); };
 /* Símar og spjaldtölvur byrja aldrei í þyngstu stillingu; svo léttir leikurinn sjálfur eftir hraða eins og áður (THREP í game.js) */
 const SNERTI = matchMedia('(pointer: coarse)').matches; UTLIT.minnst = !SNERTI ? 0 : min(screen.width, screen.height) < 600 ? 2 : 1;
 /* Inni í húsum og hellum: engir skýjaskuggar eða mistur (herbergin eru hátt yfir eyjunni) */
 const inni = () => cam.position.y > 300 && UTLIT.taer === 1 || document.body.classList.contains('inni');
 STIL.berg = v => { G.berg(v); M.loka.uniforms.berg.value = v; };
 UTLIT.taer = 1;
-STIL.render = t => { M.loka.uniforms.taer.value = UTLIT.taer; M.loka.uniforms.uti.value = inni() ? 0 : 1; rammi++; U.T.value = t; U.camP.value.setFromMatrixPosition(cam.matrixWorld); fletir(); malaHiminn(); R.shadowMap.autoUpdate = !gd || (rammi & 1) === 0; R.setRenderTarget(rt); R.render(scene, cam); UTLIT.info = { kall: R.info.render.calls, thri: R.info.render.triangles }; R.shadowMap.autoUpdate = true;
-  M.bright.uniforms.t.value = rt.texture; M.bright.uniforms.px.value.set(1 / size.x, 1 / size.y); M.bright.uniforms.th.value = .84 - .24 * U.night.value; pass(M.bright, rtA); for (let i = 0; i < (gd > 1 ? 1 : 2); i++) { const s = 1 + i * 1.6; M.blur.uniforms.t.value = rtA.texture; M.blur.uniforms.dir.value.set(s / rtA.width, 0); pass(M.blur, rtB); M.blur.uniforms.t.value = rtB.texture; M.blur.uniforms.dir.value.set(0, s / rtA.height); pass(M.blur, rtA); }
+STIL.render = t => { M.loka.uniforms.taer.value = UTLIT.taer; M.loka.uniforms.uti.value = inni() ? 0 : 1; rammi++; U.T.value = t; U.camP.value.setFromMatrixPosition(cam.matrixWorld); if (LETT) lettRammi(); fletir(); malaHiminn(); R.shadowMap.autoUpdate = !gd || (rammi & 1) === 0; R.setRenderTarget(rt); R.render(scene, cam); UTLIT.info = { kall: R.info.render.calls, thri: R.info.render.triangles }; R.shadowMap.autoUpdate = true;
+  if (!LETT) { M.bright.uniforms.t.value = rt.texture; M.bright.uniforms.px.value.set(1 / size.x, 1 / size.y); M.bright.uniforms.th.value = .84 - .24 * U.night.value; pass(M.bright, rtA); for (let i = 0; i < (gd > 1 ? 1 : 2); i++) { const s = 1 + i * 1.6; M.blur.uniforms.t.value = rtA.texture; M.blur.uniforms.dir.value.set(s / rtA.width, 0); pass(M.blur, rtB); M.blur.uniforms.t.value = rtB.texture; M.blur.uniforms.dir.value.set(0, s / rtA.height); pass(M.blur, rtA); } }
   const f = M.loka.uniforms; f.t.value = rt.texture; f.b.value = rtA.texture; f.dep.value = rt.depthTexture; f.px.value.set(1 / size.x, 1 / size.y); f.ivp.value.copy(cam.matrixWorld).multiply(cam.projectionMatrixInverse); f.cp.value.setFromMatrixPosition(cam.matrixWorld); f.near.value = cam.near; f.far.value = cam.far; pass(M.loka, null); };
 }

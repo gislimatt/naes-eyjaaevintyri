@@ -385,7 +385,7 @@ const M = {
   'Bíllinn stoppar og bíður eftir ykkur.': 'The car stops and waits for you both.',
   'Kortið sýnir nú áttirnar: norður, austur, suður og vestur.': 'The map now shows north, east, south and west.',
   'Sprangan er miklu mýkri: báðir fætur í vegginn, snúningar og kollhnísar.': 'Swinging at the Spranga is much smoother: both feet on the cliff, spins and somersaults.',
-  'Enginn gengur lengur í gegnum fólk, kindur eða hesta.': 'Nobody walks through people, sheep or horses any more.',
+  'Fólk gengur ekki lengur inn í kyrrstæða bíla.': 'People no longer walk into parked cars.', 'Bílarnir strjúkast ekki lengur við húshornin.': 'Cars no longer brush against house corners.', 'Í samtölum sést alltaf hver er að tala.': 'In conversations you can always see who is talking.', 'Enginn gengur lengur í gegnum fólk, kindur eða hesta.': 'Nobody walks through people, sheep or horses any more.',
   'Takkinn til að hætta í vítakeppninni er nú efst til hægri.': 'The button to quit the shootout is now at the top right.',
   'Fleiri tjaldar á eyjunni. Þeir fljúga burt þegar þú kemur nálægt.': 'More oystercatchers on the island. They fly away when you come close.',
   'Leikurinn hikstar minna þegar fólkið í bænum birtist.': 'The game stutters less when people appear in town.',

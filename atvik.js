@@ -11,6 +11,6 @@ ATVIK.nullstilla = () => { W.slokkt = W.slU.value = 0; slT = -1; if (bill) { if 
 const i0 = KAFLI.init; KAFLI.init = g => { i0(g); G = g; };
 ATVIK.upd = dt => { if (!G) return; const K = KAFLI.on() && G.me && G.me.k1, s = K && K.s, n = K ? s + '|' + G.me.name : null; if (n !== hver) { ATVIK.nullstilla(); hver = n; } if (!K || G.mode !== 'play') return; const inni = W.inTown(G.pl.p.x, G.pl.p.z) > .3;
   if (s === 'nott2' && !K.a_ljos && !G.me.burdur && (slT >= 0 || inni && G.me.box.length === 2)) myrkur(dt, K);
-  if (s === 'stora' && !K.a_gata && G.me.box.length < 6 && (bill || inni && G.me.box.length >= 3)) { if (!bill && (tekid += dt) < 4) return; gata(dt, K); } };
+  if (s === 'stora' && !K.a_gata && G.me.box.length < 4 && (bill || inni && G.me.box.length >= 2)) { if (!bill && (tekid += dt) < 4) return; gata(dt, K); } };
 const u0 = KAFLI.upd; KAFLI.upd = dt => { u0(dt); ATVIK.upd(dt); };
 }

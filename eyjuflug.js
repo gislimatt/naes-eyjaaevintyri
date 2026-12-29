@@ -1,9 +1,9 @@
 /* Flugið yfir eyjuna á undan sögu Ömmu Bobbu (ósk Gísla 29.12.): kyrr og miðjusett skot sem renna mjúkt saman, án tals, og enda nákvæmlega þar sem fyrsta skotið á bekknum byrjar.
-   Í heild í fyrsta sinn í hverju tæki, eftir það bara eyjan og NÆS. Lagið (TONLIST.flug) er aðalstefið, hægt og hlýtt, og myndin eltir það.
+   Alltaf í heild í hverjum nýjum leik (Gísli 29.12.); „Hoppa yfir“ sleppir því. Lagið (TONLIST.flug) er aðalstefið, hægt og hlýtt, og myndin eltir það.
    KAFLI.flug(G, fyrsta, end): fyrsta er fyrsta skotið í opnuninni (p, q, vidd, timi, inn, upd). Skilar { M, end, rodd } eins og KAFLI.opnun. */
 {
 const T3 = THREE, { sin, cos, PI, min, max, abs, hypot, atan2, tan } = Math, clamp = (x, a = 0, b = 1) => min(b, max(a, x)), mjuk = t => { t = clamp(t); return t * t * (3 - 2 * t); }, lerp = (a, b, k) => a + (b - a) * k, blanda = (A, B, k) => A.map((v, i) => lerp(v, B[i], k));
-const LYKILL = 'eyjaaevintyrid-flugid', LYSA = 1.2, TAKTUR = 3.84 / 2; /* hálfur taktur í laginu: öll skot byrja á takti */
+const LYSA = 1.2, TAKTUR = 3.84 / 2; /* hálfur taktur í laginu: öll skot byrja á takti */
 let G = null, S = null;
 const upp = () => innerWidth < innerHeight, mjo = () => upp() ? .72 : 1.15, /* hópurinn þéttari í mjóum ramma */ L = (x, z, h = 0) => [x, max(W.terrain(x, z), 0) + h, z];
 
@@ -46,9 +46,8 @@ const skot = (s, fyrst) => { const T = s.n * TAKTUR; return { T, beint: 1, jafnt
 const lending = (o, n) => { const T = n * TAKTUR, b = o.p, d = [b[0] - o.q[0], b[2] - o.q[2]], l = hypot(...d), u = [d[0] / l, d[1] / l], st = (d, h, y) => [b[0] + u[0] * d + u[1] * h, y, b[2] + u[1] * d - u[0] * h], /* d út á götu, h til hægri: yfir grasið og hornið, fram hjá tönkunum */ P = [st(66, 34, 40), st(30, 30, 27), st(9, 5, b[1] + 5), b], Q = [[o.q[0], 9, o.q[2]], [o.q[0], 5, o.q[2]], o.q, o.q], bez = (A, k) => A[0].map((_, i) => { const m = 1 - k; return m * m * m * A[0][i] + 3 * m * m * k * A[1][i] + 3 * m * k * k * A[2][i] + k * k * k * A[3][i]; });
   const m = { T, beint: 1, jafnt: 1, midja: o.midja, timi: .925, vidd: 78, p: P[0], q: Q[0], inn: () => { if (o.inn) o.inn(); }, upd: (t, dt) => { if (!S) return; const k = clamp(t / T), e = 1 - (1 - k) ** 1.9; m.p = bez(P, e); m.q = bez(Q, e); m.vidd = lerp(78, o.vidd || 58, mjuk(k)); KAFLI.timi = lerp(.925, o.timi ?? .965, k); S.blad.style.opacity = 1 - mjuk(t / LYSA); if (o.upd) o.upd(0, dt); } }; return m; };
 
-const sed = () => { try { return localStorage.getItem(LYKILL) === '1'; } catch (e) { return false; } };
-KAFLI.flug = (g, fyrsta, end, stutt = sed()) => { G = g; rifa(); byggja(); KAFLI.flugid = true; const R = stutt ? ['eyjan'] : ROD, M = R.map((k, i) => skot(SKOT[k](), !i)); M.push(lending(fyrsta, stutt ? 4 : 5)); TONLIST.flug.byrja(M.reduce((a, m) => a + m.T, 0));
+KAFLI.flug = (g, fyrsta, end, stutt = false) => { G = g; rifa(); byggja(); KAFLI.flugid = true; const R = stutt ? ['eyjan'] : ROD, M = R.map((k, i) => skot(SKOT[k](), !i)); M.push(lending(fyrsta, stutt ? 4 : 5)); TONLIST.flug.byrja(M.reduce((a, m) => a + m.T, 0));
   /* Myndin eltir lagið þegar það heyrist, svo skiptingarnar lendi á takti líka í hægum síma */
-  return { M, rodd: nu => TONLIST.flug.nu(nu), end: () => { KAFLI.flugid = false; TONLIST.flug.haetta(); rifa(); try { localStorage.setItem(LYKILL, '1'); } catch (e) { /* engin vistun */ } end(); } }; };
+  return { M, rodd: nu => TONLIST.flug.nu(nu), end: () => { KAFLI.flugid = false; TONLIST.flug.haetta(); rifa(); end(); } }; };
 KAFLI.flugSkot = SKOT;
 }

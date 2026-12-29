@@ -383,6 +383,10 @@ const M = {
   'Ljósin eru komin aftur.': 'The lights are back.',
   'Pysja á götunni, taktu hana upp!': 'A puffling on the road, pick it up!',
   'Bíllinn stoppar og bíður eftir ykkur.': 'The car stops and waits for you both.',
+  'Kortið sýnir nú áttirnar: norður, austur, suður og vestur.': 'The map now shows north, east, south and west.',
+  'Sprangan er miklu mýkri: báðir fætur í vegginn, snúningar og kollhnísar.': 'Swinging at the Spranga is much smoother: both feet on the cliff, spins and somersaults.',
+  'Enginn gengur lengur í gegnum fólk, kindur eða hesta.': 'Nobody walks through people, sheep or horses any more.',
+  'Takkinn til að hætta í vítakeppninni er nú efst til hægri.': 'The button to quit the shootout is now at the top right.',
   'Fleiri tjaldar á eyjunni. Þeir fljúga burt þegar þú kemur nálægt.': 'More oystercatchers on the island. They fly away when you come close.',
   'Leikurinn hikstar minna þegar fólkið í bænum birtist.': 'The game stutters less when people appear in town.',
   'Norðurljósin eru grænni og dansa inn á milli.': 'The northern lights are greener and dance now and then.',
@@ -644,7 +648,7 @@ const M = {
   'Það er komið hádegi! Annar bjargvættur tók við pysjunum sem voru eftir í kassanum. Þær komast út á haf, en teljast ekki með hjá þér.': 'It is noon! Another rescuer took over the pufflings left in your box. They will get out to sea, but they do not count for you.', 'Nú er dagur. Tíndu jurtir, dorgaðu eða spilaðu fótbolta. Ýttu á klukkuna ef þú vilt sofa til kvölds.': 'Now it is day. Pick herbs, go fishing or play football. Tap the clock if you want to sleep until evening.', 'Pysjurnar koma': 'Pufflings come', 'Pysjurnar koma kl. 21:00': 'Pufflings come at 21:00', 'kl. 21:00': 'at 21:00', 'Pysjur kl. 21:00': 'Pufflings at 21:00', 'Kassinn er fullur': 'Box full', 'Sleppa fyrir 12:00': 'Release by 12:00', 'Sofa til klukkan 21': 'Sleep until 21:00', 'Reynum aftur næstu nótt. Læðstu að þeim, þá heyra þær ekki í þér.': "Let's try again tomorrow night. Sneak up on them and they won't hear you.", 'Ljúka nóttinni': 'End the night', 'Pysjuvaktin': 'Puffling Patrol',
   'Þær fela sig við bíla og hús. Læðstu að þeim! Ef þú hleypur heyra þær í þér og stinga af.': 'They hide by cars and houses. Sneak up on them! If you run, they hear you and dash off.',
   // Hnappar
-  'Flauta': 'Honk', 'Hoppa': 'Jump', 'Sleppa': 'Release', 'Af hjólinu': 'Get off', 'Á hjólið': 'Get on', 'Upp stigann': 'Climb up', 'Grípa': 'Grab', 'Sussa': 'Shoo', 'Inn á NÆS': 'Enter NÆS', 'Gefa brauð': 'Give bread', 'Dorga': 'Fish', 'Loka': 'Close', 'Áfram': 'Next', 'Hætta': 'Stop', 'Valmynd': 'Menu', 'Hljóð á': 'Sound on', 'Hljóð af': 'Sound off',
+  'Flauta': 'Honk', '✕ Hætta': '✕ Quit', 'Hoppa': 'Jump', 'Sleppa': 'Release', 'Af hjólinu': 'Get off', 'Á hjólið': 'Get on', 'Upp stigann': 'Climb up', 'Grípa': 'Grab', 'Sussa': 'Shoo', 'Inn á NÆS': 'Enter NÆS', 'Gefa brauð': 'Give bread', 'Dorga': 'Fish', 'Loka': 'Close', 'Áfram': 'Next', 'Hætta': 'Stop', 'Valmynd': 'Menu', 'Hljóð á': 'Sound on', 'Hljóð af': 'Sound off',
   'Pysjurnar heyra vel í hjólinu. Leggðu því aðeins frá þeim.': 'Pufflings hear the bike easily. Park a little way off.', 'Fjórhjólið þitt bíður við NÆS!': 'Your quad bike is waiting at NÆS!', 'Syntu að gulum stiga eða beint upp í fjöru. Guli punkturinn á kortinu er næsti stigi.': 'Swim to a yellow ladder or straight up a beach. The yellow dot on the map is the nearest ladder.',
   // Jurtir og drykkir
   'Hundasúrur': 'Sorrel', 'hundasúrur': 'sorrel', 'Hundasúrudrykkur': 'Sorrel drink', 'Þú hleypur miklu hraðar': 'You run much faster', 'á grasinu utan við bæinn': 'in the grass outside town', 'Kerfill': 'Chervil', 'kerfil': 'chervil', 'Kerfilsdrykkur': 'Chervil drink', 'Pysjurnar heyra ekki í þér þótt þú hlaupir': "Pufflings can't hear you, even when you run", 'meðfram vegunum utan við bæinn': 'along the roads outside town',

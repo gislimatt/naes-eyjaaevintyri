@@ -132,7 +132,7 @@ const lokid = () => { if (!S) return; const q = S; S = null; hljodAf(); const de
 /* Krókarnir: leikurinn er í sömu stillingu og í myndskeiði á meðan (mode 'mynd'), en karið ræður sjálft */
 const upd0 = KAFLI.upd; KAFLI.upd = dt => { upd0(dt); if (S) { upd(dt); if (S) { const k = S.kar.position; G.pl.p.set(k.x, S.y, k.z); G.pl.a = atan2(a_leid(S.s).dx, a_leid(S.s).dz); G.pl.speed = 0; } } };
 const shoot0 = KAFLI.shoot; KAFLI.shoot = dt => { if (!S) return shoot0(dt); stada(dt); skot(dt); };
-const esc0 = KAFLI.ESC; KAFLI.ESC = () => S ? lokid() : esc0(); KAFLI.karid.st = () => S; KAFLI.karid.leid = leid; KAFLI.karid.stadur = a_leid; KAFLI.karid.bremsa = () => bremsa();
+const esc0 = KAFLI.ESC; KAFLI.ESC = () => S ? lokid() : esc0(); KAFLI.karid.st = () => S; /* Undirbúið á undan, eitt í einu, svo ferðin byrji án hiks */ KAFLI.karid.hita = i => { if (i === 0) leid(); else { const q = [...new Set(ATRIDI.map(a => a[0]))].filter(q => MANNLIF.FOLK.some(v => v.id === q))[i - 1]; if (q) manneskja(q); } }; KAFLI.karid.leid = leid; KAFLI.karid.stadur = a_leid; KAFLI.karid.bremsa = () => bremsa();
 
 /* ---------- Hvalurinn: hnúfubakur sem stekkur rétt fyrir utan Eiðið ----------
    Skrokkurinn er sveigður eftir hryggnum í hverjum ramma. Droparnir eru ein teikning, engin raunveruleg ljós */

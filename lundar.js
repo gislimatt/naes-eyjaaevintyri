@@ -1,0 +1,57 @@
+/* Fullorðnir lundar á flugi: svart bak, hvít bringa og kinnar, goggur í lit og stuttir vængir sem slá hratt.
+   Sama lag í þremur gæðum: nákvæmt næst myndavélinni, einfaldara fjær, svo sími ráði við þúsundir. Litirnir eru reiknaðir í skjákortinu og eru því skarpir í öllum gæðum.
+   LUNDAR.ger(fjöldi, staður, auga) er hópur, LUNDAR.einn(hvítur) er einn fugl. Fuglinn snýr í +z. */
+const LUNDAR = {};
+{
+const T3 = THREE, { sin, cos, PI, min, max, abs, hypot } = Math, V = (x, y, z) => new T3.Vector3(x, y, z);
+/* Búkurinn: [z, miðja y, hálf hæð, hálf breidd] frá stéli að andliti */
+const BUKUR = [[-.60, .035, .006, .050], [-.53, .030, .016, .088], [-.44, .022, .045, .092], [-.34, .006, .098, .118], [-.20, -.018, .158, .158], [-.04, -.034, .192, .182], [.10, -.032, .194, .184], [.21, -.012, .172, .168], [.295, .022, .146, .142], [.365, .052, .134, .126], [.43, .070, .131, .118], [.485, .072, .116, .101], [.53, .064, .092, .073], [.560, .052, .066, .040], [.566, .050, .002, .002]];
+const GOGGUR = [[.545, .052, .078, .038], [.58, .052, .078, .034], [.625, .046, .071, .029], [.67, .034, .055, .022], [.705, .018, .033, .014], [.728, .004, .008, .004]];
+const cr = (R, u) => { const f = u * (R.length - 1), i = min(R.length - 2, Math.floor(f)), t = f - i, q = k => R[max(0, min(R.length - 1, k))]; return [0, 1, 2, 3].map(j => { const [a, b, c, d] = [q(i - 1)[j], q(i)[j], q(i + 1)[j], q(i + 2)[j]]; return j ? max(.001, .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t)) * 1 : b + (c - b) * t; }); };
+/* Miðjan má vera undir núlli: hún er reiknuð sér */
+const midja = (R, u) => { const f = u * (R.length - 1), i = min(R.length - 2, Math.floor(f)), t = f - i, s = t * t * (3 - 2 * t); return R[i][1] + (R[i + 1][1] - R[i][1]) * s; };
+const NET = {}; const net = g => NET[g] ||= (() => { const P = [], N = [], H = [], I = [];
+  const loft = (R, nu, nv, hl, us) => { const o = P.length / 3, L = us || Array.from({ length: nu + 1 }, (_, i) => i / nu), n = L.length - 1; for (const u of L) { const [z, , h, w] = cr(R, u), y = midja(R, u); for (let j = 0; j <= nv; j++) { const a = j / nv * PI * 2; P.push(w * sin(a), y + h * cos(a), z); H.push(hl, 0); } } const Q = new T3.BufferGeometry(), ix = []; for (let i = 0; i < n; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } Q.setAttribute('position', new T3.Float32BufferAttribute(P.slice(o * 3), 3)); Q.setIndex(ix); Q.computeVertexNormals(); const q = Q.attributes.normal; for (let i = 0; i <= n; i++) { const a = i * (nv + 1), b = a + nv, m = V(q.getX(a) + q.getX(b), q.getY(a) + q.getY(b), q.getZ(a) + q.getZ(b)).normalize(); for (const k of [a, b]) q.setXYZ(k, m.x, m.y, m.z); } for (let i = 0; i < q.count; i++) { const c = P[(o + i) * 3], d = P[(o + i) * 3 + 1] - midja(R, L[Math.floor(i / (nv + 1))]), s = q.getX(i) * c + q.getY(i) * d < 0 ? -1 : 1; N.push(q.getX(i) * s, q.getY(i) * s, q.getZ(i) * s); } for (const k of ix) I.push(k + o); };
+  loft(BUKUR, [44, 12, 0][g], [30, 9, 5][g], 0, g === 2 ? [0, .30, .60, .80, 1] : null); loft(GOGGUR, [14, 3, 1][g], [18, 6, 3][g], 1);
+  /* Vængirnir: mjóir og oddmjóir. s er 0 við öxl og 1 í vængbroddi */
+  const nu = [18, 5, 2][g], nv = [6, 2, 1][g]; for (const h of [-1, 1]) { const o = P.length / 3; for (let i = 0; i <= nu; i++) { const s = i / nu, fr = .185 + .075 * sin(min(1, s / .42) * PI / 2) - .33 * max(0, s - .36) ** 1.55 * 1.7, br = (.225 - .055 * s) * (1 - s ** 3.2) + .006; for (let j = 0; j <= nv; j++) { const v = j / nv; P.push(h * (.10 + s * .60), .035 + .022 * sin(v * PI) * (1 - s), fr - br * v); N.push(0, 1, (.5 - v) * .5); H.push(2 + v * .5, s); } } for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = o + i * (nv + 1) + j, b = a + nv + 1; I.push(a, b, a + 1, a + 1, b, b + 1); } }
+  /* Fæturnir liggja aftur með stélinu */
+  if (g < 2) for (const h of [-1, 1]) { const o = P.length / 3, F = [[h * .062, -.128, -.24], [h * .070, -.052, -.41], [h * .046, -.020, -.545], [h * .078, -.044, -.575], [h * .112, -.078, -.545]]; for (const q of F) { P.push(...q); N.push(0, -1, 0); H.push(3, 0); } P.push(h * .078, -.104, -.25); N.push(0, -1, 0); H.push(3, 0); I.push(o, o + 1, o + 5, o + 1, o + 2, o + 3, o + 1, o + 3, o + 4); }
+  return { P, N, H, I }; })();
+const BASE = `varying vec3 P,N,W;varying vec2 H;varying float fj,kv;
+/* Vængjatakið: broddurinn eltir öxlina, svo vængurinn sveigist */
+void slattur(inout vec3 p,inout vec3 n,vec2 h,float f,float m){float bob=sin(f);if(h.x>1.9&&h.x<2.6){float s=h.y,th=m*(.78*sin(f-.85*s)*(.55+.45*s)+.10),x=abs(p.x)-.10,g=sign(p.x);float c=cos(th),d=sin(th);p.y+=(p.z-.10)*cos(f-.6)*.34*s*m;p.z-=.05*s*max(0.,sin(f))*m;p.x=g*(.10+x*c);p.y+=x*d;n=vec3(-g*d,c,n.z-cos(f-.6)*.3*s*m);}p.y-=bob*.022*m;}`;
+const LITUR = `uniform vec3 himinn,sol;uniform float hv,al;varying vec3 P,N,W;varying vec2 H;varying float fj,kv;
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+void main(){vec3 n=normalize(N),e=normalize(cameraPosition-W);float ax=abs(P.x),bk=gl_FrontFacing?1.:-1.;bool vg=H.x>1.9&&H.x<2.6;if(vg&&dot(n,e)<0.)n=-n;float undir=vg?step(0.,-n.y):0.;
+ vec3 dk=mix(vec3(.080,.082,.098),vec3(.84,.885,.94),hv),lj=mix(vec3(.955,.945,.915),vec3(.995,.99,.97),hv),gr=mix(vec3(.80,.81,.82),vec3(1.,.995,.98),hv),c;
+ float nr=smoothstep(60.,14.,fj),fd=vn(vec2(atan(P.x,P.y)*9.,P.z*34.))*.6+vn(vec2(atan(P.x,P.y)*26.,P.z*70.))*.4;
+ if(H.x<.5){float wo=(fd-.5)*.030*nr,bl=smoothstep(-.012,.012,.004+P.z*.12-.42*max(0.,-P.z-.18)-P.y+wo)*smoothstep(.262,.236,P.z+wo-.16*P.y);
+  c=mix(dk,lj,bl);vec2 k=vec2(P.z-.462,P.y-.058);float kn=smoothstep(1.06,.94,length(k/vec2(.098,.088))+wo*1.5)*smoothstep(.012,.030,ax);c=mix(c,gr*mix(1.,.93,smoothstep(.02,-.07,k.x)),kn);
+  float au=length(vec2(P.z-.487,P.y-.098));if(ax>.03){float br=smoothstep(.0015,-.0015,abs(P.z-.487)*.9+max(0.,P.y-.112)*.62-.0135)*step(.108,P.y);c=mix(c,vec3(.36,.42,.50),br*.8);float ln=smoothstep(.0035,.001,abs(P.y-(.088-.42*(.475-P.z))))*step(P.z,.472)*step(.395,P.z);c=mix(c,c*.55,ln*.8);c=mix(c,vec3(.80,.25,.14),smoothstep(.0225,.0205,au));c=mix(c,vec3(.03,.03,.04),smoothstep(.0150,.0135,au));c+=vec3(.9)*smoothstep(.0050,.0035,length(vec2(P.z-.492,P.y-.1035)));}
+  c*=1.-(.10+.10*(1.-hv))*nr*(fd-.4);}
+ else if(H.x<1.5){float u=(P.z-.553)/.175,y=(P.y-.045)/.08,w=u+.13*(1.-y*y)-.08;c=mix(vec3(.86,.79,.60),vec3(.27,.34,.44),smoothstep(.05,.08,w));c=mix(c,vec3(.95,.77,.34),smoothstep(.34,.37,w));c=mix(c,vec3(.87,.29,.12),smoothstep(.45,.48,w));c*=1.-.35*smoothstep(.030,.012,abs(w-.68));c*=1.-.7*smoothstep(.0045,.0015,abs(P.y-.030+.10*max(0.,P.z-.60)));float ro=length(vec2(P.z-.556,P.y-.008));c=mix(c,vec3(.96,.62,.16),smoothstep(.018,.015,ro));}
+ else if(vg){float v=(H.x-2.)*2.,s=H.y;c=mix(dk,mix(vec3(.40,.41,.43),vec3(.95,.97,1.),hv),undir*(.75-.45*v));float fj2=smoothstep(.30,.42,v),rk=abs(fract(s*13.+v*1.2)-.5);c*=1.-fj2*nr*mix(.34,.055,hv)*smoothstep(.16,.02,rk);c+=(1.-undir)*mix(.075,.05,hv)*smoothstep(.06,.0,abs(v-.36))*nr;}
+ else c=vec3(.93,.42,.13);
+ float d=dot(n,sol),l=smoothstep(-.10,.25,d)*.55+smoothstep(.30,.70,d)*.45,rm=pow(1.-max(0.,dot(n,e)),3.);
+ if(vg)l=mix(l,max(l,.62),hv);
+ vec3 am=mix(vec3(.46,.45,.47),vec3(.60,.70,.82),n.y*.5+.5);am+=hv*(vg?.17:-.03);c=c*(am+vec3(1.,.93,.80)*l*.62)+rm*mix(vec3(.10,.13,.17),vec3(.10,.11,.10),hv);
+ /* Perlugljái í hvíta fiðrinu, mjög daufur */
+ if(hv>.5&&(H.x<.5||vg)){float pe=.5+.5*sin(3.2*dot(n,e)+2.2*n.y+P.z*3.);c*=mix(vec3(.955,.985,1.03),vec3(1.02,.985,.975),pe);}
+ gl_FragColor=vec4(mix(c,himinn,clamp((fj-30.)/1100.,0.,.50)),al);}`;
+const SOL = V(.42, .72, .55).normalize(), ein = () => ({ t: { value: 0 }, off: { value: V(0, 0, 0) }, mid: { value: V(0, 0, 0) }, dreif: { value: 0 }, himinn: { value: new T3.Color('#9fb4c4') }, sol: { value: SOL }, hv: { value: 0 }, al: { value: 1 }, f: { value: 0 }, m: { value: 1 } });
+const setja = (q, d) => { q.setAttribute('position', new T3.Float32BufferAttribute(d.P, 3)); q.setAttribute('normal', new T3.Float32BufferAttribute(d.N, 3)); q.setAttribute('hl', new T3.Float32BufferAttribute(d.H, 2)); q.setIndex(d.I); return q; };
+/* Hópur: stad(i) skilar [x, y, z, stærð] og flogið er í +x. auga er staður myndavélarinnar og ræður hver fær hvaða gæði */
+LUNDAR.ger = (n, stad, auga, [d0, d1] = [17, 60]) => { const U = ein(), g = new T3.Group(), F = [[], [], []]; for (let i = 0; i < n; i++) { const q = stad(i), d = hypot(q[0] - auga[0], q[1] - auga[1], q[2] - auga[2]) / q[3] * 1.8; F[d < d0 && F[0].length < 34 ? 0 : d < d1 && F[1].length < 700 ? 1 : 2].push(q); }
+  F.forEach((L, k) => { if (!L.length) return; const q = setja(new T3.InstancedBufferGeometry(), net(k)), B = new Float32Array(L.length * 3); for (let i = 0; i < L.length; i++) B.set([Math.random() * 6.283, 19 + Math.random() * 7, Math.random() * 2 - 1], i * 3); q.setAttribute('a', new T3.InstancedBufferAttribute(new Float32Array(L.flat()), 4)); q.setAttribute('b', new T3.InstancedBufferAttribute(B, 3)); q.instanceCount = L.length;
+    const o = new T3.Mesh(q, new T3.ShaderMaterial({ side: 2, uniforms: U, fragmentShader: LITUR, vertexShader: BASE + `attribute vec2 hl;attribute vec4 a;attribute vec3 b;uniform float t,dreif;uniform vec3 off,mid;mat2 sn(float h){return mat2(cos(h),-sin(h),sin(h),cos(h));}
+void main(){P=position;H=hl;kv=b.x;vec3 p=position,n=normal;slattur(p,n,hl,t*b.y+b.x,1.);mat2 r=sn(sin(t*.8+b.x*3.)*.22+dreif*b.z*.8),k=sn(b.z*.16+dreif*b.z*2.2),l=sn(sin(t*.6+b.x)*.10-.06);p.xy=r*p.xy;n.xy=r*n.xy;p.yz=l*p.yz;n.yz=l*n.yz;p.xz=k*p.xz;n.xz=k*n.xz;
+vec3 q=a.xyz+vec3(sin(t*.9+b.x),sin(t*1.3+b.x*2.)*.7,cos(t*.8+b.x*3.))*.9;q+=(q-mid)*dreif*1.6+vec3(sin(b.x*9.),abs(cos(b.x*7.))*.9,cos(b.x*5.))*dreif*70.;vec4 w=vec4(vec3(p.z,p.y,-p.x)*a.w+q+off,1.);N=vec3(n.z,n.y,-n.x);W=w.xyz;fj=length(cameraPosition-W);gl_Position=projectionMatrix*viewMatrix*w;}` })); o.frustumCulled = false; g.add(o); });
+  g.U = U; g.fjoldi = F.map(L => L.length); g.burt = () => { for (const o of g.children) { o.geometry.dispose(); o.material.dispose(); } }; return g; };
+/* Einn fugl í bestu gæðum. U.f er staðan í vængjatakinu, U.m hversu stórt það er og U.al gegnsæið */
+const GLAEST = `uniform float f,m,hv;attribute vec2 hl;
+/* Sá hvíti er rennilegri: grennri búkur, lengri háls og stél, lengri og oddmjórri vængir */
+void glaest(inout vec3 p){if(hl.x>1.9&&hl.x<2.6){float s=hl.y,x=abs(p.x)-.10;p.x=sign(p.x)*(.092+x*1.30);p.z=(p.z-.10)*(1.06-.14*s)+.10-.10*s*s;}
+ else{float z=p.z,k=smoothstep(.06,.42,z),b=1.-.17*smoothstep(.40,.20,z)-.07*exp(-pow((z-.27)/.075,2.));p.x*=b;p.y=(p.y-.01)*b+.01+.035*k;p.z+=.085*k-.13*smoothstep(-.22,-.60,z);if(z>.40){p.x*=.95;p.y=(p.y-.10)*.96+.10;}}}`;
+LUNDAR.einn = hvitur => { const U = ein(), o = new T3.Mesh(setja(new T3.BufferGeometry(), net(0)), new T3.ShaderMaterial({ side: 2, transparent: true, uniforms: U, fragmentShader: LITUR, vertexShader: BASE + GLAEST + `void main(){P=position;H=hl;kv=0.;vec3 p=position,n=normal;if(hv>.5)glaest(p);slattur(p,n,hl,f,m);vec4 w=modelMatrix*vec4(p,1.);N=mat3(modelMatrix)*n;W=w.xyz;fj=length(cameraPosition-W);gl_Position=projectionMatrix*viewMatrix*w;}` })); U.hv.value = hvitur ? 1 : 0; o.frustumCulled = false; const g = new T3.Group(); g.add(o); g.U = U; g.burt = () => { o.geometry.dispose(); o.material.dispose(); }; return g; };
+}

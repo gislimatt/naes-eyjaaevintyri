@@ -41,7 +41,7 @@ PERS.hafdis = () => {
   /* Skærin í hægri hendi */
   const Q = new T3.Group(); Q.add(mesh(skaeri())); Q.position.set(-.004, -.345, .050); Q.rotation.set(1.45, 0, -.55); Q.scale.setScalar(1.25); k.elb[1].add(Q);
   k.g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return k; };
-PERS.hafdisLifir = (k, dt, t) => { PERS.hreyfa(k, { t, dt, sp: 0, f: 0, carrying: false, ham: '', stig: 0, vind: [0, 0] }); k.bolur.rotation.set(0, sin(t * .5) * .03, -.022); k.head.rotation.set(.0 + sin(t * .7) * .025, -.10 + sin(t * .4) * .08, .055); PERS.hond(k, 0, -.222, .055, .085, .80); PERS.hond(k, 1, .262, .29 + sin(t * 2) * .008, .215, .55); k.merki = [k.aL.rotation.x, k.aR.rotation.x, k.lL.rotation.x, k.lR.rotation.x]; PERS.live(k, t + .7, 0); };
+PERS.hafdisLifir = (k, dt, t) => { PERS.hreyfa(k, { t, dt, sp: 0, f: 0, carrying: false, ham: '', stig: 0, vind: [0, 0] }); k.bolur.rotation.set(0, sin(t * .5) * .03, -.022); k.head.rotation.set(.0 + sin(t * .7) * .025, -.10 + sin(t * .4) * .08, .055); PERS.hond(k, 0, -.222, .055, .085, .80); PERS.hond(k, 1, .262, .29 + sin(t * 2) * .008, .215, .55); if (k.veifar) { const u = sin(t * 7) * .06; PERS.hond(k, 1, .33 + u, .93, .10, .5); k.aR.rotation.z += sin(t * 7) * .10; } k.merki = [k.aL.rotation.x, k.aR.rotation.x, k.lL.rotation.x, k.lR.rotation.x]; PERS.live(k, t + .7, 0); };
 
 /* ---------- Stofan ---------- */
 const O = SJAMPO.O = { x: 0, y: 360, z: 0 }, SP = 1.42, HER = V(-2.05, 0, -.62), KR = V(-2.92, 0, -1.72); let rum = null, haf = null, sm = null, spM, rt, vc, dimm = [], tl = 0;

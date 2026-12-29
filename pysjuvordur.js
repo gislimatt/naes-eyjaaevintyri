@@ -24,7 +24,7 @@ PERS.loa = () => {
   B.push([kassi(.5), shade(PLOMA, -.16), .135, .02, .150, -.1, .55, 0, .062, .058, .018], [ball(.05, 10), '#b9c9d2', .135, .100, .150, 0, .5, .25, .55, 1.35, .35], [ball(.034, 8), '#93a8b5', .152, .172, .143, 0, .5, .25, 1.1, .6, .3], [ball(.008, 6), '#22262c', .128, .078, .172]);
   k.bolur.add(mesh(B));
   /* Pysja með umbúðir situr í hárinu eins og í hreiðri */
-  const C = PERS.chick(), c = C.g; ATHVARF.merkja(C, 'v'); c.scale.setScalar(1.6); c.position.set(-.16, .90, -.10); c.rotation.set(-.04, -.30, .10); H.add(c); k.pysja = c;
+  const C = PERS.chick(), c = C.g; ATHVARF.merkja(C, 'v'); c.scale.setScalar(1.6); c.position.set(-.20, .62, .66); c.rotation.set(.10, .10, .10); H.add(c); k.pysja = c;
   k.g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return k; };
 /* Hlær: höfuð og axlir hristast, hendur saman eða önnur upp í hárið til pysjunnar */
 PERS.loaLifir = (k, dt, t, hlaer = 1) => { PERS.hreyfa(k, { t, dt, sp: 0, f: 0, carrying: false, ham: '', stig: 0, vind: [.4, .2] }); const h = hlaer * sin(t * 13) * .012; k.bolur.rotation.set(-.03 + h, 0, -.05); k.head.rotation.set(-.06 - h * 2, -.14 + sin(t * .6) * .10, -.10); k.lL.rotation.set(-.10, -.3, -.12); k.lR.rotation.set(-.02, .3, .10);

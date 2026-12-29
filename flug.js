@@ -29,8 +29,9 @@ const off = () => st.a - st.wind;
 FLUG.aim = d => { if (st.phase === 'aim') st.a = clamp(st.a + d, st.sea - REACH, st.sea + REACH); };
 FLUG.ok = () => abs(off()) <= st.tol;
 
-/* Kastið: gæðin ráðast af stefnunni (á miðju græna svæðisins er best) og vindhviðunni */
-FLUG.throw = long => { const good = FLUG.ok(), q = good ? .5 * (1 - abs(off()) / st.tol) + .5 * st.gust : 0; Object.assign(st, { phase: 'fly', t: 0, good, q, stars: good ? q > .72 ? 3 : q > .42 ? 2 : 1 : 0, shot: '', said: 0, slow: 1, wa: st.wind });
+/* Kastið: gæðin ráðast af stefnunni (á miðju græna svæðisins er best) og vindhviðunni. Ein stjarna er auðveld, tvær þurfa gott kast,
+   þrjár eru sjaldgæfar: nánast á miðjunni og í sterkustu hviðunni (Gísli 28.12.) */
+FLUG.throw = long => { const good = FLUG.ok(), mid = good ? 1 - abs(off()) / st.tol : 0, q = good ? .5 * mid + .5 * st.gust : 0; Object.assign(st, { phase: 'fly', t: 0, good, q, stars: good ? mid > .86 && st.gust > .86 ? 3 : q > .56 ? 2 : 1 : 0, shot: '', said: 0, slow: 1, wa: st.wind });
   const H = at.y; st.metres = good ? Math.round(110 + 640 * q ** 1.3 + H * 6) : 0; st.long = good && long(st.metres); st.end = good ? st.long ? FULL : SHORT : 3.1;
   const sea = a => { let d = 2; while (d < 26 && terrain(at.x + sin(a) * d, at.z + cos(a) * d) > -.4) d += .5; return d; }; let d = sea(st.a); while (d > 17 && abs(st.a - st.sea) > .04) { st.a = lerp(st.a, st.sea, .15); d = sea(st.a); } st.shore = d; // aldrei kastað upp á land
   const up = 7 + st.stars * 4; st.k = good ? [[0, .8, H + 1.4], [.55, 3, H + 4.3], [1.25, max(6.5, d * .62), H + 1.9], [2, max(11, d + 2), 1.7 + H * .06], [2.7, max(18, d + 9), 2.1 + H * .12], [3.8, d + 25, 8 + H * .3], [5.2, d + 46, up + 2 + H * .3], [7.4, d + 84, up + 8 + H * .3], [9, d + 114, up + 10 + H * .3]]

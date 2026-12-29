@@ -11,18 +11,17 @@ KAFLI.LINUR = [
   [26.4, 'Allir hinir eltu hann.'],
   [30.8, 'Amma mín sagði að hann gæti ekki dáið.'],
   [38.2, 'En svo einn daginn var hann horfinn.'],
-  [44.4, 'Sumir segja að hann sofi einhvers staðar.'],
-  [50.2, 'Enginn veit af hverju.'],
-  [54.5, 'Og síðan hefur himinninn verið svona.'],
-  [60.9, 'Nánast…'],
-  [64.1, 'Nánast… tómur.'],
-  [67.4, 'Jæja, elskan. Nú fer að dimma'],
-  [72.4, 'og þá lenda pysjurnar í bænum'],
-  [75.3, 'því þær halda að ljósin í bænum séu sjórinn,'],
-  [79.9, 'eftir að þær fara útúr lundaholunum í fyrsta sinn.'],
-  [89.1, 'Þær eru ekkert rosalega góðar að fljúga.'],
-  [97.1, 'Reyndu þitt besta að bjarga þeim…'],
-  [103.8, '']];
+  [44.4, 'Enginn veit af hverju.'],
+  [48.7, 'Og síðan hefur himinninn verið svona.'],
+  [55.1, 'Nánast…'],
+  [58.3, 'Nánast… tómur.'],
+  [61.6, 'Jæja, elskan. Nú fer að dimma'],
+  [66.6, 'og þá lenda pysjurnar í bænum'],
+  [69.5, 'því þær halda að ljósin í bænum séu sjórinn,'],
+  [74.1, 'eftir að þær fara útúr lundaholunum í fyrsta sinn.'],
+  [83.3, 'Þær eru ekkert rosalega góðar að fljúga.'],
+  [91.3, 'Reyndu þitt besta að bjarga þeim…'],
+  [98.0, '']];
 {
 const T3 = THREE, { ball, spun, mesh, shade } = PERS.tools, { sin, cos, PI, min, max, abs, atan2 } = Math;
 const clamp = (x, a = 0, b = 1) => min(b, max(a, x)), mjuk = t => { t = clamp(t); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
@@ -67,16 +66,20 @@ const skuggi = v => { const e = document.querySelector('#kmynd .skuggi'); if (e)
 
 /* Röddin er sótt þegar byrjað er á nýrri sögu og fer í gang um leið og hún er tilbúin, á réttum stað miðað við myndina */
 let R = null;
-KAFLI.saekjaRodd = () => { if (R) return; R = { u: null, ac: null, s: null }; if (KAFLI.RODD) return; const e = document.createElement('script'); e.src = 'rodd-bobba.js'; e.onerror = () => { R = null; }; document.head.append(e); };
+let sott = 0; /* 0 ekki byrjað, 1 í gangi, 2 komin, 3 gafst upp */
+/* Skráin er stór: hún er sótt um leið og sagan er á forsíðunni, og reynt aftur ef sambandið dettur út */
+KAFLI.saekjaRodd = () => { R ||= { u: null, ac: null, s: null }; if (KAFLI.RODD) { sott = 2; return; } if (sott === 1) return; sott = 1; let n = 0; const reyna = () => { const e = document.createElement('script'); e.src = 'rodd-bobba.js' + (n ? '?r=' + n : ''); e.onload = () => { sott = KAFLI.RODD ? 2 : 3; }; e.onerror = () => { e.remove(); if (++n < 6) setTimeout(reyna, 700 * n); else sott = 3; }; document.head.append(e); }; reyna(); };
+/* Á atriðið að bíða? Já, á meðan röddin er á leiðinni og kveikt er á hljóði */
+const bidur = () => { const h = G.hljod(); return !!(R && h.a && h.AC && h.AC.state === 'running' && !R.b && !R.villa && sott !== 3); };
 const thegja = () => { if (R && R.s) { try { const n = R.ac.currentTime; R.g.gain.setTargetAtTime(0, n, .05); R.s.stop(n + .3); } catch (e) { /* þegar hætt */ } } R = null; G.daufa(1); };
 const rodd = nu => { const h = G.hljod(); if (!R || !h.AC || !KAFLI.RODD) return null; if (!R.u) { R.u = 1; const b = Uint8Array.from(atob(KAFLI.RODD), c => c.charCodeAt(0)), q = R; h.AC.decodeAudioData(b.buffer, x => { q.b = x; }, () => { q.villa = 1; }); }
-  if (!R.b || h.AC.state !== 'running') return null; if (R.ac !== h.AC) { if (nu > R.b.duration - .5) return null; R.ac = h.AC; R.g = h.AC.createGain(); R.s = h.AC.createBufferSource(); R.s.buffer = R.b; R.s.connect(R.g).connect(h.UT); R.g.gain.setValueAtTime(0, h.AC.currentTime); R.g.gain.linearRampToValueAtTime(1.15, h.AC.currentTime + .08); R.s.start(0, max(0, nu)); R.t0 = h.AC.currentTime - nu; G.daufa(.38); } const t = h.AC.currentTime - R.t0; return t < R.b.duration ? t : null; };
+  if (!R.b || h.AC.state !== 'running') return null; if (R.ac !== h.AC) { if (nu > R.b.duration - .5) return null; R.ac = h.AC; R.g = h.AC.createGain(); R.s = h.AC.createBufferSource(); R.s.buffer = R.b; R.s.connect(R.g).connect(h.TAL || h.UT); R.g.gain.setValueAtTime(0, h.AC.currentTime); R.g.gain.linearRampToValueAtTime(1.15, h.AC.currentTime + .08); R.s.start(0, max(0, nu)); R.t0 = h.AC.currentTime - nu; G.daufa(.38); } const t = h.AC.currentTime - R.t0; return t < R.b.duration ? t : null; };
 
 /* Sama sjónarhornið yfir bæinn þrisvar: fullur himinn, og svo tómur */
 const BAER = { hetja: 0, midja: [-60, -110], p: [-70, 8.9, -88], q: [40, 46, -330], timi: .88 };
 const simi = () => innerWidth < innerHeight, taeki = n => Math.round(n * (G.lettur && G.lettur() ? .6 : 1));
 KAFLI.opnun = (g, end) => { G = g; KAFLI.saekjaRodd(); byggja(); const L = KAFLI.LINUR, b = C0 ||= svid(), P = [b.x, b.z], KV = .965, T = i => L[i + 1][0] - L[i][0], s = (i, o) => ({ T: T(i), txt: L[i][1], ...o }), bk = (i, p, q, p2, q2, A, o = {}) => s(i, { timi: KV, midja: P, p: C(...p), q: C(...q), p2: C(...p2), q2: C(...q2), upd: aBekk(A), beint: 1, vidd: 50, ...o, inn: () => { S.g.visible = true; skuggi(0); if (o.inn) o.inn(); } });
-  const burt = f => () => { S.g.visible = false; if (f) f(); }, HV = [-21, 62.4, -257], HAF = { midja: [-30, -200], vidd: 74 }, af = () => { S.ger2.visible = S.hv.visible = false; }, pv = KAFLI.pysjaVidLjos(T(15), T(16));
+  const burt = f => () => { S.g.visible = false; if (f) f(); }, HV = [-21, 62.4, -257], HAF = { midja: [-30, -200], vidd: 74 }, af = () => { S.ger2.visible = S.hv.visible = false; }, pv = KAFLI.pysjaVidLjos(T(14), T(15));
   const hvitt = n => burt(() => { S.ger2 ||= ger(taeki(5000), () => { const d = Math.random() ** .75 * 190 + 4, w = 3 + d * .55, v = Math.random() * 2 - 1; return [-23 - d, 62 + v * w * .5 + d * .05, -262 + (Math.random() * 2 - 1) * w, (1.35 + Math.random() * .8) * (1 + d * .004)]; }); S.ger2.visible = true; if (!S.hv) { S.hv = hviti(); S.hv.scale.setScalar(3.1); G.scene.add(S.hv); } S.hv.visible = true; if (n) G.jingle([523, 784]); });
   /* Myndavélin fylgir hvíta lundanum á flugi */
   const elta = (n, p, q, a = 0) => ({ p: [p[0] + a * 1.9, p[1], p[2]], q: [q[0] + a * 1.9, q[1], q[2]], p2: [p[0] + (a + n) * 1.9, p[1] + .4, p[2] - 1], q2: [q[0] + (a + n) * 1.9, q[1] + .3, q[2]] });
@@ -88,17 +91,16 @@ KAFLI.opnun = (g, end) => { G = g; KAFLI.saekjaRodd(); byggja(); const L = KAFLI
     s(4, { ...HAF, timi: .735, ...elta(T(4), [-14, 66, -243], simi() ? [-26, 61, -262] : [-34, 61, -262], T(3)), jafnt: 1, vidd: 80, inn: hvitt(), upd: t => flug(t + T(3), 0), ut: af }),
     bk(5, [-.55, 1.12, 1.95], [.25, 1.03, 0], [-.4, 1.12, 1.6], [.27, 1.07, 0], [-.58, .02, .62, -.08], { vidd: 40, beint: 0 }),
     s(6, { ...HAF, timi: .80, ...elta(T(6), [-20, 58.5, -238], [-23.5, 63, -262], T(3)), inn: hvitt(), upd: t => flug(t + T(3), mjuk((t - 1.4) / 3.2)), ut: af }),
-    bk(7, [.35, 1.15, 2.5], [0, .95, 0], [.28, 1.12, 2.3], [0, .95, 0], [-.35, .16, .5, .05]),
-    bk(8, [-.4, 1.14, 1.75], [.27, 1.07, 0], [-.36, 1.14, 1.6], [.28, 1.08, 0], [-.5, .10, .55, 0], { vidd: 40, beint: 0, upd: (t, dt) => aBekk([-.45 + sin(clamp((t - .4) / 2.2) * PI * 4) * .16, .10, .55, 0])(t, dt) }),
-    s(9, { ...BAER, timi: .93, q: [40, 58, -330], q2: [40, 48, -330], beint: 1, inn: burt(() => { G.tone(294, 247, 1.6, .03, 'sine'); }) }),
-    s(10, { ...HAF, timi: .93, p: [-20, 58.5, -238], q: [-23.5, 66, -262], p2: [-19, 58.6, -238], q2: [-20, 66.3, -262], jafnt: 1, beint: 1, inn: burt() }),
-    s(11, { ...HAF, timi: .93, p: [-19, 58.6, -238], q: [-20, 66.3, -262], p2: [-18, 58.7, -238], q2: [-16.5, 66.6, -262], jafnt: 1, inn: burt() }),
-    bk(12, [.95, 1.2, 2.7], [-.05, .92, 0], [.75, 1.15, 2.3], [-.05, .95, 0], [-.6, .04, .55, -.02], { timi: .995, beint: 0 }),
-    s(13, { timi: .012, midja: [-60, -190], p: [-6, 50, -236], q: [-90, -4, -60], p2: [-14, 44, -222], q2: [-90, -4, -60], jafnt: 1, beint: 1, inn: burt() }),
-    KAFLI.pysjaYfirBae(T(14), L[14][1]), { ...pv[0], txt: L[15][1] }, { ...pv[1], txt: L[16][1] },
-    bk(17, [1.7, 1.45, 4.9], [-1.0, .95, .1], [1.5, 1.35, 4.3], [-1.0, .95, .1], [-.6, .03, -.55, -.02], { timi: .999, vidd: 62, beint: 0, ...(simi() ? { p: C(-.6, 1.5, 7.4), q: C(-1.15, 1.0, .1), p2: C(-.7, 1.4, 6.8), q2: C(-1.15, 1.0, .1) } : {}), inn: () => { S.gisli.g.visible = true; G.jingle([392, 494, 587]); }, upd: (t, dt) => { aBekk([-.6, .03, -.6, -.02])(t, dt); const u = mjuk((t - .8) / 2), k = S.gisli; k.g.position.set(-2.52, .02, lerp(-.30, .62, u)); k.g.rotation.y = lerp(0, .75, mjuk((t - 2.2) / .9)); PERS.gisliLifir(k, dt, G.clock, t > 3.1 ? 'veifar' : 'stendur', u > 0 && u < 1 ? 1.4 : 0, t * 5); } })];
+    bk(7, [-.4, 1.14, 1.75], [.27, 1.07, 0], [-.36, 1.14, 1.6], [.28, 1.08, 0], [-.5, .10, .55, 0], { vidd: 40, beint: 0, upd: (t, dt) => aBekk([-.45 + sin(clamp((t - .4) / 2.2) * PI * 4) * .16, .10, .55, 0])(t, dt) }),
+    s(8, { ...BAER, timi: .93, q: [40, 58, -330], q2: [40, 48, -330], beint: 1, inn: burt(() => { G.tone(294, 247, 1.6, .03, 'sine'); }) }),
+    s(9, { ...HAF, timi: .93, p: [-20, 58.5, -238], q: [-23.5, 66, -262], p2: [-19, 58.6, -238], q2: [-20, 66.3, -262], jafnt: 1, beint: 1, inn: burt() }),
+    s(10, { ...HAF, timi: .93, p: [-19, 58.6, -238], q: [-20, 66.3, -262], p2: [-18, 58.7, -238], q2: [-16.5, 66.6, -262], jafnt: 1, inn: burt() }),
+    bk(11, [.95, 1.2, 2.7], [-.05, .92, 0], [.75, 1.15, 2.3], [-.05, .95, 0], [-.6, .04, .55, -.02], { timi: .995, beint: 0 }),
+    s(12, { timi: .012, midja: [-60, -190], p: [-6, 50, -236], q: [-90, -4, -60], p2: [-14, 44, -222], q2: [-90, -4, -60], jafnt: 1, beint: 1, inn: burt() }),
+    KAFLI.pysjaYfirBae(T(13), L[13][1]), { ...pv[0], txt: L[14][1] }, { ...pv[1], txt: L[15][1] },
+    bk(16, [1.7, 1.45, 4.9], [-1.0, .95, .1], [1.5, 1.35, 4.3], [-1.0, .95, .1], [-.6, .03, -.55, -.02], { timi: .999, vidd: 62, beint: 0, ...(simi() ? { p: C(-.6, 1.5, 7.4), q: C(-1.15, 1.0, .1), p2: C(-.7, 1.4, 6.8), q2: C(-1.15, 1.0, .1) } : {}), inn: () => { S.gisli.g.visible = true; G.jingle([392, 494, 587]); }, upd: (t, dt) => { aBekk([-.6, .03, -.6, -.02])(t, dt); const u = mjuk((t - .8) / 2), k = S.gisli; k.g.position.set(-2.52, .02, lerp(-.30, .62, u)); k.g.rotation.y = lerp(0, .75, mjuk((t - 2.2) / .9)); PERS.gisliLifir(k, dt, G.clock, t > 3.1 ? 'veifar' : 'stendur', u > 0 && u < 1 ? 1.4 : 0, t * 5); } })];
   const flug = (t, burtu) => { const U = S.ger2.material.uniforms, o = S.hv; U.t.value = t; U.dreif.value = burtu; U.mid.value.set(-60, 64, -262); U.off.value.set(t * 1.9 + burtu * 3, 0, 0); o.position.set(HV[0] + t * 1.9 + burtu * 3, HV[1] + sin(t * 1.4) * .5 - burtu * 7, HV[2]); o.rotation.set(burtu * .25, PI / 2 - .30, sin(t * 1.1) * .08, 'YXZ'); const v = sin(t * (9 - burtu * 6)) * (.55 - burtu * .4); o.v[0].rotation.z = -v - .1; o.v[1].rotation.z = v + .1; const a = 1 - mjuk((burtu - .35) / .6); o.lj.material.opacity = a; o.traverse(m => { if (m.isMesh) m.material.opacity = a; }); };
-  return { M: M1, rodd, end: () => { thegja(); rifa(); skuggi(0); end(); } }; };
+  rodd.bidur = bidur; return { M: M1, rodd, end: () => { thegja(); rifa(); skuggi(0); end(); } }; };
 KAFLI.opnunBurt = () => { rifa(); skuggi(0); };
 KAFLI.opnunSvid = g => { G = g; byggja(); return { S, C, svid, sest, aBekk }; };
 }

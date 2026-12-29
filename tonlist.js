@@ -10,9 +10,12 @@ const TONLIST = (() => {
     F#5:2 D5:1 B4:3 D5:2  B4:2 A4:1 G4:3 B4:2  E5:2 D5:1 B4:3 C#5:2  A4:6 -:2
     B4:2 D5:2 G5:3 F#5:1  F#5:2 E5:1 D5:5  G4:2 B4:2 E5:3 D5:1  C#5:1 D5:1 B4:6
     B4:1 D5:1 G5:2 A5:2 G5:2  F#5:2 E5:4 C#5:2  D5:3 A4:1 F#4:4  D5:6 -:2`);
+  /* Sögustundin í byrjun kafla 1: annað lag en aðalstefið, hlýtt og hægt, svo talið njóti sín (ósk Gísla 28.12.) */
+  const SDAG = 'G D Em Bm G D A A Em Bm G D Em G A D'.split(' '), SMEL = line(`B4:4 D5:2 B4:2  A4:6 -:2  G4:3 A4:1 B4:4  F#4:6 -:2  B4:4 D5:2 E5:2  F#5:4 D5:4  E5:6 D5:2  E5:6 -:2
+    G5:4 F#5:2 E5:2  D5:6 B4:2  B4:3 A4:1 G4:4  A4:6 -:2  G4:2 A4:2 B4:4  D5:4 B4:4  A4:4 C#5:4  D5:6 -:2`);
   /* Svar gítarsins þar sem laglínan hvílir sig */
   const SVAR = { 14: 'D5', 15: 'A4', 30: 'E5', 31: 'C#5', 62: 'C#5', 63: 'E5', 126: 'A4', 127: 'B4' }; for (const k in SVAR) SVAR[k] = hz(SVAR[k]);
-  let C = null, out, dry, verb, timer = 0, next = 0, step = 0, buf = new Map(), bida = [], st = { on: true, ride: 0, hljod: 1, vog: { baer: 1 } }; const w = { baer: 0, hofn: 0, klettur: 0, hraun: 0, sudur: 0, nott: 0, ride: 0, hae: 0 };
+  let C = null, out, dry, verb, timer = 0, next = 0, step = 0, buf = new Map(), bida = [], st = { on: true, ride: 0, hljod: 1, vog: { baer: 1 } }; const w = { baer: 0, hofn: 0, klettur: 0, hraun: 0, sudur: 0, nott: 0, ride: 0, hae: 0, saga: 0 };
   const blaut = (g, k) => { const q = C.createGain(); q.gain.value = k; g.connect(q).connect(verb); }, pan = (g, p) => { if (!p || !C.createStereoPanner) { g.connect(dry); return; } const q = C.createStereoPanner(); q.pan.value = p; g.connect(q).connect(dry); };
   const osc = (type, f, t, end, to, det = 0) => { const o = C.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = det; o.connect(to); o.start(t); o.stop(end); return o; };
   const slegid = (t, v, a, d, k = .25, p = 0) => { const g = C.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0003, t + d); pan(g, p); if (k) blaut(g, k); return g; };
@@ -56,9 +59,10 @@ const TONLIST = (() => {
       if (i === 0) strengir([D[2], D[3], D[4]], t, E * 8, g * .015); if (i === 0 || i === 4) bassi(D[i ? 1 : 0], t, E * 2.4, g * .08); if (m) { strengir([m.f], t, L * .96, g * .046, .06, 2100); if (ut) strengir([m.f / 2], t, L * .96, g * .014, .06, 1300); } else if (i % 2) git(D[3 + i % 3], t, g * .10, -.3, 0, .6);
       if (i % 2 === 0) { const k = i === 0 ? 1 : .75; tre(t, g * .085 * k, 330, -.2); tre(t + E * .62, g * .060 * k, 420, .1); tre(t + E * 1.24, g * .070 * k, 370, .25); } }
     if ((g = w.nott * 1.45) > .03) { if (i === 0) { pudi([N[2], N[3], N[4]], t, E * 8, g * .011); dos(N[2] * 2, t, g * .060, -.3); } if (i === 3) dos(N[4] * 2, t + .01, g * .036, .3); if (i === 6 && bar % 2 === 0) dos(N[3] * 4, t, g * .020, .5); if (m) dos(m.f * 2, t + (jit(step, 3) + .5) * .014, g * .098, .05); }
+    if ((g = w.saga) > .03) { const H = CH[SDAG[bar]], q = SMEL.find(q => q.t === s); if (i === 0) { strengir([H[2], H[3]], t, E * 8, g * .012, .9, 800); bassi(H[0], t, E * 6, g * .06); } if (i % 2 === 0) git(H[[1, 3, 4, 3][i >> 1]], t + .01, g * (i ? .10 : .15), -.25, 0, 1.6); if (q) { git(q.f, t, g * .24, .15, 0, q.l * E + .2); if (q.l > 3) dos(q.f, t + .01, g * .035, .3); } }
     if ((g = w.ride) > .1) { if (i % 2 === 0) bassi(D[i === 6 ? 1 : 0], t, E * .8, g * .11); if (i === 0 || i === 4) tromma(t, g * .26); if (i === 2 || i === 6) tromma(t, g * .14, 210, .1, .13); tre(t, g * (i % 2 ? .018 : .030), 1250); } // á ferð
     step++; };
-  const stilla = k => { const v = st.vog, n = v.nott || 0; for (const q in w) { const m = q === 'ride' ? st.ride ? 1 : 0 : q === 'nott' || q === 'hae' ? v[q] || 0 : (v[q] || 0) * (1 - n * .92); w[q] += (m - w[q]) * k; } };
+  const stilla = k => { const v = st.vog, n = v.nott || 0; for (const q in w) { const m = q === 'ride' ? st.ride ? 1 : 0 : q === 'saga' || q === 'nott' || q === 'hae' ? v[q] || 0 : (v[q] || 0) * (1 - n * .92); w[q] += (m - w[q]) * k; } };
   const init = (ctx, dest) => { C = ctx; buf = new Map(); out = C.createGain(); out.gain.value = 0; const cp = C.createDynamicsCompressor(); cp.threshold.value = -15; cp.ratio.value = 2.5; out.connect(cp).connect(dest || C.destination); dry = C.createGain(); dry.connect(out); verb = C.createGain(); const lp = C.createBiquadFilter(), vg = C.createGain(); lp.type = 'lowpass'; lp.frequency.value = 2400; vg.gain.value = .32; verb.connect(lp);
     for (const [d0, p0] of [[.113, -.6], [.171, .6], [.263, 0]]) { const d = C.createDelay(.5), f = C.createGain(); d.delayTime.value = d0; f.gain.value = .43; lp.connect(d); d.connect(f).connect(d); if (C.createStereoPanner) { const p = C.createStereoPanner(); p.pan.value = p0; d.connect(p).connect(vg); } else d.connect(vg); } vg.connect(out); // bergmál: þrjú endurköst
     bida = []; for (const k of new Set(DAG)) for (const f of CH[k]) bida.push([f, 0]); for (const m of MEL) bida.push([m.f, 1]); stilla(1); next = C.currentTime + .15; };

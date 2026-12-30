@@ -86,6 +86,10 @@ const M = {
   'Ég fann tíu pysjur! Eða tvær. En þær voru stórar!': 'I found ten pufflings! Or two. But they were big!',
   'Hún fór þangað! ... Djók. Hún er hérna.': 'She went that way! ... Kidding. She is right here.',
   'Þú': 'You',
+  'Hús, bryggjur, net og fjórhjól hverfa ekki lengur í síma.': 'Houses, piers, nets and the quad bike no longer disappear on phones.',
+  'Örin sem vísar veginn sést miklu betur.': 'The arrow that shows the way is much easier to see.',
+  'Þú sérð þig í speglinum hjá Hafdísi þegar þú velur greiðslu.': 'You can see yourself in the mirror at Hafdís\' when you pick a hairstyle.',
+
   'Lágur pallur er kominn framan við Lundakofann. Þar er gott að standa og horfa á lundana.': 'There is now a low deck in front of the puffin hut. It is a good place to stand and watch the puffins.',
   'Hafdís tekur á móti þér við dyrnar á Sjampó.': 'Hafdís now greets you at the door of Sjampó.',
   'Leikurinn birtist strax þegar hann er tilbúinn.': 'The game appears as soon as it is ready.',

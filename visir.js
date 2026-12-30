@@ -20,7 +20,7 @@ VISIR.init = g => { G = g; const s = document.createElement('style'); s.textCont
 const mynd = (hver, txt, end) => { const M = ANDLIT[hver], c = $('#visirtal'); c.classList.toggle('ein', !M); if (M) { const h = c.querySelector('.hugsun'); h.querySelector('img').src = M[0]; } c.querySelector('p').textContent = txt; endir = end; opnad = performance.now(); G.setMode('visir'); c.hidden = false; G.pip(); }; let opnad = 0;
 VISIR.heyra = (hver, txt, o = {}) => { V = { k: hver + txt, hver, txt, eftir: o.eftir ?? 20, mark: o.mark }; };
 /* Pysjan segir eitt af öðru: L = ['setning', ...] */
-VISIR.segir = (L, end) => { L = [].concat(L); const n = () => L.length ? mynd(null, L.shift(), n) : (G.setMode('play'), end && end()); n(); };
+VISIR.segir = (L, end) => { L = [].concat(L); const n = () => L.length ? mynd(null, L.shift(), n) : KYNNING.tharf('Klessa') ? KYNNING.syna('Klessa', () => { G.setMode('play'); if (end) end(); }) : (G.setMode('play'), end && end()); n(); };
 VISIR.opna = () => { if (!nu || G.mode !== 'play') return; const q = nu; G.heyrt(q.k); $('#visir').classList.remove('ny'); $('#visirpip').hidden = true; mynd(q.hver, q.txt, () => { G.setMode('play'); if (V === q) V = null; const m = q.mark && q.mark(); if (m) G.visa(m); }); };
 VISIR.loka = () => { if (performance.now() - opnad < 250) return; const f = endir; $('#visirtal').hidden = true; endir = null; if (f) f(); };
 /* Augun lokast á meðan takkanum er haldið og þá verður tístið að orðum. Sleppi maður of snemma heyrist bara píp; eftir tvær tilraunir lokast þau sjálf */

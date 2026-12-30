@@ -42,7 +42,7 @@ const PITCHES = [[-314, 50, 0, true], [-270, 60, PI / 2], [-396, 110, PI / 2]]; 
 const PADS = [[-314, 56, 26, 21], [-5.6, 155.4, 8, 6], [237, 245.6, 12, 12], [-528, -112, 34, 26], [40, 704, 12, 8], [213, -169, 7, 6], [-324, 1800, 9, 9], [-36, 212, 21, 16], [-270, 60, 10, 15], [-396, 110, 10, 15], [-240, -156, 11, 16, 3.1]]; W.SPRANGPAD = 3.1; // síðasti: flötin undir Spröngunni
 const smoothH = (x, z, r) => {  let a = 0, n = 0; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const [h, l] = demAt(HEIMAEY, x + i * r, z + j * r); a += h * l; n += l; } return n ? a / n : 0; };
 /* Nákvæm mæling af Heimakletti, Miðkletti og Ystakletti tekur við af grófu gögnunum */
-const KH = (() => { const b = atob(KLETTUR.d), a = new Float32Array(b.length / 2); for (let i = 0; i < a.length; i++) a[i] = (b.charCodeAt(i * 2) | b.charCodeAt(i * 2 + 1) << 8) / 10; KLETTUR.n = a.length / KLETTUR.w; HEIMAKL.skerpa(a, KLETTUR, vnoise); return a; })();
+const KH = (() => { const b = atob(KLETTUR.d), a = new Float32Array(b.length / 2); for (let i = 0; i < a.length; i++) a[i] = (b.charCodeAt(i * 2) | b.charCodeAt(i * 2 + 1) << 8) / 10; KLETTUR.n = a.length / KLETTUR.w; HEIMAKL.skerpa(a, KLETTUR, vnoise); KLETTSH.grafa(a, KLETTUR); return a; })();
 const klettAt = (x, z) => { const k = KLETTUR, u = (x - k.x) / k.c, v = (z - k.z) / k.c, i = min(k.w - 2, max(0, floor(u))), j = min(k.n - 2, max(0, floor(v))), a = clamp(u - i), b = clamp(v - j), q = j * k.w + i; return lerp(lerp(KH[q], KH[q + 1], a), lerp(KH[q + k.w], KH[q + k.w + 1], a), b); };
 const klettW = (x, z) => clamp(min(x - KLETTUR.x, KLETTUR.x + (KLETTUR.w - 1) * KLETTUR.c - x, z - KLETTUR.z, KLETTUR.z + (KLETTUR.n - 1) * KLETTUR.c - z) / 6);
 /* Blátindur og Há: nákvæmari hæð úr fjoll.js. Í bröttum hlíðum bætast við klettarif og syllur sem mælingin er of gróf til að sýna, og hvassir tindar */
@@ -143,7 +143,7 @@ W.ground = (x, z, y = 1e9) => { let g = terrain(x, z); for (const s of W.near(x,
 W.pushOut = (p, r = .45) => { for (const s of W.near(p.x, p.z)) if (p.y < s.top - .8 && W.inside(s, p.x, p.z, r)) { const a = p.x - s.x, b = p.z - s.z; let u = a * s.c - b * s.s, v = a * s.s + b * s.c; const du = s.hw + r - abs(u), dv = s.hd + r - abs(v); if (du < dv) u += (u < 0 ? -1 : 1) * du; else v += (v < 0 ? -1 : 1) * dv; p.x = s.x + u * s.c + v * s.s; p.z = s.z - u * s.s + v * s.c; } };
 
 const sign = (txt, w, h, bg, fg) => { const c = document.createElement('canvas'); c.width = 256; c.height = 256 * h / w | 0; const x = c.getContext('2d');
-  x.fillStyle = bg; x.fillRect(0, 0, 256, c.height); x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle'; let s = c.height * .7; x.font = `800 ${s}px "Baloo 2",sans-serif`; const k = x.measureText(txt).width; if (k > 230) x.font = `800 ${s *= 230 / k}px "Baloo 2",sans-serif`;
+  x.fillStyle = bg; x.fillRect(0, 0, 256, c.height); x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle'; let s = c.height * .7; x.font = `800 ${s}px "Grandstander",sans-serif`; const k = x.measureText(txt).width; if (k > 230) x.font = `800 ${s *= 230 / k}px "Grandstander",sans-serif`;
   x.fillText(txt, 128, c.height * .55); return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })); };
 
 /* ---------- Vegir ---------- */

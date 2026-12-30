@@ -179,7 +179,7 @@ const TJ = [-104.9, -62.3, 2.3], tjaldaNott = () => { const g = TJALD.likan(), y
 const BAER = { hetja: 0, midja: [-60, -110], p: [-70, 8.9, -88], q: [40, 46, -330], timi: .88 };
 const simi = () => innerWidth < innerHeight, taeki = n => Math.round(n * (G.lettur && G.lettur() ? .6 : 1));
 /* Grasið og smáhlutirnir í kringum hetjuna eru smíðuð einu sinni, við lendingarstaðinn, og standa kyrr alla myndina. Áður var allt smíðað upp á nýtt í hvert sinn sem klippt var á annan stað og þá hikstaði í símum. Í síðasta skotinu færist það aftur að NÆS í stuttum skrefum */
-const planta0 = STIL.plant; let frost = null; STIL.plant = (x, z) => frost ? planta0(frost[0], frost[1]) : planta0(x, z);
+const planta0 = STIL.plant; let frost = null; STIL.plant = (x, z) => KAFLI.flugGras && KAFLI.flugGras !== 1 ? planta0(...KAFLI.flugGras) : frost ? planta0(frost[0], frost[1]) : planta0(x, z);
 /* Fuglarnir eru teiknaðir í fyrsta rammanum, langt undir jörðinni, svo skjákortið sé búið að taka við þeim */
 let hitun = 0; const hita = f => { frost = [...GRAS]; /* engin blóm þar sem pysjan veltur, þau stingast í gegnum hana */ { const fyrir = new Set(STIL.AUTT); STIL.autt(-104.6, -62.6, 2); for (const k of STIL.AUTT) if (!fyrir.has(k)) autt.push(k); } f(); S.ger1.visible = S.ger2.visible = S.hv.visible = true; S.ger1.U.off.value.set(0, -3000, 0); S.ger2.U.off.value.set(0, -3000, 0); S.hv.position.y = S.pysja.g.position.y = -3000; hitun = 1; S.hv.children[0].onAfterRender = () => { if (hitun === 1) hitun = 2; }; };
 const hitaBuid = () => { if (hitun === 2 && S) hitun = 0, S.ger1.visible = S.ger2.visible = S.hv.visible = S.pysja.g.visible = S.stakur.visible = S.hola.visible = S.tjald2.visible = false; };

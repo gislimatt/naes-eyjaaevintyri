@@ -78,9 +78,11 @@ const smida = scene => { const t0 = performance.now(); C = UTLIT.minnst > 1 ? 5 
   tengja(); dypt(); smidaGrodur(scene); smidaSjo(scene); tilbuin = true; SOLVAFLA.info = { ms: Math.round(performance.now() - t0), reikna: Math.round(t1 - t0), thri: I.length / 3, punktar: n }; };
 
 /* ---------- Gönguland ---------- */
+/* Á brúninni er þakið þunnt og bratt: sá sem gengur þar uppi er ekki kominn undir það fyrr en hann er vel fyrir neðan */
+const undir = (x, y, z) => SOLVAFLA.nidri || les(THAK, x, z) - y > 6;
 const tengja = () => { WT = W.terrain; WG = W.ground; const inni = SOLVAFLA.inni;
   W.terrain = (x, z) => inni(x, z) ? les(SOLVAFLA.nidri ? GOLF : THAK, x, z) : WT(x, z);
-  W.ground = (x, z, y = 1e9) => { if (!inni(x, z)) return WG(x, z, y); let g = y < naest(LOFT, x, z) && y < 90 && naest(LOFT, x, z) < 90 ? les(GOLF, x, z) : W.terrain(x, z); for (const s of W.near(x, z)) if (s.top > g && y >= s.top - .8 && W.inside(s, x, z)) g = s.top; return g; };
+  W.ground = (x, z, y = 1e9) => { if (!inni(x, z)) return WG(x, z, y); let g = y < naest(LOFT, x, z) && y < 90 && naest(LOFT, x, z) < 90 && undir(x, y, z) ? les(GOLF, x, z) : W.terrain(x, z); for (const s of W.near(x, z)) if (s.top > g && y >= s.top - .8 && W.inside(s, x, z)) g = s.top; return g; };
   SOLVAFLA.loft = (x, y, z) => SOLVAFLA.nidri && inni(x, z) && y > naest(LOFT, x, z) - .5;
   const F = W.FJARA; for (let i = F.length - 4; i >= 0; i -= 4) if (inni(F[i], F[i + 1])) F.splice(i, 4);
   const g0 = STIL.grasOK; STIL.grasOK = (x, z) => inni(x, z) ? naest(LOFT, x, z) > 90 && naest(THAK, x, z) > 4.5 && hypot(les(THAK, x + 1, z) - les(THAK, x - 1, z), les(THAK, x, z + 1) - les(THAK, x, z - 1)) < 2.3 : g0(x, z); };
@@ -148,7 +150,7 @@ const naestur = () => { const p = G.pl.p; let b = null, d = 2.5; for (const o of
 SOLVAFLA.adgerd = () => { if (!tilbuin || !G || !SOLVAFLA.nidri || G.pl.swim || !opin()) return null; const b = naestur(); return b && ['Tína söl', () => { if (b.t > 0) return; b.t = 45; stilla(b); G.fekk(b.x, b.y, b.z, TIU); }]; };
 let nidurT = 0;
 /* Er hetjan niðri í flánni eða uppi á brekkunni? */
-const hvar = p => { if (!SOLVAFLA.inni(p.x, p.z)) return false; const l = naest(LOFT, p.x, p.z); if (l < 90) return p.y < l; const [d, w] = seg(FLAIN, p.x, p.z); return d < w + 14 && p.y < 5.5 && naest(THAK, p.x, p.z) < 5.5; };
+const hvar = p => { if (!SOLVAFLA.inni(p.x, p.z)) return false; const l = naest(LOFT, p.x, p.z); if (l < 90) return p.y < l && undir(p.x, p.y, p.z); const [d, w] = seg(FLAIN, p.x, p.z); return d < w + 14 && p.y < 5.5 && naest(THAK, p.x, p.z) < 5.5; };
 SOLVAFLA.skref = dt => { if (!tilbuin || !G) return; const p = G.pl.p; SOLVAFLA.nidri = hvar(p); if (G.mode !== 'play' || !G.me) return; for (const o of BRUSKAR) if (o.t > 0) { o.t = max(0, o.t - dt); if (o.t < 6) stilla(o); }
   if (SOLVAFLA.nidri && G.pl.on && !G.pl.swim && !opin()) { if ((nidurT += dt) > .7) { nidurT = 0; G.upp(UPP[0], UPP[1]); } } else nidurT = 0; };
 SOLVAFLA.draw = dt => { if (!tilbuin) return; SOLVAFLA.skref(dt); const m = UTLIT.lettur_hamur ? efniL : efni; if (net.material !== m) net.material = m; const c = G ? G.cam.position : null; if (!c) return; const d = hypot(c.x + 360, c.z - 1645); bunkar[0].visible = d < 150; bunkar[0].count = floor(bunkar[0].instanceMatrix.count * (d < 45 ? 1 : d < 80 ? .6 : .35)); bunkar[1].visible = d < 130; bunkar[2].visible = d < 190; const inn = SOLVAFLA.nidri && naest(LOFT, G.pl.p.x, G.pl.p.z) < 90 ? 1 : SOLVAFLA.nidri ? .35 : 0; auga.value += (inn - auga.value) * min(1, dt * 1.6); for (const o of bunkar) o.material.color.setScalar(.50 + .85 * auga.value); };

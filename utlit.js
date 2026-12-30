@@ -53,8 +53,8 @@ const ca = C(0), cb = C(0), litir = t => { let i = 0; while (i < DAGUR.length - 
 /* ---------- Jörðin ---------- */
 UTLIT.kofi = { value: new THREE.Vector4(0, 0, 0, 999) };
 const jordEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors: true }); m.onBeforeCompile = s => { Object.assign(s.uniforms, { T: U.T, gmap: U.gmap, camP: U.camP, langt: UTLIT.langt, hlo: U.low, hmi: U.mid, fjv: U.fjv, letta: U.letta, kofi: UTLIT.kofi });
-  s.vertexShader = 'varying vec3 vW,vN2;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;vN2=normal;');
-  s.fragmentShader = 'varying vec3 vW,vN2;uniform vec4 kofi;uniform float T,langt;uniform vec3 camP,hlo,hmi;uniform float fjv;float flodl(vec2 p){return fjv*1.25*smoothstep(215.,125.,length(p-vec2(0.,1535.)));}uniform sampler2D gmap;\n' + NOISE + LAND + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  s.vertexShader = 'attribute vec2 hk;varying vec2 vHk;varying vec3 vW,vN2;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;vN2=normal;vHk=hk;');
+  s.fragmentShader = 'float hkT=0.;varying vec2 vHk;varying vec3 vW,vN2;uniform vec4 kofi;uniform float T,langt;uniform vec3 camP,hlo,hmi;uniform float fjv;float flodl(vec2 p){return fjv*1.25*smoothstep(215.,125.,length(p-vec2(0.,1535.)));}uniform sampler2D gmap;\n' + NOISE + LAND + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
  {vec2 kq=vW.xz-kofi.xy;vec2 kr=abs(vec2(kq.x*cos(kofi.z)-kq.y*sin(kofi.z),kq.x*sin(kofi.z)+kq.y*cos(kofi.z)));if(kr.x<3.78&&kr.y<2.38&&vW.y>kofi.w)discard;} // brekkan gengur ekki inn í lundakofann
  {vec3 c=diffuseColor.rgb;vec3 N=normalize(vN2);float up=N.y,dn=length(camP-vW);float nk=1.-smoothstep(30.,140.,dn),mk=1.-smoothstep(160.,900.,dn);
  float green=smoothstep(.02,.12,c.g-c.r),redd=smoothstep(.14,.30,c.r-c.g);
@@ -64,30 +64,31 @@ const jordEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors:
  float st1=vn(vec2(hx*.16+sk,vW.y*.020)),st2=vn(vec2(hx*.52+sk*2.,vW.y*.055+hx*.23+4.)),st3=vn(vec2(hx*1.5+vW.y*.12,vW.y*.13-hx*.55+9.));
  float lag=vn(vec2(hx*.03,vW.y*.10+st1*1.4+hx*.05)),lag2=.5;
  float b=st1*.52+st2*.30+st3*.18*mk+(lag-.5)*.16;
- vec3 rk=mix(vec3(.345,.315,.325),vec3(.500,.440,.385),smoothstep(.24,.52,b));rk=mix(rk,vec3(.630,.565,.480),smoothstep(.44,.72,b));rk=mix(rk,vec3(.720,.665,.570),smoothstep(.60,.84,b)*.7);
+ vec3 rk=vec3(.45,.40,.36);if(vHk.y<.99){rk=mix(vec3(.345,.315,.325),vec3(.500,.440,.385),smoothstep(.24,.52,b));rk=mix(rk,vec3(.630,.565,.480),smoothstep(.44,.72,b));rk=mix(rk,vec3(.720,.665,.570),smoothstep(.60,.84,b)*.7);
  rk=mix(rk,vec3(.285,.265,.300),smoothstep(.36,.16,st2)*mk*.45);rk*=1.-.10*smoothstep(.60,.80,lag2)*mk*smoothstep(.45,.7,st1);rk*=.92+.16*fine*nk+.08*(1.-nk);
  {float l1=vn(vec2(hx*.035+3.+vW.y*.008,vW.y*.030-hx*.017)),l2=vn(vec2(hx*.11+17.,vW.y*.018+hx*.05));rk=mix(rk,rk*vec3(1.17,.97,.77),smoothstep(.45,.78,l1)*.80);rk=mix(rk,rk*vec3(.74,.72,.94),smoothstep(.48,.20,l1)*.70);rk=mix(rk,vec3(.480,.285,.190),smoothstep(.62,.84,l2)*.55);}
  if(vW.z>1900.)rk=mix(rk,rk*vec3(.50,.50,.54),smoothstep(-1010.,-985.,vW.x)*smoothstep(-745.,-770.,vW.x)); // Suðurey: nær svart berg
  if(vW.x>1250.)rk=mix(rk,vec3(.80,.78,.72),smoothstep(.50,.72,st1*.6+st2*.4)*smoothstep(6.,14.,vW.y)*smoothstep(1420.,1360.,vW.x)*smoothstep(-900.,-860.,vW.z)*smoothstep(-640.,-690.,vW.z)*.7); // Elliðaey: fugladrit
  rk=mix(rk,rk*vec3(.80,.86,1.06),smoothstep(26.,4.,vW.y)*.5);
  rk=mix(rk,vec3(.72,.70,.64),smoothstep(.66,.86,st3*.5+st1*.5)*smoothstep(8.,22.,vW.y)*.32);
- rk=mix(rk,vec3(.27,.34,.16),smoothstep(.40,.62,up+(st2-.5)*.4)*.55*green);
+ rk=mix(rk,vec3(.27,.34,.16),smoothstep(.40,.62,up+(st2-.5)*.4)*.55*green);}
  // gras: sami litur og í stráunum, málað í breiðum dráttum
  vec3 gr=graslitur(vW.xz);float al=vindalda(vW.xz,T);float dr=vn(vec2(dot(vW.xz,vec2(.86,.51))*.55,dot(vW.xz,vec2(-.51,.86))*2.1));
  {float d2=vn(vec2(dot(vW.xz,vec2(.86,.51))*.10+vW.y*.05,dot(vW.xz,vec2(-.51,.86))*.34)),d3=fbm(vW.xz*.018+4.);gr*=.88+.13*smoothstep(.1,.9,d2)+.11*smoothstep(.15,.85,d3);gr=mix(gr,gr*vec3(1.12,1.05,.90),smoothstep(.35,.85,d3)*.6);}gr*=.90+.20*dr*mk+.10*(1.-mk);gr*=1.-.07*smoothstep(.75,.15,mid)*mk;gr+=vec3(.125,.120,.060)*smoothstep(.10,.95,al)*.62*smoothstep(1500.,500.,dn);
  {vec2 g1=vec2(hx*3.1,vW.y*1.0+(vW.x+vW.z)*.35),g2=vec2(hx*6.7+3.,vW.y*2.1+(vW.x-vW.z)*.6);float sg=mix(vn(vW.xz*vec2(1.7,2.6))*.55+vn(vW.zx*vec2(4.1,5.3))*.45,vn(g1)*.55+vn(g2)*.45,smoothstep(.97,.88,up));float nn=1.-smoothstep(6.,34.,dn);gr*=1.+nn*.16*(sg-.5);}
  gr=mix(gr,vec3(.330,.450,.170),(1.-smoothstep(4.,22.,dn))*.65);gr*=mix(.86,1.08,smoothstep(langt*.35,langt*.95,dn));{float hv=vn(vec2(hx*.13+sk*.6,vW.y*.05+2.));float br=smoothstep(.93,.70,up);gr=mix(gr,mix(vec3(.130,.275,.150),vec3(.420,.500,.170),smoothstep(.28,.72,hv)),br*.62);gr=mix(gr,vec3(.360,.225,.150),br*smoothstep(.62,.80,vn(vec2(hx*.21+9.,vW.y*.09)))*.50);}
  float e=up+(st2-.5)*.20*smoothstep(.64,.48,up)+(mid-.5)*.16;float rock=1.-smoothstep(.61,.70,e);
- if(rock>.01&&mk>.01){vec2 kp=vec2(hx,vW.y)+vec2(vn(vW.xy*.7)-.5,vn(vW.zy*.7+5.)-.5)*.9;vec2 f1=flogur(kp*vec2(.42,.17)),f2=flogur(kp*vec2(1.5,.75)+3.);float n2=1.-smoothstep(25.,90.,dn);
+ if(rock>.01&&mk>.01&&vHk.y<.99){vec2 kp=vec2(hx,vW.y)+vec2(vn(vW.xy*.7)-.5,vn(vW.zy*.7+5.)-.5)*.9;vec2 f1=flogur(kp*vec2(.42,.17)),f2=flogur(kp*vec2(1.5,.75)+3.);float n2=1.-smoothstep(25.,90.,dn);
   rk*=1.+(f1.y-.5)*.07*n2*smoothstep(0.,.35,f1.x);rk*=1.-.05*smoothstep(.30,.0,f1.x)*n2;rk*=1.+(f2.y-.5)*.07*n2*smoothstep(0.,.3,f2.x);
   float sk2=smoothstep(.66,.90,vn(vW.xz*1.9+vW.y*1.3)*.5+vn(vW.xz*.4+vW.y*.6)*.5);rk=mix(rk,vec3(.74,.62,.30),sk2*.5*n2);}
  // hraun, vikur og rauða fjallið: mjúk litbrigði og mosi
- float lq=fbm(vW.xz*.075);vec3 ld=c*mix(.66,1.22,smoothstep(.28,.66,lq))*(.88+.24*fine*nk+.12*(1.-nk));
+ vec3 ld=c;if(vHk.y<.99||vW.y<4.){float lq=fbm(vW.xz*.075);ld=c*mix(.66,1.22,smoothstep(.28,.66,lq))*(.88+.24*fine*nk+.12*(1.-nk));
  float hraun=(1.-smoothstep(.27,.33,max(c.r,c.g)))*smoothstep(3.6,5.,vW.y);
  float mosi=smoothstep(mix(.50,.36,hraun),mix(.66,.60,hraun),fbm(vW.xz*mix(.045,.11,hraun)+9.)+(up-.9)*.5)*(1.-redd)*(1.-green)*smoothstep(3.,5.,vW.y);{float mt=vn(vW.xz*2.4)*.55+vn(vW.xz*5.7)*.45;float mm=smoothstep(.05,.85,mosi+(mt-.5)*.45*nk);ld=mix(ld,mix(vec3(.375,.395,.235),vec3(.480,.495,.300),smoothstep(.2,.8,mt*.5+mid*.5)),mm*.85*(1.-hraun));
  if(hraun>.01){float fjk=smoothstep(170.,50.,dn);float g1=vn(vW.xz*.55+vn(vW.zx*.8)*.9),g2=vn(vW.xz*1.6+4.),g3=vn(vW.xz*4.6)*.55+vn(vW.xz*11.+g2*2.)*.45;float hol=smoothstep(.56,.32,g1*.55+mix(.5,g2,fjk)*.30+mix(.5,g3,nk)*.15);vec3 ba=mix(vec3(.325,.285,.275),vec3(.150,.135,.150),hol);ba=mix(ba,vec3(.395,.270,.215),smoothstep(.58,.80,vn(vW.xz*.13+30.))*.55);ba*=.84+.32*g3*nk+.16*(1.-nk);float gm=smoothstep(.22,.50,mosi*.72+(1.-hol)*.42+(g3-.5)*.55*nk-.40);vec3 mo=mix(vec3(.405,.425,.285),vec3(.600,.605,.440),smoothstep(.25,.80,mix(.5,g2,fjk)*.6+mix(.5,g3,nk)*.4));mo*=.80+.40*mix(.5,g3,nk);mo=mix(mo,vec3(.500,.520,.185)*(.80+.40*mix(.5,g3,nk)),smoothstep(.60,.82,vn(vW.xz*.31+50.))*.75);ld=mix(ld,mix(ba,mo,gm*.90),hraun);}}
- if(green<.9){float a1=vn(vW.xz*.42+vn(vW.zx*.9)*.6),a2=vn(vW.xz*1.55+3.);ld*=mix(1.06,.84,smoothstep(.70,.20,a1*.65+a2*.35)*mk);}ld=mix(ld,mix(vec3(.300,.155,.130),vec3(.500,.265,.190),smoothstep(.25,.7,lq))*(.9+.2*fine),redd*.88);
+ if(green<.9){float a1=vn(vW.xz*.42+vn(vW.zx*.9)*.6),a2=vn(vW.xz*1.55+3.);ld*=mix(1.06,.84,smoothstep(.70,.20,a1*.65+a2*.35)*mk);}ld=mix(ld,mix(vec3(.300,.155,.130),vec3(.500,.265,.190),smoothstep(.25,.7,lq))*(.9+.2*fine),redd*.88);}
  vec3 o=mix(ld,gr,green);o=mix(o,rk,rock*(1.-redd*.85));
+ ${HEIMAKL.LITIR}
  // Ræningjatangi: hár bakki úr grábrúnum lögum, dökkar rendur og ljósar skriður, dekkstur efst undir grasinu
  {float bk=smoothstep(92.,70.,length((vW.xz-vec2(2.,1462.))*vec2(1.,1.15)))*smoothstep(1.7,2.7,vW.y)*smoothstep(31.,22.,vW.y+mid*4.)*smoothstep(.988,.965,up+(mid-.5)*.02);if(bk>.01){float hz=vW.y+vW.x*.035+vn(vW.xz*.06)*1.6,l1=vn(vec2(hz*2.3,vW.x*.03)),l2=vn(vec2(hz*6.5,vW.x*.08+9.)),l3=vn(vec2(hz*15.,vW.x*.22+3.)),sk4=vn(vec2(vW.x*.9+vW.y*.8,vW.y*.22));vec3 b1=mix(vec3(.245,.225,.215),vec3(.560,.525,.475),smoothstep(.25,.75,l1*.55+l2*.30+sk4*.25));b1=mix(b1,vec3(.165,.150,.150),smoothstep(.60,.78,l2)*.65*mk);b1*=.90+.20*l3*nk+.10*(1.-nk);b1=mix(b1,vec3(.62,.585,.53),smoothstep(.60,.85,sk4)*smoothstep(8.,2.5,vW.y)*.55);b1*=mix(1.,.55,smoothstep(.955,.985,up+(st2-.5)*.02));o=mix(o,b1,bk);}}
  // Blátindur og Há: dökkbrúnt móberg með ryðblettum, grastoppar á syllunum, gráar skriður og rauðamöl
@@ -120,12 +121,12 @@ const jordEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors:
   o=mix(o,vec3(.90,.95,.94),clamp(hv*(vW.z<0.?.62:1.)*(1.-.92*fjv*smoothstep(112.,80.,length(vW.xz-vec2(-16.,1524.)))),0.,.94)*smoothstep(.60,.85,up));}
  {vec2 gu=(vW.xz-vec2(-640.,-390.))/vec2(940.,880.);if(gu.x>0.&&gu.x<1.&&gu.y>0.&&gu.y<1.&&up>.8){vec4 gm=texture2D(gmap,gu);float ed=(vn(vW.xz*1.7)-.5)*.35+(fine-.5)*.25;float a1=smoothstep(.42,.58,gm.r+ed*gm.r*1.6),a2=smoothstep(.4,.6,gm.g+ed*gm.g*1.6);vec3 mb=vec3(.30,.305,.32)*(.82+.2*fine+.16*mid),ml=mix(vec3(.42,.385,.33),vec3(.52,.475,.41),mid)*(.76+.3*fine);o=mix(o,ml,a2);o=mix(o,mb,a1);}}
  diffuseColor.rgb=o;}`).replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
-{vec3 wn=vec3(vn(vW.xz*.21+vW.y*.17)-.5,0.,vn(vW.zx*.21+vW.y*.13+7.)-.5)+.45*vec3(vn(vW.xz*.9+vW.y*.5)-.5,0.,vn(vW.zx*.9+vW.y*.4+3.)-.5);normal=normalize(normal+(viewMatrix*vec4(wn,0.)).xyz*mix(.20,.50,smoothstep(.10,.02,vColor.g-vColor.r)*smoothstep(220.,40.,length(camP-vW)))*(1.-.6*smoothstep(600.,2500.,length(camP-vW))));}`); }; m.customProgramCacheKey = () => 'nyjord'; return m; };
+{vec3 wn=vec3(vn(vW.xz*.21+vW.y*.17)-.5,0.,vn(vW.zx*.21+vW.y*.13+7.)-.5)+.45*vec3(vn(vW.xz*.9+vW.y*.5)-.5,0.,vn(vW.zx*.9+vW.y*.4+3.)-.5);normal=normalize(normal+(viewMatrix*vec4(wn,0.)).xyz*mix(.20,.50,smoothstep(.10,.02,vColor.g-vColor.r)*smoothstep(220.,40.,length(camP-vW)))*(1.-.6*smoothstep(600.,2500.,length(camP-vW))));}${HEIMAKL.BUNGA}`); }; m.customProgramCacheKey = () => 'nyjord'; return m; };
 
 /* Létt jörð: sömu litir í breiðum dráttum, um 8 suðföll á punkt í stað nokkurra hundraða. gat: brekkan klippt burt inni í lundakofanum */
 const jordLett = gat => { const m = new THREE.MeshLambertMaterial({ vertexColors: true }); m.onBeforeCompile = s => { Object.assign(s.uniforms, { gmap: U.gmap, camP: U.camP, langt: UTLIT.langt, kofi: UTLIT.kofi });
-  s.vertexShader = 'varying vec3 vW,vN2;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;vN2=normal;');
-  s.fragmentShader = 'varying vec3 vW,vN2;uniform vec4 kofi;uniform float langt;uniform vec3 camP;uniform sampler2D gmap;\nfloat h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  s.vertexShader = 'attribute vec2 hk;varying vec2 vHk;varying vec3 vW,vN2;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;vN2=normal;vHk=hk;');
+  s.fragmentShader = 'varying vec2 vHk;varying vec3 vW,vN2;uniform vec4 kofi;uniform float langt;uniform vec3 camP;uniform sampler2D gmap;\nfloat h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
  ${gat ? '{vec2 kq=vW.xz-kofi.xy;vec2 kr=abs(vec2(kq.x*cos(kofi.z)-kq.y*sin(kofi.z),kq.x*sin(kofi.z)+kq.y*cos(kofi.z)));if(kr.x<3.78&&kr.y<2.38&&vW.y>kofi.w)discard;}' : ''}
  {vec3 c=diffuseColor.rgb;vec3 N=normalize(vN2);float up=N.y,dn=length(camP-vW),nk=1.-smoothstep(30.,140.,dn);
  float green=smoothstep(.02,.12,c.g-c.r),redd=smoothstep(.14,.30,c.r-c.g);
@@ -139,6 +140,7 @@ const jordLett = gat => { const m = new THREE.MeshLambertMaterial({ vertexColors
   vec3 rk=mix(vec3(.345,.315,.325),vec3(.500,.440,.385),smoothstep(.24,.52,q));rk=mix(rk,vec3(.630,.565,.480),smoothstep(.44,.72,q));rk=mix(rk,rk*vec3(1.12,.97,.82),smoothstep(.45,.78,a)*.7);
   if(vW.z>1900.)rk=mix(rk,rk*vec3(.50,.50,.54),smoothstep(-1010.,-985.,vW.x)*smoothstep(-745.,-770.,vW.x));
   rk=mix(rk,vec3(.27,.34,.16),smoothstep(.40,.62,up+(s2-.5)*.4)*.5*green);o=mix(o,rk,rock*(1.-redd*.85));}
+ ${HEIMAKL.LETTIR}
  float fj=smoothstep(2.9,1.7,vW.y+(k-.5)*1.1);o=mix(o,mix(vec3(.105,.100,.112),vec3(.185,.172,.172),fine),fj);o*=1.-.45*fj*smoothstep(1.2,.5,vW.y);
  {vec2 gu=(vW.xz-vec2(-640.,-390.))/vec2(940.,880.);if(gu.x>0.&&gu.x<1.&&gu.y>0.&&gu.y<1.&&up>.8){vec4 gm=texture2D(gmap,gu);float ed=(fine-.5)*.4;float a1=smoothstep(.42,.58,gm.r+ed*gm.r*1.6),a2=smoothstep(.4,.6,gm.g+ed*gm.g*1.6);o=mix(o,vec3(.47,.43,.37)*(.76+.3*fine),a2);o=mix(o,vec3(.30,.305,.32)*(.90+.2*fine),a1);}}
  diffuseColor.rgb=o;}`); }; m.customProgramCacheKey = () => 'jordlett' + (gat ? 1 : 0); return m; };

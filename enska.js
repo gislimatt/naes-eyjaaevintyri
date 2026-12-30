@@ -67,6 +67,8 @@ const M = {
   'Renna sér': 'Slide down',
   'Lúpínurnar blómstra á hrauninu við Skansinn.': 'The lupins are in bloom on the lava by Skansinn.',
   'Herjólfsdalur er kominn með tjöldum, tjörn og sviði.': 'The valley Herjólfsdalur is here, with tents, a pond and a stage.',
+  'Brr! Sjórinn er of kaldur fyrir langt sund.': 'Brr! The sea is too cold for a long swim.',
+  'Sjórinn er kaldur! Eftir þrjár sekúndur stendur þú aftur þar sem þú dast út í.': 'The sea is cold! After three seconds you are back where you fell in.', 'Nú er erfiðara að detta af litlu bryggjunni hjá Auðuni.': 'It is now harder to fall off the small pier by Auðunn.',
   'Heimaklettur er mótaður upp á nýtt og miklu flottari. Gakktu alla leið upp!': 'Heimaklettur has been reshaped and looks much better. Walk all the way to the top!',
   'Gísli kokkur er kominn með brúna svuntu og húðflúr með jurtum úr Eyjum.': 'Gísli the chef has a brown apron and a tattoo of island herbs.', 'Leikurinn er kominn með nýja forsíðu og nýja mynd.': 'The game has a new start page and a new picture.',
   'Kindurnar eru orðnar úfnar og loðnar, með stór augu.': 'The sheep are now shaggy and woolly, with big eyes.', 'Hestarnir eru líka nýir. Gefðu þeim brauð og farðu á bak!': 'The horses are new too. Give them bread and go for a ride!',

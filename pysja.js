@@ -94,7 +94,7 @@ PYSJA.BLANDA = ['slett', 'dunud']; const ein = () => PYSJA.BLANDA[floor(Math.ran
 PERS.lundi = () => vefja(net('lundi').heill, 0);
 /* Hausinn einn og sér, upp úr kassanum og á tákninu: miðjan á hausnum er í núlli og hann er aðeins stærri svo hann sjáist vel */
 const STAKUR = {}; PERS.head = () => { const n = ein(); return vefja(STAKUR[n] ||= net(n).h.clone().translate(0, -.012, -.02).scale(1.02, 1.02, 1.02).translate(0, .035, 0), 1, talin++ % 4); };
-PERS.chick = (gerd = ein(), hvit) => { const n = net(gerd), e = hvit ? 2 : PYSJA.GERDIR[gerd].pysja ? 1 : 0, g = new T3.Group(), b = vefja(n.b, e), h = vefja(n.h, e, talin++ % 4), l = vefja(n.l, e), r = vefja(n.r, e); h.position.set(...n.piv); l.position.set(...n.pl); r.position.set(...n.pr); g.add(b, h, l, r); g.scale.setScalar(1.1 * (.96 + Math.random() * .08)); return { g, h, l, r, gerd }; };
+PERS.chick = (gerd = ein(), hvit) => { const n = net(gerd), e = hvit ? 2 : PYSJA.GERDIR[gerd].pysja ? 1 : 0, g = new T3.Group(), b = vefja(n.b, e), h = vefja(n.h, e, talin++ % 4), l = vefja(n.l, e), r = vefja(n.r, e); h.position.set(...n.piv); l.position.set(...n.pl); r.position.set(...n.pr); g.add(b, h, l, r); g.scale.setScalar(.92 * (.96 + Math.random() * .08)) /* minni, Gísli 29.12. 23:47: „alltof stórar“ */; return { g, h, l, r, gerd }; };
 /* k: v er vængur í umbúðum, o er olía í fiðrinu */
 PYSJA.merki = (c, k) => { const n = net(c.gerd), o = vefja(k === 'v' ? n.um : n.ol, 1); c.g.add(o); if (k === 'v') { c.r.rotation.z = 0; } return o; };
 /* Smáhreyfingar: vaggar á hlaupum, hallar undir flatt og hristir höfuðið öðru hverju. c er pysja á götunni (game.js) */

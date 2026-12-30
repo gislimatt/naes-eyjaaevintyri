@@ -34,7 +34,7 @@ const SPOTS = [ // Aldrei við höfnina eða Skansinn: þar getur verið olía �
   { name: 'Stórhöfði', x: -416, z: 1728 },
 ];
 const PLACES = [['Magnahúsið', -78.2, -108, 3.4], ['NÆS', -86, -101, 13], ['Skansinn', 213, -169, 26], ['Herjólfsdalur', -520, -104, 80], ['Eldheimar', 237, 245, 16], ['Landakirkja', -5, 156, 16], ['Páskahellir', HELLIR.STADUR.x, HELLIR.STADUR.z, 16], ['Eldfell', 448, 360, 150], ['Helgafell', 244, 524, 120], ['Heimaklettur', 170, -384, 96],
-  ['Eiðið', -40, -340, 50], ['Sprangan', -243, -157, 19], ['Lundakofinn', KOFI.x, KOFI.z, 14], ['Stórhöfði', -320, 1780, 180], ['Flugvöllurinn', -80, 680, 160], ['Smábátahöfnin', 36, -138, 26], ['Höfnin', -90, -190, 90], ['Nýja hraunið', 520, -40, 180], ['Miðbærinn', 10, -40, 60], ['Hásteinsvöllur', -314, 50, 22], ['Pysjuathvarf', -603, 309, 13]];
+  ['Eiðið', -40, -340, 50], ['Sprangan', -243, -157, 19], ['Lundakofinn', KOFI.x, KOFI.z, 14], ['Stórhöfði', -320, 1780, 180], ['Flugvöllurinn', -80, 680, 160], ['Smábátahöfnin', 36, -138, 26], ['Höfnin', -90, -190, 90], ['Urðaviti', 892, 183, 34], ['Nýja hraunið', 520, -40, 180], ['Miðbærinn', 10, -40, 60], ['Hásteinsvöllur', -314, 50, 22], ['Pysjuathvarf', -603, 309, 13]];
 
 /* ---------- Vistun: fjögur hólf í þessu tæki ---------- */
 /* Tvær leiðir inn í leikinn, hvor með sína vistun: 'eyjar' er frjálsi leikurinn (gamla vistunin), 'saga' er sögulínan sem er í smíðum */

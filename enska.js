@@ -68,6 +68,7 @@ const M = {
   'Lúpínurnar blómstra á hrauninu við Skansinn.': 'The lupins are in bloom on the lava by Skansinn.',
   'Herjólfsdalur er kominn með tjöldum, tjörn og sviði.': 'The valley Herjólfsdalur is here, with tents, a pond and a stage.',
   'Brr! Sjórinn er of kaldur fyrir langt sund.': 'Brr! The sea is too cold for a long swim.',
+  'Urðaviti er kominn á nýja hraunið. Gakktu upp stigann og horfðu yfir hafið!': 'Urðaviti lighthouse now stands on the new lava. Walk up the stairs and look out over the sea!',
   'Forsíðan er skarpari í tölvu og sjórinn blikkar ekki lengur.': 'The start page is sharper on computers and the sea no longer flickers.',
   'Höfnin er full af nýjum bátum og stórum skipum.': 'The harbour is full of new boats and big ships.', 'Amma Bobba lítur betur út og byrjun sögunnar er fallegri.': 'Grandma Bobba has a new look, and the story has a more beautiful beginning.',
   'Sjórinn er kaldur! Eftir þrjár sekúndur stendur þú aftur þar sem þú dast út í.': 'The sea is cold! After three seconds you are back where you fell in.', 'Nú er erfiðara að detta af litlu bryggjunni hjá Auðuni.': 'It is now harder to fall off the small pier by Auðunn.',
@@ -645,7 +646,7 @@ const M = {
   // Verðlaun
   'Ennisljós': 'Headlamp', 'Lýsir lengra en vasaljósið': 'Shines further than the torch', 'Lundahúfa': 'Puffin hat', 'Svört og hvít með appelsínugulum goggi': 'Black and white with an orange beak', 'Gullkassi': 'Golden box', 'Rúmar sex pysjur í stað fjögurra': 'Holds six pufflings instead of four',
   // Staðir
-  'Flugvöllurinn': 'The airport', 'Höfnin': 'The harbour', 'Miðbærinn': 'Town centre', 'Vesturströndin': 'The west coast', 'Nýja hraunið': 'The new lava',
+  'Flugvöllurinn': 'The airport', 'Höfnin': 'The harbour', 'Miðbærinn': 'Town centre', 'Vesturströndin': 'The west coast', 'Nýja hraunið': 'The new lava', 'Urðaviti': 'Urðaviti lighthouse',
   // Pysjurnar
   'Hún heyrði í hjólinu! Leggðu því og læðstu síðasta spölinn.': 'It heard the bike! Park and sneak the last bit.', 'Hún heyrði í þér! Læðstu: ýttu bara aðeins á stýripinnann.': 'It heard you! Sneak: push the stick just a little.', 'Hún heyrði í þér! Haltu Shift inni til að læðast.': 'It heard you! Hold Shift to sneak.',
   'Uss! Kötturinn stökk í burtu.': 'Shoo! The cat ran away.', 'Köttur á ferð! Farðu að honum og sussaðu.': 'A cat is about! Walk up to it and shoo it away.', 'Kötturinn fældi pysju í burtu!': 'The cat scared a puffling away!', 'Of langt út! Hafnsögubáturinn skutlaði þér heim.': 'Too far out! The pilot boat gave you a lift home.',

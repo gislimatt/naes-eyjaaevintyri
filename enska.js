@@ -86,6 +86,7 @@ const M = {
   'Ég fann tíu pysjur! Eða tvær. En þær voru stórar!': 'I found ten pufflings! Or two. But they were big!',
   'Hún fór þangað! ... Djók. Hún er hérna.': 'She went that way! ... Kidding. She is right here.',
   'Þú': 'You',
+  'Lágur pallur er kominn framan við Lundakofann. Þar er gott að standa og horfa á lundana.': 'There is now a low deck in front of the puffin hut. It is a good place to stand and watch the puffins.',
   'Hafdís tekur á móti þér við dyrnar á Sjampó.': 'Hafdís now greets you at the door of Sjampó.',
   'Leikurinn birtist strax þegar hann er tilbúinn.': 'The game appears as soon as it is ready.',
   'Byrjunin á kafla 1 er betri: pysjan klessir beint á vegginn á NÆS.': 'The start of chapter 1 is better: the puffling bumps right into the wall of NÆS.', 'Gísli kokkur hleypur út til þín þegar þú nærð henni, með viskastykki, kassa og vasaljós.': 'Gísli the chef runs out to you when you reach it, with a tea towel, a box and a torch.',

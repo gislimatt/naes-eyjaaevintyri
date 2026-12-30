@@ -55,7 +55,7 @@ UTLIT.kofi = { value: new THREE.Vector4(0, 0, 0, 999) };
 const jordEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors: true }); m.onBeforeCompile = s => { Object.assign(s.uniforms, { T: U.T, gmap: U.gmap, camP: U.camP, langt: UTLIT.langt, hlo: U.low, hmi: U.mid, fjv: U.fjv, letta: U.letta, kofi: UTLIT.kofi });
   s.vertexShader = 'attribute vec2 hk;varying vec2 vHk;varying vec3 vW,vN2;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;vN2=normal;vHk=hk;');
   s.fragmentShader = 'float hkT=0.;varying vec2 vHk;varying vec3 vW,vN2;uniform vec4 kofi;uniform float T,langt;uniform vec3 camP,hlo,hmi;uniform float fjv;float flodl(vec2 p){return fjv*1.25*smoothstep(215.,125.,length(p-vec2(0.,1535.)));}uniform sampler2D gmap;\n' + NOISE + LAND + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
- {vec2 kq=vW.xz-kofi.xy;vec2 kr=abs(vec2(kq.x*cos(kofi.z)-kq.y*sin(kofi.z),kq.x*sin(kofi.z)+kq.y*cos(kofi.z)));if(kr.x<3.78&&kr.y<2.38&&vW.y>kofi.w)discard;} // brekkan gengur ekki inn í lundakofann
+ {vec2 kq=vW.xz-kofi.xy;vec2 kr=abs(vec2(kq.x*cos(kofi.z)-kq.y*sin(kofi.z),kq.x*sin(kofi.z)+kq.y*cos(kofi.z)));if(kr.x<3.78&&kr.y<2.38&&vW.y>kofi.w)discard;kr=vec2(kq.x*cos(kofi.z)-kq.y*sin(kofi.z),kq.x*sin(kofi.z)+kq.y*cos(kofi.z));if(kr.x>-3.8&&kr.x<3.73&&kr.y>2.3&&kr.y<4.46&&vW.y>kofi.w-.60)discard;} // brekkan gengur ekki inn í lundakofann
  {vec3 c=diffuseColor.rgb;vec3 N=normalize(vN2);float up=N.y,dn=length(camP-vW);float nk=1.-smoothstep(30.,140.,dn),mk=1.-smoothstep(160.,900.,dn);
  float green=smoothstep(.02,.12,c.g-c.r),redd=smoothstep(.14,.30,c.r-c.g);
  float mid=vn(vW.xz*.33),fine=vn(vW.xz*2.7)*.6+vn(vW.xz*7.1)*.4;
@@ -127,7 +127,7 @@ const jordEfni = () => { const m = new THREE.MeshLambertMaterial({ vertexColors:
 const jordLett = gat => { const m = new THREE.MeshLambertMaterial({ vertexColors: true }); m.onBeforeCompile = s => { Object.assign(s.uniforms, { gmap: U.gmap, camP: U.camP, langt: UTLIT.langt, kofi: UTLIT.kofi });
   s.vertexShader = 'attribute vec2 hk;varying vec2 vHk;varying vec3 vW,vN2;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;vN2=normal;vHk=hk;');
   s.fragmentShader = 'varying vec2 vHk;varying vec3 vW,vN2;uniform vec4 kofi;uniform float langt;uniform vec3 camP;uniform sampler2D gmap;\nfloat h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
- ${gat ? '{vec2 kq=vW.xz-kofi.xy;vec2 kr=abs(vec2(kq.x*cos(kofi.z)-kq.y*sin(kofi.z),kq.x*sin(kofi.z)+kq.y*cos(kofi.z)));if(kr.x<3.78&&kr.y<2.38&&vW.y>kofi.w)discard;}' : ''}
+ ${gat ? '{vec2 kq=vW.xz-kofi.xy;vec2 kr=abs(vec2(kq.x*cos(kofi.z)-kq.y*sin(kofi.z),kq.x*sin(kofi.z)+kq.y*cos(kofi.z)));if(kr.x<3.78&&kr.y<2.38&&vW.y>kofi.w)discard;kr=vec2(kq.x*cos(kofi.z)-kq.y*sin(kofi.z),kq.x*sin(kofi.z)+kq.y*cos(kofi.z));if(kr.x>-3.8&&kr.x<3.73&&kr.y>2.3&&kr.y<4.46&&vW.y>kofi.w-.60)discard;}' : ''}
  {vec3 c=diffuseColor.rgb;vec3 N=normalize(vN2);float up=N.y,dn=length(camP-vW),nk=1.-smoothstep(30.,140.,dn);
  float green=smoothstep(.02,.12,c.g-c.r),redd=smoothstep(.14,.30,c.r-c.g);
  float a=vn(vW.xz*.013+3.),b=vn(vW.xz*.036),k=vn(vW.xz*.17),fine=vn(vW.xz*2.9);

@@ -86,6 +86,8 @@ const M = {
   'Ég fann tíu pysjur! Eða tvær. En þær voru stórar!': 'I found ten pufflings! Or two. But they were big!',
   'Hún fór þangað! ... Djók. Hún er hérna.': 'She went that way! ... Kidding. She is right here.',
   'Þú': 'You',
+  'Hafdís tekur á móti þér við dyrnar á Sjampó.': 'Hafdís now greets you at the door of Sjampó.',
+  'Leikurinn birtist strax þegar hann er tilbúinn.': 'The game appears as soon as it is ready.',
   'Byrjunin á kafla 1 er betri: pysjan klessir beint á vegginn á NÆS.': 'The start of chapter 1 is better: the puffling bumps right into the wall of NÆS.', 'Gísli kokkur hleypur út til þín þegar þú nærð henni, með viskastykki, kassa og vasaljós.': 'Gísli the chef runs out to you when you reach it, with a tea towel, a box and a torch.',
   'Leikurinn opnast miklu hraðar, sérstaklega í annað sinn.': 'The game opens much faster, especially the second time.', 'Fleiri pysjur eru í bænum og fólkið í bænum bjargar þeim líka.': 'There are more pufflings in town, and the townspeople rescue them too.', 'Það er aðeins auðveldara að ná pysjunum.': 'The pufflings are a little easier to catch.', 'Jurtirnar vaxa bara í grasi og glóa örlítið þegar þú kemur nálægt.': 'Herbs only grow in grass and glow softly when you come close.', 'Þegar rafmagnið fer slokkna öll ljós í bænum.': 'When the power goes out, all the lights in town go dark.',
   'Leikurinn er mun léttari í síma, sérstaklega flugið og atriðið með Ömmu Bobbu.': 'The game runs much lighter on phones, especially the flight and the scene with Grandma Bobba.', 'Forsíðan birtist strax þegar þú opnar leikinn.': 'The front page appears right away when you open the game.', 'Lóa, Saga og fleiri eru í nýjum fötum og nýjum skóm.': 'Lóa, Saga and others have new clothes and new shoes.',

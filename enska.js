@@ -86,6 +86,8 @@ const M = {
   'Ég fann tíu pysjur! Eða tvær. En þær voru stórar!': 'I found ten pufflings! Or two. But they were big!',
   'Hún fór þangað! ... Djók. Hún er hérna.': 'She went that way! ... Kidding. She is right here.',
   'Þú': 'You',
+  'Gras og villiblóm á túnunum í kringum flugvöllinn.': 'Grass and wild flowers in the meadows around the airport.',
+  'Eldfell er litríkara, með vikri og fyrsta gróðrinum.': 'Eldfell has more colour, with pumice and its first plants.',
   'Tilkynningar fara ekki lengur ofan í staðarnöfn í tölvu.': 'Messages no longer cover place names on computers.',
   'Lokunartakkinn á valmyndinni sést allur í litlum síma.': 'The close button in the menu now fits on small phones.',
   'Takkinn „Hætta“ í vítakeppninni er aftur lítill þegar síminn liggur á hlið.': 'The “Quit” button in the penalty shootout is small again when the phone is on its side.',

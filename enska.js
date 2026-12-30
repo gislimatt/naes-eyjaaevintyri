@@ -4,6 +4,7 @@ const ENSKA = { on: false };
 {
 const M = {
   'Hestarnir': 'The horses',
+  'Þarna niður kemst maður bara á tuðru.': 'You can only get down there by dinghy.', 'Tína söl': 'Pick dulse',
   /* Hafdís */
   'Pysjurnar heyra í þér langar leiðir. Læðstu, og láttu hárið um að vera með læti.': 'The pufflings hear you from far away. Sneak, and leave the noise to your hair.',
   'Ég kann klippingar sem enginn á eyjunni er með. Þær kosta engar krónur, en ég er veik fyrir öllu sem grær.': 'I know haircuts nobody else on the island has. They cost no money, but I have a soft spot for anything that grows.',
@@ -70,6 +71,24 @@ const M = {
   'Brr! Sjórinn er of kaldur fyrir langt sund.': 'Brr! The sea is too cold for a long swim.',
   'Urðaviti er kominn á nýja hraunið. Gakktu upp stigann og horfðu yfir hafið!': 'Urðaviti lighthouse now stands on the new lava. Walk up the stairs and look out over the sea!',
   'Forsíðan er skarpari í tölvu og sjórinn blikkar ekki lengur.': 'The start page is sharper on computers and the sea no longer flickers.',
+  'Þetta kemur allt í ljós, elskan. Reimaðu fyrst skóna.': 'It will all come to light, dear. Tie your shoes first.',
+  'Ég segi þér það seinna. Borðaðu fyrst.': 'I will tell you later. Eat first.',
+  'Smakkaðu! Nei bíddu, ég er með betri hugmynd!': 'Taste this! No wait, I have a better idea!',
+  'Þetta er hvönn. Víkingarnir borðuðu hana. Prófum hana með þorski!': 'This is angelica. The Vikings ate it. Let us try it with cod!',
+  'Sjórinn er blautur í dag.': 'The sea is wet today.',
+  'Þorskurinn er ekki vandlátur. Hann bítur hjá þér.': 'The cod is not picky. It bites for you.',
+  'Haltu á þessari skóflu! Og þessari! Og nú syngjum við!': 'Hold this shovel! And this one! And now we sing!',
+  'Góðan daginn, ljúfan. Nei, ekki þú. Blómið.': 'Good morning, sweetheart. No, not you. The flower.',
+  'Fínt. Ég gat þetta fimm ára.': 'Fine. I could do that when I was five.',
+  'Ókei. Þetta var flott. Ekki segja neinum að ég hafi sagt það.': 'Okay. That was cool. Do not tell anyone I said so.',
+  'Hún segir að þú sért með fyndin eyru.': 'She says you have funny ears.',
+  'Einu sinni sá ég ... æ, nú þarf að gefa pysjunum.': 'Once I saw ... oh, the pufflings need feeding.',
+  'Ég fann tíu pysjur! Eða tvær. En þær voru stórar!': 'I found ten pufflings! Or two. But they were big!',
+  'Hún fór þangað! ... Djók. Hún er hérna.': 'She went that way! ... Kidding. She is right here.',
+  'Fíllinn við golfvöllinn er mótaður upp á nýtt og stendur stór í sjónum.': 'The Elephant by the golf course has been reshaped and stands tall in the sea.',
+  'Kör og netahrúgur eru komin á höfnina.': 'Fish tubs and piles of nets have arrived at the harbour.',
+  'Gamla hitaveitan er komin í bæinn. Finndu strompana þrjá!': 'The old heating plant is now in town. Find the three chimneys!',
+  'Fólkið í bænum hefur fleira að segja.': 'The people in town have more to say.',
   'Höfnin er full af nýjum bátum og stórum skipum.': 'The harbour is full of new boats and big ships.', 'Amma Bobba lítur betur út og byrjun sögunnar er fallegri.': 'Grandma Bobba has a new look, and the story has a more beautiful beginning.',
   'Sjórinn er kaldur! Eftir þrjár sekúndur stendur þú aftur þar sem þú dast út í.': 'The sea is cold! After three seconds you are back where you fell in.', 'Nú er erfiðara að detta af litlu bryggjunni hjá Auðuni.': 'It is now harder to fall off the small pier by Auðunn.',
   'Heimaklettur er mótaður upp á nýtt og miklu flottari. Gakktu alla leið upp!': 'Heimaklettur has been reshaped and looks much better. Walk all the way to the top!',
@@ -646,7 +665,7 @@ const M = {
   // Verðlaun
   'Ennisljós': 'Headlamp', 'Lýsir lengra en vasaljósið': 'Shines further than the torch', 'Lundahúfa': 'Puffin hat', 'Svört og hvít með appelsínugulum goggi': 'Black and white with an orange beak', 'Gullkassi': 'Golden box', 'Rúmar sex pysjur í stað fjögurra': 'Holds six pufflings instead of four',
   // Staðir
-  'Flugvöllurinn': 'The airport', 'Höfnin': 'The harbour', 'Miðbærinn': 'Town centre', 'Vesturströndin': 'The west coast', 'Nýja hraunið': 'The new lava', 'Urðaviti': 'Urðaviti lighthouse',
+  'Flugvöllurinn': 'The airport', 'Höfnin': 'The harbour', 'Miðbærinn': 'Town centre', 'Vesturströndin': 'The west coast', 'Nýja hraunið': 'The new lava', 'Urðaviti': 'Urðaviti lighthouse', 'Gamla hitaveitan': 'The old heating plant',
   // Pysjurnar
   'Hún heyrði í hjólinu! Leggðu því og læðstu síðasta spölinn.': 'It heard the bike! Park and sneak the last bit.', 'Hún heyrði í þér! Læðstu: ýttu bara aðeins á stýripinnann.': 'It heard you! Sneak: push the stick just a little.', 'Hún heyrði í þér! Haltu Shift inni til að læðast.': 'It heard you! Hold Shift to sneak.',
   'Uss! Kötturinn stökk í burtu.': 'Shoo! The cat ran away.', 'Köttur á ferð! Farðu að honum og sussaðu.': 'A cat is about! Walk up to it and shoo it away.', 'Kötturinn fældi pysju í burtu!': 'The cat scared a puffling away!', 'Of langt út! Hafnsögubáturinn skutlaði þér heim.': 'Too far out! The pilot boat gave you a lift home.',

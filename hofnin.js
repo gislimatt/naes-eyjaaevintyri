@@ -116,7 +116,7 @@ const smida = scene => { sad = 7; const litid = typeof UTLIT === 'object' && UTL
   TOLUR.tri = tri; TOLUR.klasar = KLASAR.length; HOFNIN.TOLUR = TOLUR; HOFNIN.FJOLDI = nytt.length; };
 
 /* Klasar sem eru fyrir aftan myndavélina eða of langt í burtu eru ekki teiknaðir */
-let gd = 0; const FJAR = [900, 600, 420, 280], v = new THREE.Vector3(); const syna = cam => { cam.getWorldDirection(v); const p = cam.position; for (const k of KLASAR) { const x = k.x - p.x, z = k.z - p.z, d = hypot(x, z); k.g.visible = !HOFNIN.SLOKKT && (d < 62 || d < FJAR[gd] && (abs(v.y) > .7 || x * v.x + z * v.z > -46)); } };
+let gd = 0; const FJAR = [900, 600, 300, 200], SMATT = [900, 300, 120, 80], v = new THREE.Vector3(); const syna = cam => { cam.getWorldDirection(v); const p = cam.position; for (const k of KLASAR) { const x = k.x - p.x, z = k.z - p.z, d = hypot(x, z); k.g.visible = !HOFNIN.SLOKKT && (d < 62 || d < FJAR[gd] && (abs(v.y) > .7 || x * v.x + z * v.z > -46)); if (k.g.visible) for (const o of k.g.children) if (o.name) { o.visible = d < SMATT[gd] + 42; o.castShadow = d < 90; } } };
 const I0 = STIL.init, G0 = STIL.gaedi, R0 = STIL.render; let cam = null; STIL.init = L => { I0(L); smida(L.scene); cam = L.cam; }; STIL.render = t => { if (cam) syna(cam); R0(t); }; STIL.gaedi = n => { G0(n); gd = max(0, min(3, max(n, typeof UTLIT === 'object' ? UTLIT.minnst : 0))); };
 return { syna, REITIR, TOLUR, get KLASAR() { return KLASAR; } };
 })();

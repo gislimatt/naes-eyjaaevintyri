@@ -25,7 +25,7 @@ for (const G of UTGOGN.list) { const e = EYJAR.list.find(e => e.n === G.n), b = 
 /* Geldungur vantaði í gögnin: lítil, brött eyja milli Helliseyjar og Súlnaskers (lögunin er áætluð) */
 EYJAR.list.push({ n: 'Geldungur', w: 9, x: -1530, z: 2420, h: Float32Array.from([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 9, 4, 0, 0, 0, 0, 0, 7, 22, 30, 21, 6, 0, 0, 0, 0, 9, 27, 34, 26, 8, 0, 0, 0, 0, 5, 18, 24, 15, 3, 0, 0, 0, 0, 0, 4, 7, 9, 12, 4, 0, 0, 0, 0, 0, 3, 14, 15, 3, 0, 0, 0, 0, 0, 0, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) });
 const demAt = (e, x, z) => { const a = (x - e.x) / EYJAR.dx, b = (z - e.z) / EYJAR.dz, i = floor(a), j = floor(b), u = a - i, v = b - j; let h = 0, land = 0;
-  for (const [p, q, w] of [[i, j, (1 - u) * (1 - v)], [i + 1, j, u * (1 - v)], [i, j + 1, (1 - u) * v], [i + 1, j + 1, u * v]]) { const t = p < 0 || q < 0 || p >= e.w || q >= e.h_ ? 0 : e.h[q * e.w + p]; if (t > 0) { land += w; h += t * w; } }
+  const W_ = e.w, H_ = e.h_, D = e.h; for (let n = 0; n < 4; n++) { const p = i + (n & 1), q = j + (n >> 1); if (p < 0 || q < 0 || p >= W_ || q >= H_) continue; const t = D[q * W_ + p]; if (t > 0) { const w = (n & 1 ? u : 1 - u) * (n >> 1 ? v : 1 - v); land += w; h += t * w; } }
   return [land ? h / land : 0, land]; };
 const HEIMAEY = EYJAR.list[0]; for (const e of EYJAR.list) { e.h_ = e.h.length / e.w; e.dx ||= EYJAR.dx; e.dz ||= EYJAR.dz; }
 const LAVA = [[-250, 224], [-200, 224], [-160, 214], [-120, 148], [-50, 132], [-24, 196], [20, 212], [50, 256], [90, 292], [150, 308], [230, 350], [300, 600], [490, 650], [520, 1800]]; // vesturbrún nýja hraunsins
@@ -35,12 +35,12 @@ const inTown = (x, z) => max(ss(-216, -192, x) * (1 - ss(260, 285, x)) * ss(-120
 W.inTown = inTown;
 /* Fjarlægð frá höfninni: mínus í sjó, plús á landi */
 const seg = (x, z, a, b) => { const u = b[0] - a[0], v = b[1] - a[1], t = clamp(((x - a[0]) * u + (z - a[1]) * v) / (u * u + v * v)); return hypot(x - a[0] - u * t, z - a[1] - v * t); };
-const harbour = (x, z) => { if (x < -310 || x > 400 || z < -380 || z > -30) return 99; const P = BAER.hofn; let d = 1e9, inside = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { d = min(d, seg(x, z, P[i], P[j])); if ((P[i][1] > z) !== (P[j][1] > z) && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) inside = !inside; } return inside ? -d : d; };
+const harbour = (x, z) => { if (x < -310 || x > 400 || z < -380 || z > -30) return 99; const P = BAER.hofn; let d = 1e9, inside = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const A = P[i], B = P[j], ex = max(A[0] < B[0] ? A[0] - x : B[0] - x, A[0] > B[0] ? x - A[0] : x - B[0]), ez = max(A[1] < B[1] ? A[1] - z : B[1] - z, A[1] > B[1] ? z - A[1] : z - B[1]); /* línan er lengra í burtu en sú næsta sem er fundin: sleppt */ if (ex < d && ez < d) d = min(d, seg(x, z, A, B)); if ((P[i][1] > z) !== (P[j][1] > z) && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) inside = !inside; } return inside ? -d : d; };
 /* Sléttir blettir undir stórum hlutum: x, z, hálf breidd, hálf dýpt */
 const TX = 186.6, TZ = 152.6, SERHUS = new Set([1202, 1199, 1993]); // timburhúsið og Sjampó koma í stað þessara húsa úr baer.js
 const PITCHES = [[-314, 50, 0, true], [-270, 60, PI / 2], [-396, 110, PI / 2]]; W.PITCHES = PITCHES;
 const PADS = [[-314, 56, 26, 21], [-5.6, 155.4, 8, 6], [237, 245.6, 12, 12], [-528, -112, 34, 26], [40, 704, 12, 8], [213, -169, 7, 6], [-324, 1800, 9, 9], [-36, 212, 21, 16], [-270, 60, 10, 15], [-396, 110, 10, 15], [-240, -156, 11, 16, 3.1]]; W.SPRANGPAD = 3.1; // síðasti: flötin undir Spröngunni
-const smoothH = (x, z, r) => { let a = 0, n = 0; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const [h, l] = demAt(HEIMAEY, x + i * r, z + j * r); a += h * l; n += l; } return n ? a / n : 0; };
+const smoothH = (x, z, r) => {  let a = 0, n = 0; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const [h, l] = demAt(HEIMAEY, x + i * r, z + j * r); a += h * l; n += l; } return n ? a / n : 0; };
 /* Nákvæm mæling af Heimakletti, Miðkletti og Ystakletti tekur við af grófu gögnunum */
 const KH = (() => { const b = atob(KLETTUR.d), a = new Float32Array(b.length / 2); for (let i = 0; i < a.length; i++) a[i] = (b.charCodeAt(i * 2) | b.charCodeAt(i * 2 + 1) << 8) / 10; KLETTUR.n = a.length / KLETTUR.w; HEIMAKL.skerpa(a, KLETTUR, vnoise); return a; })();
 const klettAt = (x, z) => { const k = KLETTUR, u = (x - k.x) / k.c, v = (z - k.z) / k.c, i = min(k.w - 2, max(0, floor(u))), j = min(k.n - 2, max(0, floor(v))), a = clamp(u - i), b = clamp(v - j), q = j * k.w + i; return lerp(lerp(KH[q], KH[q + 1], a), lerp(KH[q + k.w], KH[q + k.w + 1], a), b); };
@@ -82,8 +82,8 @@ W.coast = (x, z) => { if (z > 1900) { const q = yfir(x, z); if (q) return terrai
 W.shore = (x, z) => { let best = [x, z], bd = 1e9; for (let i = -90; i <= 90; i += 2) for (let j = -90; j <= 90; j += 2) { const a = x + i, b = z + j, y = terrain(a, b), d = hypot(i, j); if (d > bd || y < 1.2 || y > 7) continue; const c = W.coast(a, b); if (c < 4 || c > 22 || abs(terrain(a + 3, b) - y) > 2 || abs(terrain(a, b + 3) - y) > 2 || abs(terrain(a - 3, b) - y) > 2 || abs(terrain(a, b - 3) - y) > 2) continue; bd = d; best = [a, b]; } return best; };
 /* Nákvæm hæð á þríhyrningnum undir (x,z) */
 const inP = (p, x, z) => x >= p.x0 && x < p.x1 && z >= p.z0 && z < p.z1;
-const yfir = (x, z) => patches.find((p, i) => i && inP(p, x, z));
-const terrain = (x, z) => { let f = null; for (const q of fines) if (inP(q, x, z)) { f = q; break; } for (let p of f ? [f] : patches) if (inP(p, x, z)) { if (p === patches[0] && z > 1900) p = yfir(x, z) || p; // reitur Heimaeyjar nær aðeins inn á Suðurey
+const yfir = (x, z) => { for (let i = 1; i < patches.length; i++) if (inP(patches[i], x, z)) return patches[i]; };
+const terrain = (x, z) => { let p = null; for (let i = 0; i < fines.length; i++) if (inP(fines[i], x, z)) { p = fines[i]; break; } if (!p) for (let i = 0; i < patches.length; i++) if (inP(patches[i], x, z)) { p = patches[i]; break; } if (p) { if (p === patches[0] && z > 1900) p = yfir(x, z) || p; // reitur Heimaeyjar nær aðeins inn á Suðurey
     const u = (x - p.x0) / p.c, v = (z - p.z0) / p.c, i = floor(u), j = floor(v), a = u - i, b = v - j, w = p.nx + 1, k = j * w + i;
     const h00 = p.H[k], h10 = p.H[k + 1], h01 = p.H[k + w], h11 = p.H[k + w + 1];
     if ((i + j) & 1) return a + b < 1 ? h00 + (h10 - h00) * a + (h01 - h00) * b : h11 + (h01 - h11) * (1 - a) + (h10 - h11) * (1 - b);

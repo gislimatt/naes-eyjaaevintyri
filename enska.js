@@ -86,6 +86,7 @@ const M = {
   'Ég fann tíu pysjur! Eða tvær. En þær voru stórar!': 'I found ten pufflings! Or two. But they were big!',
   'Hún fór þangað! ... Djók. Hún er hérna.': 'She went that way! ... Kidding. She is right here.',
   'Þú': 'You',
+  'Leikurinn er mun léttari í síma, sérstaklega flugið og atriðið með Ömmu Bobbu.': 'The game runs much lighter on phones, especially the flight and the scene with Grandma Bobba.', 'Forsíðan birtist strax þegar þú opnar leikinn.': 'The front page appears right away when you open the game.', 'Lóa, Saga og fleiri eru í nýjum fötum og nýjum skóm.': 'Lóa, Saga and others have new clothes and new shoes.',
   'Gras og villiblóm á túnunum í kringum flugvöllinn.': 'Grass and wild flowers in the meadows around the airport.',
   'Eldfell er litríkara, með vikri og fyrsta gróðrinum.': 'Eldfell has more colour, with pumice and its first plants.',
   'Tilkynningar fara ekki lengur ofan í staðarnöfn í tölvu.': 'Messages no longer cover place names on computers.',

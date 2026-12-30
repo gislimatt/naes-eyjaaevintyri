@@ -156,5 +156,5 @@ SOLVAFLA.skref = dt => { if (!tilbuin || !G) return; const p = G.pl.p; SOLVAFLA.
 SOLVAFLA.draw = dt => { if (!tilbuin) return; SOLVAFLA.skref(dt); const m = UTLIT.lettur_hamur ? efniL : efni; if (net.material !== m) net.material = m; const c = G ? G.cam.position : null; if (!c) return; const d = hypot(c.x + 360, c.z - 1645); bunkar[0].visible = d < 150; bunkar[0].count = floor(bunkar[0].instanceMatrix.count * (d < 45 ? 1 : d < 80 ? .6 : .35)); bunkar[1].visible = d < 130; bunkar[2].visible = d < 190; const inn = SOLVAFLA.nidri && naest(LOFT, G.pl.p.x, G.pl.p.z) < 90 ? 1 : SOLVAFLA.nidri ? .35 : 0; auga.value += (inn - auga.value) * min(1, dt * 1.6); for (const o of bunkar) o.material.color.setScalar(.50 + .85 * auga.value); };
 SOLVAFLA.init = L => { G = L; };
 SOLVAFLA.auga = auga;
-const F0 = STIL.init; STIL.init = L => { F0(L); WT = W.terrain; smida(L.scene); };
+const F0 = STIL.init; STIL.init = function* (L) { yield* F0(L); yield; WT = W.terrain; smida(L.scene); };
 }

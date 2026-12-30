@@ -107,7 +107,7 @@ const malaSpronguna = () => { const S = SPRANG.at, q = V(), e = bergEfni(); scen
 const g0 = o => o.geometry && o.geometry.attributes.color && o.geometry; let sprang = false;
 
 const F = { init: STIL.init, plant: STIL.plant, gaedi: STIL.gaedi };
-STIL.init = L => { F.init(L); scene = L.scene; bilaUppsetning(); smidaGrjot(); UTLIT.smatt = () => ({ steinar, bilar: BIL.length, thriBill: bilar.map(p => p.map(o => o.geometry.attributes.position.count / 3)) }); };
+STIL.init = function* (L) { yield* F.init(L); yield; scene = L.scene; bilaUppsetning(); yield; smidaGrjot(); yield; UTLIT.smatt = () => ({ steinar, bilar: BIL.length, thriBill: bilar.map(p => p.map(o => o.geometry.attributes.position.count / 3)) }); };
 STIL.gaedi = n => { F.gaedi(n); gd = max(0, min(3, n)); sx = 1e9; };
 STIL.plant = (x, z) => { F.plant(x, z); if (!sprang) { sprang = true; malaSpronguna(); } if (hypot(x - sx, z - sz) < 3) return; sx = x; sz = z; radaBilum(x, z); radaGrjoti(x, z); };
 }

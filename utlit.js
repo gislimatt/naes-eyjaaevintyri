@@ -308,11 +308,11 @@ const pass = (m, to) => { quad.material = m; R.setRenderTarget(to); R.render(qua
 
 /* ---------- Tengt við leikinn ---------- */
 let rammi = 0, hetja = V(0, 0, 0), sT = 0, fyrst = true; const G = { init: STIL.init, light: STIL.light, plant: STIL.plant, gaedi: STIL.gaedi, nygras: STIL.nygras, berg: STIL.berg };
-STIL.init = L => { ({ scene, cam, renderer: R } = L); G.init(L);
+STIL.init = function* (L) { ({ scene, cam, renderer: R } = L); yield* G.init(L); yield;
   for (const o of scene.children) { if (o.material && o.material.uniforms && o.material.uniforms.seaDeep) { if (o.material.side === 1) sky = o; else sea = o; } } UTLIT.U = U = sky.material.uniforms; U.fjv = { value: 0 }; U.letta = { value: 0 }; U.kyrrt = { value: 0 };
   jord = jordEfni(); scene.traverse(o => { if (o.userData.land) o.material = jord; });
   gomul = scene.children.find(o => o.isInstancedMesh && o.instanceMatrix.count === 19000); gomul.visible = false;
-  smidaStra(); grasEfni = smidaEfni(); scene.add(hopur); smidaHimin(); smidaSjo(); smidaEftir(); smidaBlom(); mykjaHus(); sky.renderOrder = 5; sea.renderOrder = 4; scene.traverse(o => { if (o.userData.land) o.renderOrder = 3; }); };
+  yield; smidaStra(); grasEfni = smidaEfni(); scene.add(hopur); yield; smidaHimin(); smidaSjo(); yield; smidaEftir(); smidaBlom(); yield; mykjaHus(); yield; sky.renderOrder = 5; sea.renderOrder = 4; scene.traverse(o => { if (o.userData.land) o.renderOrder = 3; }); };
 STIL.gaedi = n => { G.gaedi(n); gd = max(0, min(3, n)); UTLIT.langt.value = GQ().langt; if (UTLIT.U && UTLIT.U.letta) UTLIT.U.letta.value = gd > 1 ? 1 : 0; hreinsa(); smidaStra(); fyrst = true; if (himRT) himinnStaerd(); if (rt) { rt.dispose(); rt = null; } if (M.loka) { M.loka.defines.AO = GQ().ao; M.loka.defines.MALA = gd < 2 ? 2 - gd : 0; M.loka.needsUpdate = true; } };
 STIL.nygras = () => { G.nygras(); hreinsa(); };
 /* Gamla fallið sér áfram um blómin, en stráin koma héðan */

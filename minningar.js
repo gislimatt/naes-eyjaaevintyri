@@ -18,7 +18,7 @@ MINNI.efni = g => { const me = g.me, F = me.fyrst || {}, H = me.herbs || {}, P =
   const sogur = [], G = g.SOGUR, bl = (k, n, m, hver, t) => sogur.push({ k, n, m: m === 'h_skofla' ? g.ICON[m] : mynd(m), t, v: [hver] });
   if (saga.n >= 3) bl('lundar', 'Lundarnir á syllunum', 'lundi', 'Saga sagði þér þetta.', G.saga[2].slice(1, 3)); if (saga.n >= 4) bl('merkid', 'Merkið í berginu', 'lundi', 'Saga sagði þér þetta.', G.saga[3].slice(1, 4)); if (me.skofla && saga.s) bl('skofla', 'Skóflan í klettinum', 'h_skofla', 'Saga sagði þér þetta.', G.skofla.slice(0, 3));
   if (loa.n >= 2) bl('hvita', 'Hvíta pysjan', 'hvit', 'Lóa sagði þér þetta.', G.loa[1].slice(0, 3)); if (loa.n >= 3) bl('barn', 'Barnið sem sá hana', 'hvit', 'Lóa sagði þér þetta.', G.loa[2].slice(1, 2));
-  const minn = [], mi = (k, n, m, t, s, c) => minn.push({ k, n, m: m === 'rugbraud' || m === 'bolti' || m.startsWith('l_') ? g.ICON[m] : mynd(m), t, x: s[0], z: s[1], c });
+  const minn = [], mi = (k, n, m, t, s, c) => (s = s || [-90, -95]) && minn.push({ k, n, m: m === 'rugbraud' || m === 'bolti' || m.startsWith('l_') ? g.ICON[m] : mynd(m), t, x: s[0], z: s[1], c });
   if (me.saved > 0) mi('pysja', 'Fyrsta pysjan', 'pysja', 'Þú slepptir henni og hún flaug út á haf.', (me.minn || {}).pysja || S.pysja);
   if ((me.hellar || {}).paska > 1) mi('hellir', 'Páskahellir', 'hellir', 'Krítarteikningin á veggnum sagði hvar jörðin er heit.', S.hellir, 1);
   if (me.hraun || (me.rug || {}).upp) mi('rug', 'Brauð úr eldfjalli', 'rugbraud', 'Jörðin bakaði það og Amma Bobba fékk fyrstu sneiðina. Ýttu til að sjá uppskriftina.', S.rug);

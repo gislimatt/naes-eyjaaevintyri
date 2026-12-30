@@ -85,6 +85,8 @@ const M = {
   'Einu sinni sá ég ... æ, nú þarf að gefa pysjunum.': 'Once I saw ... oh, the pufflings need feeding.',
   'Ég fann tíu pysjur! Eða tvær. En þær voru stórar!': 'I found ten pufflings! Or two. But they were big!',
   'Hún fór þangað! ... Djók. Hún er hérna.': 'She went that way! ... Kidding. She is right here.',
+  'Þú': 'You',
+  'Tilkynningar fara ekki lengur ofan í staðarnöfn í tölvu.': 'Messages no longer cover place names on computers.',
   'Lokunartakkinn á valmyndinni sést allur í litlum síma.': 'The close button in the menu now fits on small phones.',
   'Takkinn „Hætta“ í vítakeppninni er aftur lítill þegar síminn liggur á hlið.': 'The “Quit” button in the penalty shootout is small again when the phone is on its side.',
   'Leikurinn hikstar minna þegar þú kemur að fótboltavellinum.': 'The game runs more smoothly when you reach the football pitch.',

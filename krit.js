@@ -24,5 +24,7 @@ KRIT.skref = dt => { if (!C) return; if (!lok && !tilbuid()) return; t += dt; al
 KRIT.byrja = L => { KRIT.hlada(); A = L.map(s => ENSKA.t(s)); };
 /* Kallað með hverri setningu í samtalinu, null þegar því lýkur */
 KRIT.lina = s => { if (!A) return; const i = s === null ? -1 : A.findIndex(q => q.includes(s)); if (i < 0) { if (C) lok = true; else if (s === null) A = null; return; } smida(); lok = false; if (i !== S) { S = i; t = 0; } raf ||= requestAnimationFrame(mala); };
-KRIT.opin = () => !!C;
+/* Ein mynd án samtals, undir texta myndskeiðsins */
+KRIT.synaMynd = i => { KRIT.hlada(); smida(); C.style.zIndex = 29; lok = false; S = i; t = 0; raf ||= requestAnimationFrame(mala); }; KRIT.loka = () => { if (C) lok = true; };
+KRIT.opin = () => !!C; KRIT.a = () => !!A;
 }

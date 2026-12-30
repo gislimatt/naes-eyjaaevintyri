@@ -249,7 +249,7 @@ const FJ = () => [[8, 7, 5, 4][gd], [5, 5, 4, 3][gd]]; // mest í einu að kvöl
 const faela = () => { while (M.length) burt(M[0]); };
 const bletturLaus = b => !M.some(a => a.blettur === b);
 /* Krakkinn við Sprönguna: alltaf þar á meðan hún er læst í sögunni, segir línuna einu sinni í heimsókn og svo þegar spjallað er */
-const VORDUR = { n: 'sprang', x: SPRANG.at.x + 3.2, z: SPRANG.at.z - 4.5, a: PI / 2 }, LINA = ['krakki', 'sprang', ['a', 'Hér sprangar enginn fyrr en Saga hefur kennt handtökin.']]; let sagt = false;
+const VORDUR = { n: 'sprang', x: SPRANG.at.x + 3.2, z: SPRANG.at.z - 4.5, a: PI / 2 }, LINA = ['krakki', 'sprang', ['a', 'Hér sprangar enginn fyrr en Ástþór hefur kennt handtökin.']]; let sagt = false;
 const vordur = () => { const P = G.pl.p, d = hypot(VORDUR.x - P.x, VORDUR.z - P.z), a = M.find(a => a.blettur === VORDUR); if (d > 26) sagt = false; if (!G.sprangLaest()) { if (a && a !== tal) { a.blettur = null; if (d > 45 || osynilegt(a.x, a.y, a.z)) burt(a); } return; }
   if (!a) { if (d > 70) return; const L = FOLK.filter(v => v.hop === 'krakki' && laus(v)), v = L.find(v => SMIDI.has(v)) || L[0]; if (v && na(v)) nyr(v, VORDUR.x, VORDUR.z, 'standa', { blettur: VORDUR, h: VORDUR.a, h0: VORDUR.a }); return; }
   if (!sagt && !tal && G.mode === 'play' && G.pl.on && !G.pl.ride && !G.pl.hest && !G.me.burdur && hypot(SPRANG.at.x - P.x, SPRANG.at.z - P.z) < 7 && d < 11 && P.y < SPRANG.foot + 3) { sagt = true; spjalla(a, LINA); } };

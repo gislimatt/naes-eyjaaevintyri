@@ -1,0 +1,83 @@
+/* Húsin í bænum í anda hússins hennar Kötu: bárujárn í sterkum litum, bratt þak, hvítir gluggar, horn og vindskeiðar.
+   Ekkert hús er eins: fáar gerðir (slétt, með kvisti, með anddyri), en litur, þakhalli og gluggar ráðast af númeri hússins og breytast aldrei.
+   world.js spyr HUSSTILL.a(...) um hvert hús. Iðnaðarhús, kennileiti og húsin með eigin liti úr teikningunum koma aldrei hingað. */
+const HUSSTILL = window.HUSSTILL = {};
+{
+const { min, max, abs, floor, hypot } = Math;
+HUSSTILL.ALLT = window.NYHUS !== 0; // NYHUS er aðeins fyrir mælingar
+const FRIDUD = [[186.6, 152.6, 5]]; // þessi hús eru látin í friði
+const fra = (x, z, [a, b, c, d]) => { const u = c - a, v = d - b, t = max(0, min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v))); return hypot(x - a - t * u, z - b - t * v); };
+HUSSTILL.a = (t, x, z, lit) => (t === 1 || t === 4) && !lit && !FRIDUD.some(([a, b, r]) => hypot(x - a, z - b) < r) && HUSSTILL.ALLT;
+/* Húsin eru rétt af áður en nokkuð er smíðað, svo jörðin, kortið og garðarnir fylgi með:
+   þau snúa samsíða eða þvert á næstu götu og milli húsa er að minnsta kosti BIL, svo gengið verði á milli. Einingin er 2,5 m */
+const BIL = 2, SER = new Set([1202, 1199, 1993]), fela = i => SER.has(i) || ['NAESHUS', 'SKANS', 'KIRKJA', 'STAKK', 'RADHUS', 'SAFN', 'HITAVEITAN', 'DALUR'].some(n => window[n] && window[n].FELA && window[n].FELA.has(i)), LITUD = new Set(BAER.litir.map(l => l[0]));
+{ const D = BAER.hus, N = D.length / 6, GT = [], RAD = Math.PI / 180, T = i => D[i * 6 + 5] % 10, hlid = i => D[i * 6 + 5] > 9; for (const [br, q] of BAER.gotur) { if (br < 2.5) continue; let x = q[0] / 10, z = q[1] / 10; for (let i = 2; i < q.length; i += 2) { const a = x, b = z; x += q[i] / 10; z += q[i + 1] / 10; GT.push([a, b, x, z, br]); } }
+  const H = i => { const an = D[i * 6 + 4] * RAD; return { i, x: D[i * 6] / 10, z: D[i * 6 + 1] / 10, w: D[i * 6 + 2] / 20, d: D[i * 6 + 3] / 20, c: Math.cos(an), s: Math.sin(an) }; };
+  /* Mesta bil milli tveggja kassa eftir ásum þeirra: [bil, ás á a, ás á b], neikvætt ef þeir skarast */
+  const bilid = (A, B) => { let m = -1e9, best = null; const dx = B.x - A.x, dz = B.z - A.z; for (const [h, k] of [[A, 0], [A, 1], [B, 0], [B, 1]]) { const ux = k ? -h.s : h.c, uz = k ? h.c : h.s, r = o => o.w * abs(ux * o.c + uz * o.s) + o.d * abs(-ux * o.s + uz * o.c), v = dx * ux + dz * uz, g = abs(v) - r(A) - r(B); if (g > m) { m = g; best = [v < 0 ? -ux : ux, v < 0 ? -uz : uz]; } } return [m, best]; };
+  const VAL = [], HOP = []; let hop = null; for (let i = 0; i < N; i++) { if (!hlid(i)) hop = { i, L: [] }; HOP[i] = hop.i; hop.L.push(i); if (!hlid(i)) VAL.push(hop); }
+  const val = VAL.filter(h => D[h.i * 6 + 2] && !fela(h.i) && HUSSTILL.a(T(h.i), D[h.i * 6] / 10, D[h.i * 6 + 1] / 10, LITUD.has(h.i))), MITT = new Set(val.map(h => h.i)), R = new Map(), kl = v => floor(v / 30); for (let i = 0; i < N; i++) { if (!D[i * 6 + 2]) continue; const k = kl(D[i * 6] / 10) * 999 + kl(D[i * 6 + 1] / 10); R.has(k) ? R.get(k).push(i) : R.set(k, [i]); }
+  const nagr = i => { const a = kl(D[i * 6] / 10), b = kl(D[i * 6 + 1] / 10), L = []; for (let u = -1; u < 2; u++) for (let v = -1; v < 2; v++) L.push(...R.get((a + u) * 999 + b + v) || []); return L.filter(j => HOP[j] !== HOP[i]); };
+  /* Hvernig hópur (hús og viðbyggingar) stendur: skörun við önnur hús og hvað hann nær langt út á götu */
+  const vegur = i => { const h = H(i); let m = 0; for (let a = -1; a < 1.01; a += .5) for (let b = -1; b < 1.01; b += .5) { const x = h.x + h.c * h.w * a - h.s * h.d * b, z = h.z + h.s * h.w * a + h.c * h.d * b; for (const q of gt) m = max(m, q[4] / 2 + .5 - fra(x, z, q)); } return m; }; let gt = [];
+  const skarast = L => { let n = 0; for (const i of L) { for (const j of nagr(i)) n += max(0, .2 - bilid(H(i), H(j))[0]); n += vegur(i); } return n; }, T_ = HUSSTILL.TALA = { hus: val.length, snuid: 0, mest: 0, haett: 0, throngt: 0, burt: 0, eftir: 0 };
+  const FRUM = {}, frum = i => FRUM[i] ||= [D[i * 6 + 2] / 10, D[i * 6 + 3] / 10]; for (const { L } of val) L.forEach(frum);
+  /* Snýr hópnum að götunni og minnkar hann um k ef þarf. Satt ef hann rekst ekki meira á en áður */
+  const snua = ({ i, L }, k) => { const h = H(i); let g = null, gd = 1e9; gt = []; for (const q of GT) { const f = fra(h.x, h.z, q) - q[4] / 2; if (f < 14) gt.push(q); if (f < gd) { gd = f; g = q; } } if (!g || gd > 25) return true;
+    let da = (Math.atan2(g[3] - g[1], g[2] - g[0]) / RAD - D[i * 6 + 4]) % 90; if (da > 45) da -= 90; if (da < -45) da += 90; if (abs(da) < .5) return true; const c = Math.cos(da * RAD) * k, s = Math.sin(da * RAD) * k, gamalt = L.map(j => D.slice(j * 6, j * 6 + 6)), fyrir = skarast(L);
+    for (const j of L) { const x = D[j * 6] / 10 - h.x, z = D[j * 6 + 1] / 10 - h.z; D[j * 6] = (h.x + x * c - z * s) * 10; D[j * 6 + 1] = (h.z + x * s + z * c) * 10; D[j * 6 + 2] *= k; D[j * 6 + 3] *= k; D[j * 6 + 4] += da; }
+    if (skarast(L) > fyrir + .25) { L.forEach((j, n) => gamalt[n].forEach((v, m) => D[j * 6 + m] = v)); return false; } T_.snuid++; T_.mest = max(T_.mest, abs(da)); return true; };
+  let eftir = val; for (const k of [1, 1, .92, .84, .76]) eftir = eftir.filter(h => !snua(h, k)); T_.haett = eftir.length; HUSSTILL.osnuin = eftir.map(h => h.i);
+  /* Bílskúrar við húsin mega líka víkja, en ekkert sem stendur við húsin sem eru látin í friði */
+  const ma = j => MITT.has(HOP[j]) || T(j) === 0 && !fela(j) && !LITUD.has(j) && !FRIDUD.some(([a, b]) => hypot(D[j * 6] / 10 - a, D[j * 6 + 1] / 10 - b) < 14);
+  /* Ýtir vegg inn um n í áttina (ux, uz), aldrei niður fyrir hlutfallið lagm af upphaflegri breidd. Skilar því sem tókst */
+  const inn = (i, ux, uz, n, lagm) => { const h = H(i), a = ux * h.c + uz * h.s, b = -ux * h.s + uz * h.c, k = abs(a) > abs(b) ? 0 : 1, sg = (k ? b : a) < 0 ? -1 : 1; n = max(0, min(n, (k ? h.d : h.w) * 2 - frum(i)[k] * lagm)); D[i * 6 + 2 + k] -= n * 10; D[i * 6] -= (k ? -h.s : h.c) * sg * n * 5; D[i * 6 + 1] -= (k ? h.c : h.s) * sg * n * 5; return n; };
+  const throng = (lagm, BILN, burt) => { let n = 0; for (const { L } of val) for (const i of L) for (const j of nagr(i)) { if (!D[i * 6 + 2] || !D[j * 6 + 2] || MITT.has(HOP[j]) && j < i) continue; const [m, e] = bilid(H(i), H(j)); if (m > BILN - .05) continue; n++; if (burt) { if (hlid(i)) { D[i * 6 + 2] = 0; T_.burt++; } else if (hlid(j) && ma(j)) { D[j * 6 + 2] = 0; T_.burt++; } continue; } if (!lagm) continue;
+    const t = BILN - m, bj = ma(j); const a = inn(i, e[0], e[1], bj ? t / 2 : t, lagm); if (bj) { const b = inn(j, -e[0], -e[1], t - a, lagm); if (a + b < t) inn(i, e[0], e[1], t - a - b, lagm); } } return n; };
+  T_.throngt = throng(0, BIL); for (const l of [.8, .72, .72, .62]) throng(l, BIL); for (const l of [.55, .55]) throng(l, 1.5); throng(0, 1.2, true); T_.eftir = throng(0, 1.2); HUSSTILL.bilid = (i, j) => bilid(H(i), H(j))[0];
+  /* Er autt við hús i á þessum stað? Anddyri og kvistir mega hvorki lenda í viðbyggingu né loka leiðinni milli húsa */
+  HUSSTILL.autt = (i, x, z) => { const a = kl(D[i * 6] / 10), b = kl(D[i * 6 + 1] / 10); for (let u = -1; u < 2; u++) for (let v = -1; v < 2; v++) for (const j of R.get((a + u) * 999 + b + v) || []) { if (j === i || !D[j * 6 + 2]) continue; const h = H(j), p = x - h.x, q = z - h.z, m = HOP[j] === HOP[i] ? .9 : 2; if (abs(p * h.c + q * h.s) < h.w + m && abs(-p * h.s + q * h.c) < h.d + m) return false; } return true; }; }
+/* [veggur, þök sem fara vel með honum]. Sterku litirnir eru fleiri, en hvít og ljós hús halda bænum björtum */
+const R = '#a8392e', S = '#474d52', G = '#2f6a4e', B = '#2f5784', L = '#8d959a', LITIR = [
+  ['#3f74a8', [R, R, S]], ['#28598f', [R, L, R]], ['#6aa5c9', [R, B, R]], ['#b5382c', [S, G, L]], ['#a8332c', [L, S, G]], ['#3f8560', [R, R, L]], ['#2c6a4c', [R, L]], ['#e0a52e', [R, G, B]], ['#ecc255', [R, B, G]],
+  ['#d2662f', [G, S, B]], ['#3f9396', [R, R, L]], ['#e58a62', [B, G]], ['#8db86a', [R, B]], ['#f1efe8', [R, G, B]], ['#f1efe8', [R, B, G]], ['#efe2bd', [R, G, B]], ['#bcd3c0', [R, G]]],
+  HURDIR = ['#b3261e', '#2f5d7c', '#35604c', '#e0b13c', '#7a3b2e', '#26323a'], HV = '#f7f6f0', GRUNN = '#c4c6c2';
+/* o: það sem world.js veit um húsið. Q.v veggir, Q.t þök, Q.g rúður, Q.l listar (aðeins teiknaðir nálægt í síma) */
+HUSSTILL.smida = o => { const { i, x, z, w, d, an, t, part, q, s, y, b, at, Q, roadAt, laus, solid, h01, clamp } = o, cc = new THREE.Color(), W2 = w / 2, D2 = d / 2;
+  const [wall, thok] = LITIR[floor(s(4) * LITIR.length) % LITIR.length], top = thok[floor(s(5) * thok.length) % thok.length], hurd = HURDIR[floor(s(7) * 6) % 6], st = t === 4 ? (s(1) < .3 ? 3 : 2) : s(1) < .45 ? 2 : 1, HAED = 1.68, H = (st * HAED + .62) * (part ? .80 + q(9) * .16 : 1), e = y + H, halli = .66 + s(3) * .30, rise = min(part ? 2.1 : 3.3, D2 * halli), fz = floor(s(13) * 95);
+  const quad = (buf, col, A, B, C, E, ge = 0) => { cc.set(col); for (const [u, yy, v] of E ? [A, B, C, A, C, E] : [A, B, C]) { const [a, c] = at(u, v); buf[0].push(a, yy, c); buf[1].push(cc.r * 255, cc.g * 255, cc.b * 255); if (buf === Q.v) buf[2].push(col === HV ? 5 : ge, clamp((yy - y + 1) * 25, 0, 255), fz); else if (buf === Q.t) buf[2].push(1, clamp((yy - e + rise * .1) / (rise * 1.1 + .06) * 255, 0, 255), fz); else if (buf === Q.l) buf[2].push(col === HV ? 5 : 0, clamp((yy - y + 1) * 25, 0, 255), fz); } };
+  const vegg = (A, B, C, E) => quad(Q.v, wall, A, B, C, E, 4);
+  /* Hliðarnar fjórar: S(a, o) = punktur a eftir hliðinni, o út frá henni */
+  const sides = [[w, (a, u) => [a, D2 + u]], [w, (a, u) => [-a, -D2 - u]], [d, (a, u) => [W2 + u, -a]], [d, (a, u) => [-W2 - u, a]]];
+  const pl = (S, a, yy, ww, hh, u, buf, col) => { const p = S(a - ww / 2, u), r = S(a + ww / 2, u); quad(buf, col, [p[0], yy, p[1]], [r[0], yy, r[1]], [r[0], yy + hh, r[1]], [p[0], yy + hh, p[1]]); if (buf === Q.g) { const c = 1 + floor(h01(i + a * 3.1, yy * 7 + u + p[0]) * 254); buf[2].push(1, 1, c, 254, 1, c, 254, 254, c, 1, 1, c, 254, 254, c, 1, 254, c); } };
+  /* hilla: láréttur listi sem stendur út úr veggnum (framhlið og efri brún) */
+  const hilla = (S, a, yy, ww, hh, u0, u, col = HV) => { pl(S, a, yy, ww, hh, u, Q.l, col); const p = S(a - ww / 2, u0), r = S(a + ww / 2, u0), p1 = S(a - ww / 2, u), r1 = S(a + ww / 2, u); quad(Q.l, col, [p1[0], yy + hh, p1[1]], [r1[0], yy + hh, r1[1]], [r[0], yy + hh, r[1]], [p[0], yy + hh, p[1]]); };
+  /* Karmar og sólbekkir koma sjálfkrafa úr strond.js nálægt leikmanninum */
+  const gluggi = (S, a, yy, ww, hh, u = 0) => { pl(S, a, yy - .10, ww + .20, hh + .20, u + .025, Q.v, HV); pl(S, a, yy, ww, hh, u + .05, Q.g, '#ffffff'); };
+  /* Veggir og gaflar */
+  for (const m of [-1, 1]) { vegg([-W2 * m, b, D2 * m], [W2 * m, b, D2 * m], [W2 * m, e, D2 * m], [-W2 * m, e, D2 * m]); vegg([W2 * m, b, D2 * m], [W2 * m, b, -D2 * m], [W2 * m, e, -D2 * m], [W2 * m, e, D2 * m]); vegg([W2 * m, e, D2 * m], [W2 * m, e, -D2 * m], [W2 * m, e + rise, 0]); }
+  /* Þak, hvítar þakbrúnir og vindskeiðar */
+  const O = .26, k = rise / D2 * O, yt = e + rise + .06, ye = e - k + .06, U = W2 + O, Vb = D2 + O; for (const m of [-1, 1]) { quad(Q.t, top, [-U * m, ye, Vb * m], [U * m, ye, Vb * m], [U * m, yt, 0], [-U * m, yt, 0]); quad(Q.v, HV, [-U * m, ye - .16, Vb * m], [U * m, ye - .16, Vb * m], [U * m, ye, Vb * m], [-U * m, ye, Vb * m]); for (const n of [-1, 1]) quad(Q.v, HV, [(U + .01) * m, ye - .20, Vb * n], [(U + .01) * m, ye + .03, Vb * n], [(U + .01) * m, yt + .03, 0], [(U + .01) * m, yt - .20, 0]); }
+  /* Hvít horn */
+  if (!part) for (const [L, S] of sides) for (const m of [-1, 1]) pl(S, m * (L / 2 - .09), y + .14, .22, H - .14, .03, Q.l, HV);
+  /* Framhliðin er sú sem snýr mest að næstu götu */
+  const [, rp] = roadAt(x, z); let front = 0, bestS = -9; if (rp) { const a = rp[0] - x, c = rp[1] - z, pu = a * Math.cos(an) + c * Math.sin(an), pv = -a * Math.sin(an) + c * Math.cos(an); [[0, pv - D2], [1, -pv - D2], [2, pu - W2], [3, -pu - W2]].forEach(([f, n]) => { if (n > bestS) { bestS = n; front = f; } }); }
+  /* Kvistur sem nær niður á jörð, á langhliðinni sem snýr að götu eða garði */
+  const lang = front, n0 = max(1, floor((w - .5) / 1.75)), dyr = floor(n0 / 2), bil = (w - .5) / n0, KV0 = !part && front < 2 && rise > 1.25 && n0 > 2 && s(16) < .55, kn = KV0 ? (s(17) < .5 ? 0 : n0 - 1) : -1, km = (kn - (n0 - 1) / 2) * bil, KV = KV0 && HUSSTILL.autt(i, ...at(...sides[lang][1](km, .3))), kw = min(1.75, bil * .98), kp = .34;
+  if (KV) { const S = sides[lang][1], sg = lang ? -1 : 1, ke = e + rise * .30, kr = min(yt - .10, ke + kw / 2 * 1.02), inn = yy => D2 * (1 - (yy - e) / rise), P = (a, v) => [a * sg, v * sg], a0 = km - kw / 2, a1 = km + kw / 2, F = D2 + kp, p3 = (a, yy, v) => { const [u, r] = P(a, v); return [u, yy, r]; };
+    vegg(p3(a0, b, F), p3(a1, b, F), p3(a1, ke, F), p3(a0, ke, F)); vegg(p3(a0, ke, F), p3(a1, ke, F), p3(km, kr, F)); for (const a of [a0, a1]) vegg(p3(a, b, F), p3(a, ke, F), p3(a, ke, inn(ke)), p3(a, b, D2));
+    for (const m of [-1, 1]) { const ov = .16, ea = km + m * (kw / 2 + ov), ey = ke - ov * (kr - ke) / (kw / 2) + .05; quad(Q.t, top, p3(ea, ey, F + .18), p3(km, kr + .05, F + .18), p3(km, kr + .05, max(.02, inn(kr))), p3(ea, ey, inn(max(e, ey)))); quad(Q.v, HV, p3(ea, ey - .18, F + .19), p3(ea, ey + .03, F + .19), p3(km, kr + .08, F + .19), p3(km, kr - .13, F + .19)); pl(S, km + m * (kw / 2 - .06), y + .14, .14, ke - y - .14, kp + .03, Q.l, HV); }
+    for (let f = 0; f < st; f++) gluggi(S, km, y + .60 + f * HAED, .80, 1.02, kp); if (ke - e + (kr - ke) * .5 > .55) gluggi(S, km, e + .10, .62, min(.80, ke - e + .15), kp); const [cx, cz] = at(...P(km, D2 + kp / 2)); solid(cx, cz, kw, kp + .1, ke, -an); }
+  /* Gluggar og dyr */
+  sides.forEach(([L, S], f4) => { if (L < 1.9) return; const n = max(1, floor((L - .5) / 1.75)), dm = floor(n / 2), door = f4 === front && !part, sl = (L - .5) / n; for (let f = 0; f < st; f++) for (let a = 0; a < n; a++) { if (door && !f && a === dm || KV && f4 === lang && a === kn || part && q(20 + a + f * 5 + f4) < .3 || f4 === 1 - front && f4 < 2 && q(40 + a + f * 5) < .25) continue; const big = t === 1 && door && !a && !f && L > 4.5; gluggi(S, (a - (n - 1) / 2) * sl, y + .60 + f * HAED, big ? 1.15 : .76, 1.02); }
+    if (f4 > 1 && rise > 1.3) { if (d > 5 && rise > 1.9) for (const m of [-1, 1]) gluggi(S, m * .62, e + .22, .56, .82); else gluggi(S, 0, e + .20, .66, min(.86, rise - .75)); }
+    if (!door) return; const m = (dm - (n - 1) / 2) * sl, C = at(...S(m, .8)), por = s(18) < .45 && L > 3 && laus(C[0], C[1], .5) && HUSSTILL.autt(i, C[0], C[1]); let u = 0;
+    if (por) { /* Anddyri með litlu risi */ u = .95; const pw = 1.36, ph = 1.92, A = (a, v, yy) => { const r = S(a, v); return [r[0], yy, r[1]]; }, a0 = m - pw / 2, a1 = m + pw / 2; vegg(A(a0, u, b), A(a1, u, b), A(a1, u, y + ph), A(a0, u, y + ph)); for (const a of [a0, a1]) vegg(A(a, 0, b), A(a, u, b), A(a, u, y + ph), A(a, 0, y + ph)); for (const a of [a0 + .06, a1 - .06]) pl(S, a, y + .14, .13, ph - .14, u + .03, Q.l, HV);
+      { const r = .52; vegg(A(a0, u, y + ph), A(a1, u, y + ph), A(m, u, y + ph + r)); for (const g of [-1, 1]) { const ea = m + g * (pw / 2 + .12), ey = y + ph - .09; quad(Q.t, top, A(ea, 0, ey + .05), A(ea, u + .14, ey + .05), A(m, u + .14, y + ph + r + .05), A(m, 0, y + ph + r + .05)); quad(Q.v, HV, A(ea, u + .15, ey - .08), A(ea, u + .15, ey + .07), A(m, u + .15, y + ph + r + .07), A(m, u + .15, y + ph + r - .08)); } }
+      const [cx, cz] = at(...S(m, u / 2)); solid(cx, cz, f4 < 2 ? pw : u, f4 < 2 ? u : pw, y + ph + .1, -an); }
+    pl(S, m, y - .04, .98, 1.70, u + .03, Q.v, HV); pl(S, m, y, .76, 1.54, u + .05, Q.v, hurd); pl(S, m, y + .95, .36, .38, u + .06, Q.l, HV); pl(S, m, y + 1.0, .26, .28, u + .07, Q.l, '#8fb0c4'); if (!por) hilla(S, m, y + 1.68, 1.16, .09, 0, .26);
+    /* Trappa: tvö þrep */ for (const [v, h] of [[u + .48, -.02], [u + .78, -.24]]) { const p = S(m - .58, u), r = S(m + .58, u), p1 = S(m - .58, v), r1 = S(m + .58, v); quad(Q.l, '#b9b8b2', [p[0], y + h, p[1]], [r[0], y + h, r[1]], [r1[0], y + h, r1[1]], [p1[0], y + h, p1[1]]); quad(Q.l, '#a6a59f', [p1[0], y + h - 1, p1[1]], [r1[0], y + h - 1, r1[1]], [r1[0], y + h, r1[1]], [p1[0], y + h, p1[1]]); } });
+  /* Skorsteinn */
+  if (!part && s(8) < .55) { const a = (s(10) - .5) * w * .5, c = .24, y2 = e + rise; for (const [A, B] of [[[a - c, c], [a + c, c]], [[a + c, c], [a + c, -c]], [[a + c, -c], [a - c, -c]], [[a - c, -c], [a - c, c]]]) quad(Q.v, '#cdd0cd', [A[0], y2 - .5, A[1]], [B[0], y2 - .5, B[1]], [B[0], y2 + .6, B[1]], [A[0], y2 + .6, A[1]]); quad(Q.v, '#5a5d5e', [a - c, y2 + .6, c], [a + c, y2 + .6, c], [a + c, y2 + .6, -c], [a - c, y2 + .6, -c]); }
+  solid(x, z, w, d, e + rise * .55, -an); };
+}

@@ -189,9 +189,9 @@ KAFLI.p0 = () => film && film.p0;
 
 /* ---------- Skrefin ---------- */
 /* Seinni kaflar nota sömu vél: KAFLI.seinni er kaflinn sem er í gangi og hefur sína eigin stöðu í me.k2 (kafli2.js) */
-KAFLI.seinni = null; const s2 = m => m && m.k2 && !m.k2.lok && KAFLI.seinni ? m.k2 : null, k1 = () => s2(G.me) || G.me.k1; KAFLI.ferSeinni = () => !!G && !!s2(G.me) && G.hamur === 'saga';
+KAFLI.seinni = null; const s2 = m => m && m.k2 && (!m.k2.lok || m.k2.uti) && KAFLI.seinni ? m.k2 : null, k1 = () => s2(G.me) || G.me.k1; KAFLI.ferSeinni = () => !!G && !!s2(G.me) && G.hamur === 'saga';
 const NOTT = { mynd: 1, tjald: 1, gisli: 1, fyrsta: 1, tvaer: 1, hofn: 1, nott2: 2, loa3: 3, fjorar: 3, frosti: 3, kall: 3 };
-KAFLI.on = () => !!G && !!G.me && !!G.me.k1 && !k1().lok && G.hamur === 'saga'; KAFLI.saga = () => !!G && !!G.me && !!G.me.k1 && G.hamur === 'saga';
+KAFLI.on = () => !!G && !!G.me && !!G.me.k1 && (!!s2(G.me) || !k1().lok) && G.hamur === 'saga'; KAFLI.saga = () => !!G && !!G.me && !!G.me.k1 && G.hamur === 'saga';
 const skref = s => { const K = k1(); K.s = s; K.t = 0; K.h1 = K.h2 = 0; const S = SKREF[s]; if (S.inn) S.inn(true); G.hud(); G.save(); if (S.kynna !== false) { G.toast(S.t()); } };
 /* Klukkan færð áfram á meðan skjárinn er dökkur, svo enginn þurfi að bíða */
 const kyrr = f => { const m = G.me, g = () => { if (G.me !== m) return; if (G.mode !== 'play') return setTimeout(g, 250); f(); }; g(); }; // bíður þar til spjald, samtal eða valmynd er lokað

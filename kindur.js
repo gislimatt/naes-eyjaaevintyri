@@ -116,7 +116,7 @@ const HNET = []; const hestnet = (LE = 0) => HNET[LE] ||= (() => { fr = 191;
   return { bo: buid(bo), ha: buid(ha), he: buid(he), ta: buid(ta), u: [upp(0), upp(1)], n: [ned(0), ned(1)] }; })();
 /* [búkur, neðri fætur, fax, augu, blesa, skjóttur]; röðin er sú sama og í PERS.HESTAR */
 const HESTAR = [['#b0673a', '#94522e', '#d6a064', '#8a5226', 1, 0], ['#8f7f72', '#453a36', '#3a3330', '#9a6a34', 0, 0], ['#dcbc86', '#c9a26c', '#e9d9b4', '#8a5a2c', 0, 0], ['#744429', '#33282a', '#2f2726', '#9a5a2a', 0, 0], ['#40362f', '#efe7d8', '#f1e9da', '#6a9ac0', 1, 1]];
-PERS.hestur = i => { const N = hestnet(), N1 = hestnet(1), k = i % HESTAR.length, L = HESTAR[k], e = hestaefni(k, L), g = new T3.Group(), hopur = (to, x, y, z) => { const j = new T3.Group(); j.position.set(x, y, z); to.add(j); return j; }; g.rotation.order = 'YXZ';
+PERS.hestur = (i, litur) => { const N = hestnet(), N1 = hestnet(1), k = litur ? i : i % HESTAR.length, L = litur || HESTAR[k], e = hestaefni(k, L), g = new T3.Group(), hopur = (to, x, y, z) => { const j = new T3.Group(); j.position.set(x, y, z); to.add(j); return j; }; g.rotation.order = 'YXZ';
   const bolur = hopur(g, 0, 0, 0); bolur.add(tveir(N.bo, N1.bo, e, 11)); const hals = hopur(bolur, 0, 1.16, .44); hals.add(tveir(N.ha, N1.ha, e, 11)); const haus = hopur(hals, 0, .54, .40); haus.scale.setScalar(1.12); haus.add(net3(N.he, e));
   const { ball, mesh } = PERS.tools, reidtygi = hopur(bolur, 0, 0, 0), taumar = hopur(haus, 0, 0, 0);
   reidtygi.add(mesh([[ball(.34, 18), '#f3ecdc', 0, 1.24, .02, 0, 0, 0, 1.05, .62, 1.05], [ball(.22, 16), '#6b3f27', 0, 1.42, .02, 0, 0, 0, .85, .32, 1.15], [new T3.TorusGeometry(.37, .017, 6, 30), '#5a3521', 0, 1.045, .14, 0, 0, 0, .94, 1.04, 1]]));

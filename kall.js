@@ -9,7 +9,7 @@ const fjar = o => hypot(o.x - G.pl.p.x, o.z - G.pl.p.z);
 const hesturinn = () => { const V = G.hestar.filter(G.vinur); return V.find(h => h.i === G.me.hestN) || V[0] || null; };
 /* Allt sem maður hefur unnið sér inn er alltaf í valinu, sama hvar það er statt (Gísli 28.12. 23:15) */
 KALL.val = () => { if (!uti()) return []; const L = [], h = hesturinn();
-  if (h) L.push(['hestur', h.nafn, 'he_' + h.i]); if (HUNDUR.maKalla && HUNDUR.maKalla()) L.push(['hundur', G.me.hundur.n, 'kh_' + (G.me.hundur.l || 0)]); if (!G.me.k1) L.push(['hjol', 'Fjórhjólið', 'atv']); return L; };
+  if (h) L.push(['hestur', h.nafn, 'he_' + (h.mynd ?? h.i)]); if (HUNDUR.maKalla && HUNDUR.maKalla()) L.push(['hundur', G.me.hundur.n, 'kh_' + (G.me.hundur.l || 0)]); if (!G.me.k1) L.push(['hjol', 'Fjórhjólið', 'atv']); return L; };
 
 /* Leitar út frá manni eftir færum reitum og skilar þeim með vegalengd og næsta reit í átt til manns */
 const leita = (hjol, mest) => { const P = G.pl.p, S = new Map(), k = (i, j) => (i + 500) * 1000 + j + 500, B = Array.from({ length: mest * 3 + 8 }, () => []), H = new Map(), at = (i, j) => { const q = k(i, j); if (!H.has(q)) { const x = P.x + i * R, z = P.z + j * R; H.set(q, (hjol ? G.roomy(x, z) : G.free(x, z)) ? W.terrain(x, z) : null); } return H.get(q); };

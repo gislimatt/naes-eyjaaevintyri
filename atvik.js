@@ -15,7 +15,7 @@ const gata = (dt, K) => { if (!bill) { if ((bid -= dt) > 0) return; bid = 1.5; b
 ATVIK.synis = v => setjaLjos(v, v, v);
 ATVIK.nullstilla = () => { setjaLjos(0, 0, 0); slT = -1; slN = 0; KAFLI.straumur = 0; if (bill) { if (bill.pysja) bill.pysja.gata = 0; bill.saga = 0; } bill = null; bid = tekid = 0; };
 const i0 = KAFLI.init; KAFLI.init = g => { i0(g); G = g; };
-ATVIK.upd = dt => { if (!G) return; const K = KAFLI.on() && G.me && G.me.k1, s = K && K.s, n = K ? s + '|' + G.me.name : null; if (n !== hver) { const h = hver; ATVIK.nullstilla(); hver = n; if (s === 'fjorar' && K.myrk) slT = 9; } if (!K) return; if (s === 'fjorar' && K.myrk && slT > 3.6 || s === 'frosti' || s === 'kall') { if (slT <= 9 && slT > 0) slT = 10; halda(dt, K, s); } if (G.mode !== 'play') return; const inni = W.inTown(G.pl.p.x, G.pl.p.z) > .3;
+ATVIK.upd = dt => { if (!G) return; const K = KAFLI.on() && !KAFLI.ferSeinni() && G.me && G.me.k1, s = K && K.s, n = K ? s + '|' + G.me.name : null; if (n !== hver) { const h = hver; ATVIK.nullstilla(); hver = n; if (s === 'fjorar' && K.myrk) slT = 9; } if (!K) return; if (s === 'fjorar' && K.myrk && slT > 3.6 || s === 'frosti' || s === 'kall') { if (slT <= 9 && slT > 0) slT = 10; halda(dt, K, s); } if (G.mode !== 'play') return; const inni = W.inTown(G.pl.p.x, G.pl.p.z) > .3;
   if (s === 'fjorar' && K.myrk && slT <= 3.6) { if (slT < 0) slT = 0; myrkur(dt, K); }
   if (s === 'nott2' && !K.a_gata && G.me.box.length < 3 && (bill || inni && G.me.box.length >= 1)) { if (!bill && (tekid += dt) < 4) return; gata(dt, K); } };
 const u0 = KAFLI.upd; KAFLI.upd = dt => { u0(dt); ATVIK.upd(dt); };

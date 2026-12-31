@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Töfrar Vestmannaeyja: Hvíta pysjan</title>
-<meta name="utgafa" content="131">
+<meta name="utgafa" content="132">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" href="letur/grandstander-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Ævintýraleikur fyrir krakka í Vestmannaeyjum. Bjargaðu lundapysjum, dorgaðu, tíndu jurtir og eldaðu með Gísla Matt á NÆS.">
@@ -64,11 +64,11 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
     <button class="ham" id="hamEyjar"><img src="bok/i_atv.webp" alt=""><span><i>Frjáls leikur</i><b>Leika í Eyjum</b><small>Engin saga, bara eyjan. Gerðu það sem þú vilt.</small></span></button>
   </div>
   <button class="btn alt" id="setjaupp" hidden>Setja upp sem app</button>
-  <div id="slotsv" hidden><div id="slots" hidden></div><p id="hamTexti"></p><button class="btn alt" id="hamBak">Til baka</button><button id="radaLeikjum" hidden>Vistaðir leikir</button></div>
+  <div id="slotsv" hidden><div id="slots" hidden></div><p id="hamTexti"></p><button class="btn alt" id="k2inn" hidden>Kafli 2 (lykilorð)</button><button class="btn alt" id="hamBak">Til baka</button><button id="radaLeikjum" hidden>Vistaðir leikir</button></div>
   <div id="leikir" hidden><p id="leikjaord" role="status"></p><div id="leikjalisti"></div><button class="btn alt" id="leikirBak">Til baka</button></div>
 </section>
 <style>
-#hamir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(860px,100%)}#hamir[hidden],#slotsv[hidden]{display:none}#slotsv{display:grid;justify-items:center;gap:12px;width:100%}#slotsv p{margin:0;max-width:640px;background:#fff;color:var(--ink);text-shadow:none;font-size:17px;border-radius:16px;padding:8px 16px}#slotsv p:empty{display:none}@media(min-width:701px) and (max-width:1300px){#title h1{font-size:min(74px,7vw)}}#hamBak{min-height:46px;font-size:17px;padding:4px 22px}
+#k2inn{min-height:46px;font-size:17px;padding:4px 22px}#k2inn[hidden]{display:none}#hamir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(860px,100%)}#hamir[hidden],#slotsv[hidden]{display:none}#slotsv{display:grid;justify-items:center;gap:12px;width:100%}#slotsv p{margin:0;max-width:640px;background:#fff;color:var(--ink);text-shadow:none;font-size:17px;border-radius:16px;padding:8px 16px}#slotsv p:empty{display:none}@media(min-width:701px) and (max-width:1300px){#title h1{font-size:min(74px,7vw)}}#hamBak{min-height:46px;font-size:17px;padding:4px 22px}
 .ham{background:#f9f4e8;border-radius:24px;padding:14px;min-height:132px;display:flex;align-items:center;gap:14px;text-align:left;box-shadow:0 6px 0 #1d212633}.ham img{width:104px;height:104px;flex:none;object-fit:contain;border-radius:16px;mix-blend-mode:multiply}.ham span{display:grid;justify-items:start;gap:5px;min-width:0}.ham i{font-style:normal;font-size:14px;font-weight:800;line-height:1;color:#fff;background:#1f7f9e;border-radius:9px;padding:4px 10px 5px}.ham b{font-size:23px;line-height:1.08}.ham small{font-size:16px;line-height:1.25;color:#46545a}.ham:active{transform:translateY(3px)}
 #hamEyjar i{background:var(--beak);color:#1d1006}
 @media(max-width:560px){#hamir{grid-template-columns:1fr}.ham{min-height:124px}}@media(max-width:400px){.ham{padding:12px;gap:11px}.ham img{width:78px;height:78px}.ham b{font-size:min(21px,5.9vw)}.ham small{font-size:15px}}@media(max-height:480px){#title h1{font-size:min(48px,7vw)}.ham{min-height:84px;padding:9px;gap:10px}.ham img{width:70px;height:70px}.ham b{font-size:18px}.ham small{font-size:14px}.ham i{font-size:12px}#title{overflow-y:auto}}
@@ -295,7 +295,7 @@ body:has(#talk:not([hidden])) :is(#toast,#place,#boost){visibility:hidden}#place
 <script src="krakki.js?v=9e6b57ab55"></script>
 <script src="hetja.js?v=2629a4f4b8"></script>
 <script src="hestar.js?v=5fe1e1c49e"></script>
-<script src="kindur.js?v=8956bdbd1a"></script>
+<script src="kindur.js?v=3ff196a785"></script>
 <script src="rugbraud.js?v=299818b6a7"></script>
 <script src="sjomadur.js?v=b85c22b2cb"></script>
 <script src="gisli.js?v=7b94886a1d"></script><script src="folkverk.js?v=8aa08fe309"></script><script src="smidur.js?v=fa6aa25360"></script><script src="thjalfari.js?v=51f4c8af72"></script><script src="sprangmeistari.js?v=e997b2b620"></script><script src="pysjuvordur.js?v=d25ca34c29"></script><script src="blomakona.js?v=a46b60a420"></script><script src="sjampo.js?v=bda8f379e4"></script>
@@ -325,7 +325,7 @@ body:has(#talk:not([hidden])) :is(#toast,#place,#boost){visibility:hidden}#place
 <script src="solvafla.js?v=f893c1acec"></script>
 <script src="skip.js?v=2ef2a96752"></script><script src="hofnin.js?v=71c315009f"></script>
 <script src="minningar.js?v=62375179e0"></script>
-<script src="frettir.js?v=3d8e172dc6"></script>
+<script src="frettir.js?v=7a8cb1149a"></script>
 <script src="hundur.js?v=04bc4366cd"></script><script src="felagi.js?v=e82ef93d9f"></script>
 <script src="mannlif.js?v=9de4881fcf"></script>
 <script src="fotbolti.js?v=afe8331509"></script>
@@ -341,21 +341,22 @@ body:has(#talk:not([hidden])) :is(#toast,#place,#boost){visibility:hidden}#place
 <script src="sild.js?v=e045ea74d0"></script>
 <script src="opnun1.js?v=4f9c21a2a8"></script>
 <script src="eyjuflug.js?v=eb2a9588f9"></script>
-<script src="kafli1.js?v=f674de67e2"></script>
+<script src="kafli1.js?v=6b0e5843c9"></script>
+<script src="kafli2.js?v=e817f16b59"></script>
 <script src="vefja.js?v=2fca5a92c9"></script>
-<script src="lokin1.js?v=6da75cda42"></script>
+<script src="lokin1.js?v=2f6b19e0f6"></script>
 <script src="kallid.js?v=92a6e47b9e"></script>
 <script src="karid.js?v=5731945f54"></script>
-<script src="atvik.js?v=6b3be86544"></script>
+<script src="atvik.js?v=6b6bffb90e"></script>
 <script src="lettir.js?v=dfcd0f8d00"></script>
-<script src="kall.js?v=6b16c8e9ad"></script>
+<script src="kall.js?v=7b6d44b153"></script>
 <script src="skjar.js?v=36c11d1829"></script>
 <script src="kynning.js?v=b7a62087f9"></script>
 <script src="visir.js?v=6c92de4324"></script>
 <script src="fyll.js?v=64a686f0f6"></script>
 <script src="grip.js?v=b6406469de"></script>
-<script src="game.js?v=8c3ccf3049"></script>
-<script src="enska.js?v=d38f09031c"></script>
+<script src="game.js?v=0b4191b80d"></script>
+<script src="enska.js?v=1e1ee1682c"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('thjonn.js').then(() => navigator.serviceWorker.ready).then(r => setTimeout(() => r.active.postMessage('fylla'), 6000)).catch(() => {});</script>
 </body>
 </html>

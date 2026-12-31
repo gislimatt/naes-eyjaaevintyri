@@ -1,6 +1,6 @@
 /* Geymir leikinn í tækinu svo næsta opnun sæki nánast ekkert. Hver skrá ber fingrafar innihaldsins (?v=...), og er bara geymd ef það passar:
    ný útgáfa kemur því alltaf strax og gömul getur ekki setið föst. Síðan sjálf (index.html) er alltaf sótt af netinu; geymda eintakið er bara notað án nets. */
-const HOLF = 'leikur-1', MYNDIR = 'leikur-myndir-1', V = '132';
+const HOLF = 'leikur-1', MYNDIR = 'leikur-myndir-1', V = '133';
 const fingra = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 5).map(v => v.toString(16).padStart(2, '0')).join('');
 const merki = u => new URL(u).searchParams.get('v');
 const geyma = async (c, u, r) => { if (!r || !r.ok || r.type !== 'basic') return false; const b = await r.arrayBuffer(); if (await fingra(b) !== merki(u)) return false; await c.put(u, new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'text/javascript' } })); return true; };

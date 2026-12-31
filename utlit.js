@@ -18,6 +18,8 @@ const GAEDI = [
 ];
 /* Allra hægustu tækin (t.d. ódýrar spjaldtölvur): einfölduð jörð, sjór og birta, engir varpaðir skuggar. Sett með UTLIT.lett úr game.js */
 const LETT_G = { stra: 7, toppur: 2, langt: 24, msaa: 0, ao: 0 }, LETT_HIM = [1024, 256, 16]; let LETT = false; const GQ = () => LETT ? LETT_G : GAEDI[gd];
+/* iPhone: skjákortið ræður við mjúkar brúnir nánast frítt, svo þær fara aldrei af, líka í léttasta útlitinu (Gísli 31.12.: grófar brúnir á húsum og hetju) */
+UTLIT.epli = /iPhone|iPad/.test(navigator.userAgent); if (UTLIT.epli) { LETT_G.msaa = 4; GAEDI[3].msaa = 4; }
 let gd = 0, scene, cam, R, U, sky, sea, gomul, blom, size = new THREE.Vector2(), rt, rtA, rtB, quad, qcam, M = {};
 const VINDUR = V(.86, 0, .51); // vindáttin, úr vestri og aðeins að norðan
 const NOISE = `

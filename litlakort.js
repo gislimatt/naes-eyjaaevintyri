@@ -1,7 +1,7 @@
 /* Litla kringlótta kortið á leikskjánum. Sömu máluðu eyjarnar og merkin og á stóra kortinu (eyjakort.js), en miklu færra:
    sjór, land, götur og hús í skýrum litum, stór ör fyrir hetjuna og bara það sem skiptir máli núna.
    Bakgrunnurinn er teiknaður á stærri reit sem er endurnýttur þangað til hetjan nálgast brún hans, svo síminn finnur ekki fyrir því.
-   teikna(c, h): c = canvas, h = { x, z, a, R (sýn í einingum), nott 0..1, tist: {x, z}, merki: [{ t, x, z, brun }] } raðað eftir mikilvægi */
+   teikna(c, h): c = canvas, h = { x, z, a, R (sýn í einingum), nott 0..1, tist: {x, z}, leid: [[x, z], …], merki: [{ t, x, z, brun }] } raðað eftir mikilvægi */
 const LITLAKORT = {};
 {
 const { hypot, min, max, PI, cos, sin, round, ceil, abs } = Math;
@@ -32,6 +32,8 @@ LITLAKORT.teikna = (c, h) => { const b = c.clientWidth, dp = min(3, window.devic
   else if (smidi) { if (smidi.next().done) smidi = null; } else if (abs(R - h.R) < 1 && max(abs(h.x - rx), abs(h.z - rz)) + R > rh - R * .3) smidi = mala(h.x, h.z, vill, D);
   x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(reitur, (rx - rh - h.x) * k + m, (rz - rh - h.z) * k + m, rh * 2 * k, rh * 2 * k);
   if (h.nott > .02) { x.globalCompositeOperation = 'multiply'; x.globalAlpha = h.nott; x.fillStyle = '#a9b8e0'; x.fillRect(0, 0, n, n); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; }
+  /* Leiðin að markinu: gul punktalína með dökkri brún */
+  if (h.leid && h.leid.length > 1) { x.beginPath(); let inni = false; for (const [a, b] of h.leid) { const p = (a - h.x) * k + m, q = (b - h.z) * k + m, sest = hypot(p - m, q - m) < m * 1.5; if (sest) inni ? x.lineTo(p, q) : x.moveTo(p, q); inni = sest; } x.lineCap = 'round'; x.setLineDash([.1, 8.5 * e]); x.lineWidth = 6.4 * e; x.strokeStyle = '#1d3b45'; x.stroke(); x.lineWidth = 4.2 * e; x.strokeStyle = '#ffc62e'; x.stroke(); x.setLineDash([]); }
   if (h.tist) { let a = (h.tist.x - h.x) * k, q = (h.tist.z - h.z) * k; const d = hypot(a, q), y = m - 15 * e; if (d > y) { a *= y / d; q *= y / d; } x.beginPath(); x.arc(m + a, m + q, 17 * e, 0, 7); x.fillStyle = '#ffffff80'; x.fill(); x.lineWidth = 1.6 * e; x.strokeStyle = '#ffffff'; x.setLineDash([4 * e, 3.4 * e]); x.stroke(); x.setLineDash([]); }
   /* Áttavitinn (Gísli 29.12.): norður er alltaf upp. N er rautt og aðeins stærra */
   { const en = ENSKA.on, y = m - 9.5 * e; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; for (const [t, a, q] of [['N', 0, -1], [en ? 'E' : 'A', 1, 0], ['S', 0, 1], [en ? 'W' : 'V', -1, 0]]) { const nor = q < 0; x.font = `800 ${(nor ? 15 : 12.5) * e}px "Grandstander", Inter, system-ui, sans-serif`; x.lineWidth = 3.6 * e; x.strokeStyle = '#fffaf0'; x.strokeText(t, m + a * y, m + q * y + .8 * e); x.fillStyle = nor ? '#d23c2a' : '#1d3b45'; x.fillText(t, m + a * y, m + q * y + .8 * e); } }

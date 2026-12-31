@@ -118,6 +118,7 @@ h1,h2{margin:0;font-weight:800;line-height:1.05}h2{font-size:28px}
 @media (max-height:480px){#eign{max-width:340px}.dorg #tools{display:none}}
 .smamynd{width:48px;height:48px;object-fit:contain;vertical-align:middle;margin-right:6px}
 #quest.late{background:#ffe1a8}
+@media(orientation:portrait) and (max-width:600px){#mini{transition:opacity .3s}body:has(#talk:not([hidden])) #mini{opacity:0;pointer-events:none}}
 #mini{right:calc(12px + var(--sr));top:calc(12px + var(--st));width:clamp(96px,17vmin,150px);height:clamp(96px,17vmin,150px);box-sizing:border-box;border-radius:50%;padding:0;overflow:hidden;border:5px solid #fff;background:#7cc4d8;box-shadow:0 4px 0 #1d212633}#mini canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #stam{left:50%;bottom:calc(22px + var(--sb));transform:translateX(-50%);width:min(240px,34vw);height:18px;background:#1d2126;border-radius:9px;padding:4px;opacity:0;transition:opacity .3s}#stam i{display:block;height:100%;border-radius:5px;background:#7ed957;width:100%}#stam.low i{background:#ff5a3c}
 #joy{left:calc(26px + var(--sl));bottom:calc(26px + var(--sb));width:132px;height:132px;border-radius:50%;background:#ffffff4d;border:4px solid #ffffffb0}#joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #1d212644}
@@ -303,7 +304,7 @@ body:has(#talk:not([hidden])) :is(#toast,#place,#boost){visibility:hidden}#place
 <script src="midin.js?v=448fc83b46"></script>
 <script src="tonlist.js?v=7cee517d20"></script>
 <script src="dorg.js?v=c1077501dd"></script>
-<script src="spranga.js?v=078e8fe1df"></script>
+<script src="spranga.js?v=0857dd731c"></script>
 <script src="flug.js?v=f386e49f1f"></script>
 <script src="bolti.js?v=cb997368fc"></script>
 <script src="athvarf.js?v=d4a429c20f"></script>
@@ -324,7 +325,7 @@ body:has(#talk:not([hidden])) :is(#toast,#place,#boost){visibility:hidden}#place
 <script src="solvafla.js?v=f893c1acec"></script>
 <script src="skip.js?v=2ef2a96752"></script><script src="hofnin.js?v=71c315009f"></script>
 <script src="minningar.js?v=9ae9166dfb"></script>
-<script src="frettir.js?v=4656242056"></script>
+<script src="frettir.js?v=13a4a46350"></script>
 <script src="hundur.js?v=04bc4366cd"></script><script src="felagi.js?v=e82ef93d9f"></script>
 <script src="mannlif.js?v=7e53435d11"></script>
 <script src="fotbolti.js?v=afe8331509"></script>
@@ -339,8 +340,10 @@ body:has(#talk:not([hidden])) :is(#toast,#place,#boost){visibility:hidden}#place
 <script src="sild.js?v=e045ea74d0"></script>
 <script src="opnun1.js?v=4f9c21a2a8"></script>
 <script src="eyjuflug.js?v=eb2a9588f9"></script>
-<script src="kafli1.js?v=3da210e328"></script>
-<script src="lokin1.js?v=27c33fb88e"></script>
+<script src="kafli1.js?v=ccb52e85d8"></script>
+<script src="vefja.js?v=2fca5a92c9"></script>
+<script src="lokin1.js?v=6da75cda42"></script>
+<script src="kallid.js?v=92a6e47b9e"></script>
 <script src="karid.js?v=5731945f54"></script>
 <script src="atvik.js?v=6b3be86544"></script>
 <script src="lettir.js?v=dfcd0f8d00"></script>
@@ -349,8 +352,9 @@ body:has(#talk:not([hidden])) :is(#toast,#place,#boost){visibility:hidden}#place
 <script src="kynning.js?v=c2aba53216"></script>
 <script src="visir.js?v=6c92de4324"></script>
 <script src="fyll.js?v=64a686f0f6"></script>
-<script src="game.js?v=516d47b867"></script>
-<script src="enska.js?v=e4d35639dd"></script>
+<script src="grip.js?v=c6441ddc2e"></script>
+<script src="game.js?v=e125b4a002"></script>
+<script src="enska.js?v=630a362286"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('thjonn.js').then(() => navigator.serviceWorker.ready).then(r => setTimeout(() => r.active.postMessage('fylla'), 6000)).catch(() => {});</script>
 </body>
 </html>

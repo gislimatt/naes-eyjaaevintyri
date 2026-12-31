@@ -53,7 +53,7 @@ let still = false; const saekjaStil = () => { if (still) return; still = true; c
 @media(max-height:520px){#bok{font-size:19px}#bok .r{padding:20px 28px 34px}#bok .bok{padding:11px 13px}#bok h1{font-size:38px}#bok h2{font-size:30px}#bok .limd img,#bok .limd.breid img{height:150px}#bok .limd{width:min(280px,84%);margin-bottom:14px}#bok .g img{height:62px}#bok:not(.ein) .kl{width:min(100%,calc(100vh - 150px));margin:0 auto}#bok:not(.ein) .kort{width:100%;margin:0}#bok .x{top:-40px;right:0}}`; document.head.append(s); };
 
 /* Náttúran skiptist í hluta. Nýr flokkur (til dæmis fuglar) er ein lína hér og einn listi í MINNI.efni */
-const HLUTAR = [['jurt', 'Jurtir', 'Hér safnast jurtirnar sem þú finnur.'], ['thari', 'Þari', 'Hér safnast þarinn sem þú finnur í fjörunni.'], ['sjor', 'Fiskar', 'Hér safnast fiskarnir sem þú veiðir.']]; let hluti = 'jurt';
+const HLUTAR = [['jurt', 'Tínsla', 'Hér safnast það sem þú tínir.'], ['thari', 'Þari', 'Hér safnast þarinn sem þú finnur í fjörunni.'], ['sjor', 'Fiskar', 'Hér safnast fiskarnir sem þú veiðir.']]; let hluti = 'jurt';
 let flipi = 'pysjur', valid = {}, g = null, E = null, lok = null; const ein = () => innerWidth < 700 || innerWidth < innerHeight * .8 && innerWidth < 760;
 const limd = (src, b) => { const d = el('div', b ? 'limd breid' : src.startsWith('jurtir/') ? 'limd jurt' : 'limd'), i = el('img'); i.src = src; i.alt = ''; d.append(i); return d; };
 const sida = v => { const s = el('div', 's ' + v), r = el('div', 'r'); s.append(r); return [s, r]; };

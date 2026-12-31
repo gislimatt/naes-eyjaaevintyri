@@ -12,7 +12,7 @@ const H = KYNNING.H = {
   'Klessa': ['Pysjan sem klessti á vegg.', 'Hún segist kunna að fljúga. Hún kann það ekki.', 'Hún er alltaf hjá þér. Ýttu á myndina af henni þegar hún tístir.'],
   'Amma Bobba': [m => saga(m) ? 'Hún sat með þér á bekknum og sagði þér söguna um hvíta lundann.' : 'Bakar rúgbrauð í heitri jörð á Eldfelli.', m => saga(m) ? 'Hún bakar rúgbrauð í eldfjalli!' : 'Hún veit alltaf meira en hún segir.', 'Þú getur alltaf talað við hana á Eldfelli milli klukkan 8 og 18.'],
   'Ástþór': ['Kennir krökkum að spranga í Spröngunni.', 'Hann óttast ekkert og er alltaf kominn hærra en þú.', 'Þú getur alltaf talað við hann í Spröngunni milli klukkan 10 og 23.'],
-  'Kata': ['Ræktar blóm í gróðurhúsinu sínu.', 'Hún syngur og talar við blómin.', 'Þú getur alltaf talað við hana í gróðurhúsinu milli klukkan 8 og 18.'],
+  'Kata': ['Ræktar blóm í gróðurhúsinu sínu.', 'Hún talar við blómin og réttir þér verkfæri á meðan.', 'Þú getur alltaf talað við hana í gróðurhúsinu milli klukkan 8 og 18.'],
   'Oddný': ['Leitar að pysjum, alveg eins og þú.', 'Hún finnur alltaf flestar pysjur. Eða segir það.', 'Þið hittist á kvöldin þegar pysjurnar fljúga í bæinn.'],
   'Auðunn': ['Sjómaður á bátnum Arnari VE\u00a038.', 'Hlýr og fámáll. Hann hefur verið sjómaður í yfir 50 ár. Þegar hann er sáttur gefur hann þumal upp.', 'Þú getur alltaf talað við hann á bryggjunni milli klukkan 5 og 16.'] };
 KYNNING.enska = {
@@ -24,7 +24,7 @@ KYNNING.enska = {
   'Leitar að pysjum, alveg eins og þú.': 'Looks for pufflings, just like you.', 'Hún finnur alltaf flestar pysjur. Eða segir það.': 'She always finds the most pufflings. Or says so.', 'Þið hittist á kvöldin þegar pysjurnar fljúga í bæinn.': 'You meet in the evenings, when the pufflings fly into town.',
   'Hún sat með þér á bekknum og sagði þér söguna um hvíta lundann.': 'She sat with you on the bench and told you the story of the white puffin.', 'Hún bakar rúgbrauð í eldfjalli!': 'She bakes rye bread in a volcano!', 'Bakar rúgbrauð í heitri jörð á Eldfelli.': 'Bakes rye bread in the hot ground on Eldfell.', 'Hún veit alltaf meira en hún segir.': 'She always knows more than she says.', 'Þú getur alltaf talað við hana á Eldfelli milli klukkan 8 og 18.': 'You can always talk to her on Eldfell between 8:00 and 18:00.',
   'Kennir krökkum að spranga í Spröngunni.': 'Teaches kids to swing on the cliff at Sprangan.', 'Hann óttast ekkert og er alltaf kominn hærra en þú.': 'He fears nothing and is always higher up than you.', 'Þú getur alltaf talað við hann í Spröngunni milli klukkan 10 og 23.': 'You can always talk to him at Sprangan between 10:00 and 23:00.',
-  'Ræktar blóm í gróðurhúsinu sínu.': 'Grows flowers in her greenhouse.', 'Hún syngur og talar við blómin.': 'She sings and talks to the flowers.', 'Þú getur alltaf talað við hana í gróðurhúsinu milli klukkan 8 og 18.': 'You can always talk to her in the greenhouse between 8:00 and 18:00.',
+  'Ræktar blóm í gróðurhúsinu sínu.': 'Grows flowers in her greenhouse.', 'Hún talar við blómin og réttir þér verkfæri á meðan.': 'She talks to the flowers and hands you tools while she does.', 'Þú getur alltaf talað við hana í gróðurhúsinu milli klukkan 8 og 18.': 'You can always talk to her in the greenhouse between 8:00 and 18:00.',
   'Sjómaður á bátnum Arnari VE\u00a038.': 'Fisherman on the boat Arnar VE\u00a038.', 'Hlýr og fámáll. Hann hefur verið sjómaður í yfir 50 ár. Þegar hann er sáttur gefur hann þumal upp.': 'Warm and quiet. He has been a fisherman for over 50 years. When he is happy, he gives a thumbs up.', 'Þú getur alltaf talað við hann á bryggjunni milli klukkan 5 og 16.': 'You can always talk to him at the pier between 5:00 and 16:00.' };
 
 const CSS = `#kynning{position:fixed;inset:0;z-index:27;display:flex;align-items:center;justify-content:center;padding:calc(12px + var(--st,0px)) calc(14px + var(--sr,0px)) calc(14px + var(--sb,0px)) calc(14px + var(--sl,0px));background:radial-gradient(#0a2c3a66,#06202bd9)}#kynning[hidden]{display:none}body.kynnist :is(#hud,#naes){visibility:hidden}
@@ -50,7 +50,7 @@ KYNNING.init = g => { G = g; const s = el('style'); s.textContent = CSS; documen
 const BIDUR = {};
 KYNNING.tharf = n => !BIDUR[n] && !!G && !!G.me && !!H[n] && !!G.me.kynnt && !G.me.kynnt[n] && !(n === 'Amma Bobba' && saga(G.me) && G.fell === false);
 /* Eldri vistun: þau sem maður þekkir nú þegar eru ekki kynnt aftur. N = nöfnin í „Fólkið“ */
-KYNNING.byrja = (m, fresh, N) => { if (m.kynnt) return; m.kynnt = {}; if (fresh) return; const K = m.k1; for (const n of N) m.kynnt[n] = 1; if (K) { if (K.klessa || K.kassi || K.lok) m.kynnt['Gísli Matt'] = 1; if (K.hafd || K.lok) m.kynnt['Hafdís'] = 1; if (K.skilur || K.lok) m.kynnt['Klessa'] = m.kynnt['Lóa'] = 1; } };
+KYNNING.byrja = (m, fresh, N) => { if (m.kynnt && m.k1 && !m.kynnt2) delete m.kynnt['Hafdís']; /* spjaldið hennar gat lokast of snemma í 125, svo það kemur einu sinni aftur */ m.kynnt2 = 1; if (m.kynnt) return; m.kynnt = {}; if (fresh) return; const K = m.k1; for (const n of N) m.kynnt[n] = 1; if (K) { if (K.klessa || K.kassi || K.lok) m.kynnt['Gísli Matt'] = 1; if (K.hafd || K.lok) m.kynnt['Hafdís'] = 1; if (K.skilur || K.lok) m.kynnt['Klessa'] = m.kynnt['Lóa'] = 1; } };
 const mynd = n => { const e = el('div', 'mynd'), i = f => { const q = el('img'); q.src = f; q.alt = ''; e.append(q); return q; }, M = MYND[n][0]; if (n !== 'Klessa') i(`bok/kynning_${M}.webp`); else { i('bok/visir_bak.webp'); i('bok/visir.webp').className = 'pysja'; } return e; };
 /* Spjaldið, og svo heldur leikurinn áfram með f. Hamurinn er „talk“ á meðan, svo klukkan, sagan og myndavélin hagi sér eins og í samtali */
 KYNNING.syna = (n, f, hamur = 'talk') => { const m = G.me, [gerir, stad, hven] = H[n].map(q => typeof q === 'function' ? q(m) : q); m.kynnt[n] = 1; G.setMode(hamur); endir = { f, m }; opnad = performance.now();
@@ -59,7 +59,8 @@ KYNNING.syna = (n, f, hamur = 'talk') => { const m = G.me, [gerir, stad, hven] =
   [392, 523, 659, 784].forEach((q, i) => G.tone(q, q, i === 3 ? .7 : .18, .09, 'triangle', .05 + i * .11)); };
 const fela = () => { D.hidden = true; D.replaceChildren(); document.body.classList.remove('kynnist'); };
 /* Biðin er svo sama snerting og hóf samtalið loki spjaldinu ekki líka */
-KYNNING.loka = () => { if (D.hidden || performance.now() - opnad < 600) return; const e = endir; endir = null; fela(); G.tone(520, 780, .12, .07); if (e && e.m === G.me) { G.save(); if (e.f) e.f(); } };
+KYNNING.loka = () => { if (D.hidden || performance.now() < KYNNING.fra()) return; const e = endir; endir = null; fela(); G.tone(520, 780, .12, .07); if (e && e.m === G.me) { G.save(); if (e.f) e.f(); } };
+KYNNING.fra = () => opnad + 1000;
 KYNNING.opin = () => !!D && !D.hidden;
 KYNNING.nullstilla = () => { endir = null; if (D) fela(); };
 addEventListener('keydown', e => { if (!KYNNING.opin()) return; if (!['Space', 'KeyE', 'Enter', 'Escape'].includes(e.code)) return; e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) KYNNING.loka(); }, true);

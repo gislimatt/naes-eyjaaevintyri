@@ -13,16 +13,16 @@ FLUG.init = s => { scene = s;
   bird = PERS.chick(); bird.g.rotation.order = 'YXZ';
   for (let i = 0; i < 5; i++) { const b = PERS.chick('lundi'); b.g.rotation.order = 'YXZ'; b.g.visible = false; scene.add(b.g); flock.push(b); }
   for (let i = 0; i < 5; i++) { const b = PERS.chick(); b.g.rotation.order = 'YXZ'; b.g.visible = false; scene.add(b.g); hinar.push(b); } // „Sleppa öllum“: hinar pysjurnar í kassanum
-  fan = new T3.Mesh(new T3.BufferGeometry(), paint('#7ed957', .62)); fan.rotation.x = -PI / 2; fan.renderOrder = 8;
+  fan = new T3.Mesh(new T3.RingGeometry(3, 7.2, 30, 1, -PI / 2 - .4, .8), paint('#7ed957', .62)); fan.frustumCulled = false; /* fjarlægðarsían í utlit.js og lettir.js sleppir þá græna svæðinu, annars birtist það ekki strax (Gísli 31.12.) */ fan.rotation.x = -PI / 2; fan.renderOrder = 8;
   const w = new T3.Group(); w.add(fan); fan.userData.turn = w;
-  const q = new T3.Shape([[-.13, 1.6], [.13, 1.6], [.13, 5.1], [.55, 5.1], [0, 6.5], [-.55, 5.1], [-.13, 5.1]].map(([x, y]) => new T3.Vector2(x, y))), a = new T3.Mesh(new T3.ShapeGeometry(q), paint('#ff6b1a', .95)); a.rotation.x = PI / 2; a.renderOrder = 9; arrow = new T3.Group(); arrow.add(a);
+  const q = new T3.Shape([[-.13, 3], [.13, 3], [.13, 5.5], [.55, 5.5], [0, 6.9], [-.55, 5.5], [-.13, 5.5]].map(([x, y]) => new T3.Vector2(x, y))), a = new T3.Mesh(new T3.ShapeGeometry(q), paint('#ff6b1a', .95)); a.frustumCulled = false; a.rotation.x = PI / 2; a.renderOrder = 9; arrow = new T3.Group(); arrow.add(a);
   streaks = new T3.InstancedMesh(new T3.BoxGeometry(.05, .03, 1), new T3.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .55, depthWrite: false, fog: false }), 34); streaks.frustumCulled = false;
   for (let i = 0; i < 34; i++) gusts.push({ f: Math.random() * 34 - 6, s: Math.random() * 26 - 13, y: .6 + Math.random() * 6, v: .8 + Math.random() * .5 });
   for (const o of [w, arrow, streaks, bird.g]) { o.visible = false; scene.add(o); } };
 
 /* tol er helmingurinn af breidd græna svæðisins í radíönum */
-FLUG.start = (spot, p, tol) => { at.copy(p); st.sea = atan2(spot.ox, spot.oz); st.a = st.phase ? st.a : st.sea; if (tol !== sector) { sector = tol; fan.geometry.dispose(); fan.geometry = new T3.RingGeometry(2.2, 6.9, 30, 1, -PI / 2 - tol, tol * 2); }
-  st.phase = 'aim'; st.fj = 0; for (const b of hinar) b.g.visible = false; st.t = st.real = 0; st.tol = tol; st.turn = 0; st.p1 = Math.random() * 6; st.p2 = Math.random() * 6; const side = st.side = -(st.side || (Math.random() < .5 ? 1 : -1)); st.w0 = side * (.22 + Math.random() * .5); st.shot = ''; st.slow = 1; blow(); };
+FLUG.start = (spot, p, tol) => { at.copy(p); st.sea = atan2(spot.ox, spot.oz); st.a = st.phase ? st.a : st.sea; if (tol !== sector) { sector = tol; fan.geometry.dispose(); fan.geometry = new T3.RingGeometry(3, 7.2, 30, 1, -PI / 2 - tol, tol * 2); }
+  st.phase = 'aim'; st.fj = 0; for (const b of hinar) b.g.visible = false; st.t = st.real = 0; st.tol = tol; st.turn = 0; st.p1 = Math.random() * 6; st.p2 = Math.random() * 6; const side = st.side = -(st.side || (Math.random() < .5 ? 1 : -1)); st.w0 = side * (.22 + Math.random() * (innerWidth < innerHeight ? .16 : .5)); /* í uppréttum síma þarf svæðið að vera inni á myndinni */ st.shot = ''; st.slow = 1; blow(); };
 FLUG.stop = () => { st.phase = ''; for (const o of [fan.userData.turn, arrow, streaks, bird.g, ...flock.map(b => b.g), ...hinar.map(b => b.g)]) o.visible = false; };
 const blow = () => { const t = st.real; st.wind = st.sea + clamp(st.w0 + .2 * sin(t * .5 + st.p1) + .07 * sin(t * 1.2 + st.p2), -REACH + .1, REACH - .1); st.gust = clamp(.5 + .46 * sin(t * 1.55 + st.p2) + .12 * sin(t * 3.7 + st.p1)); };
 const off = () => st.a - st.wind;
